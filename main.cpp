@@ -1,0 +1,64 @@
+#include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
+#include <vector>
+#include <cmath>
+#include <fstream>
+#include <sstream>
+
+#include "gameData.h"
+
+void setup(MainGameElements& gameElements, GameData& gameData){
+    if (!gameElements.font.loadFromFile("assets/textures/arial.TTF")) {
+        gameElements.window.close();
+    }
+
+    gameElements.window.setFramerateLimit(gameElements.framerate);
+}
+
+void processInput(MainGameElements& gameElements, GameData& gameData){
+    sf::Event event;
+
+    while (gameElements.window.pollEvent(event)) {
+        if(event.type == sf::Event::Closed)
+            gameElements.window.close();
+    }
+}
+
+void update(MainGameElements& gameElements, GameData& gameData, float dt){
+    
+}
+
+void render(MainGameElements& gameElements, GameData& gameData){
+    gameElements.window.clear(sf::Color(50,50,50));
+
+    gameElements.window.display();
+}
+
+int main(){
+    MainGameElements gameElements;
+    GameData gameData;
+
+    setup(gameElements, gameData);
+
+    sf::Clock clock;
+
+    while (gameElements.window.isOpen()){
+        float dt = clock.restart().asSeconds();
+
+        processInput(gameElements, gameData);
+
+        update(gameElements, gameData,dt);
+
+        render(gameElements, gameData);
+    }
+    
+    return 0;
+}
+
+
+/*
+    cd "C:\Users\10pio\OneDrive\Dokumenty\Projekty C++\chessGame"
+    taskkill /IM Chess.exe /F
+
+
+*/

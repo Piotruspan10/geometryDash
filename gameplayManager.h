@@ -1,0 +1,23 @@
+//////////////////////////////////////////
+//  GAMEPLAY
+//  -sama logika gry
+//
+//  -posiada player manager i level manager
+//////////////////////////////////////////
+
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
+#include <cmath>
+
+#include "playerManager.h"
+#include "levelManager.h"
+
+#pragma once
+
+//ogarnia całą logikę
+class GameplayManager{
+    public:
+    PlayerManager playerManager;
+    LevelManager levelManager;
+};

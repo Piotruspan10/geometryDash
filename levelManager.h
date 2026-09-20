@@ -1,0 +1,39 @@
+//////////////////////////////////////////
+//  Level
+//  -ładowanie poziomów, tworzenie obektów obiektów, ruszanie swiata
+//
+//  -posiada klasy wszystkich obektów
+//////////////////////////////////////////
+
+#include <SFML/Graphics.hpp>
+#include <string>
+#include <vector>
+#include <cmath>
+
+#pragma once
+
+//ogarnia wszystko związane z poziomem
+class LevelManager{
+    public:
+
+};
+
+
+//typ objektu
+enum class ObjectType{
+    none,
+    block,
+    spike,
+    portalCube,
+    portalShip
+};
+
+//podstwowy obiekt, będzie miał podklasy dla każdego typu obiektu (np blok poniżej)
+struct BaseObject{
+    ObjectType type = ObjectType::none;
+};
+
+//podstawowa ściana
+struct Block : BaseObject{
+    ObjectType type = ObjectType::block;
+};
