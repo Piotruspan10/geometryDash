@@ -15,6 +15,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.setFramerateLimit(gameElements.framerate);
 }
 
+//procesuje
 void processInput(MainGameElements& gameElements, GameData& gameData){
     sf::Event event;
 
