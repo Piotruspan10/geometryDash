@@ -12,13 +12,6 @@
 
 #pragma once
 
-//skleja oba visual managery w kupę
-class VisualManager{
-    public:
-    GameVisualManager gameVisualManager;
-    MenuVisualManager menuVisualManager;
-};
-
 //tekstury do gry są tutaj
 struct GameTextures{
 
@@ -29,12 +22,21 @@ class GameVisualManager{
     public:
 };
 
+
+//klasa menu by można byłą ją raz zrobić i potem się nie martić o tworzenie nowych menu
+class BaseMenu{
+    public:
+};
+
 //ogarnia menu
 class MenuVisualManager{
     public:
 };
 
-//klasa menu by można byłą ją raz zrobić i potem się nie martić o tworzenie nowych menu
-class BaseMenu{
+
+//skleja oba visual managery w kupę
+class VisualManager{
     public:
+    GameVisualManager gameVisualManager;
+    MenuVisualManager menuVisualManager;
 };

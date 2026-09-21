@@ -22,15 +22,26 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
     while (gameElements.window.pollEvent(event)) {
         if(event.type == sf::Event::Closed)
             gameElements.window.close();
+        if(event.type == sf::Event::KeyPressed){
+            if(event.key.code == sf::Keyboard::Space){
+                //THIS IS TEMPORARY
+                gameData.gameplayManager.playerManager.jump();
+            }
+        }
     }
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
-    
+
+    //THIS IS TEMPORARY
+    gameData.gameplayManager.playerManager.update(dt);
 }
 
 void render(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.clear(sf::Color(50,50,50));
+
+    //THIS IS TEMPORARY
+    gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
 
     gameElements.window.display();
 }
