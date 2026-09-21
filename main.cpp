@@ -4,7 +4,7 @@
 #include <cmath>
 #include <fstream>
 #include <sstream>
-//tenteges
+//cośtam
 #include "gameData.h"
 
 void setup(MainGameElements& gameElements, GameData& gameData){
