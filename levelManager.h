@@ -9,12 +9,18 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <fstream>
 
 #pragma once
 
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+        //zapisuje poziom w tabeli stringów
+        void readLevel(){
+            
+        };
+    
 
 };
 
