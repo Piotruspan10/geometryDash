@@ -2,8 +2,10 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <memory>
 
 #include "playerManager.h"
+#include "objects.h"
 
 PlayerManager::PlayerManager() {
     hitbox.setPointCount(4);
@@ -29,9 +31,8 @@ void PlayerManager::reset() {
     hitbox.setPoint(3,{0,size.y});
 }
 
-void PlayerManager::update(const float dt) {
+void PlayerManager::update(const float dt, std::vector<std::unique_ptr<BaseObject>> objects) {
     speedY+=currGravity*dt;
-
     pos.y+=speedY;
 
    hitbox.setPosition(pos-(size/2.f));
