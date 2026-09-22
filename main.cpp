@@ -44,6 +44,17 @@ void render(MainGameElements& gameElements, GameData& gameData){
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
 
+    Block s{sf::Vector2f{50,500},0,sf::Vector2f{300,30}};
+
+    if(checkCollision(gameData.gameplayManager.playerManager.hitbox,s.hitbox)){
+        s.hitbox.setFillColor(sf::Color::Red);
+    }
+    else{
+        s.hitbox.setFillColor(sf::Color::White);
+    }
+
+    gameElements.window.draw(s.hitbox);
+    //
     gameElements.window.display();
 }
 

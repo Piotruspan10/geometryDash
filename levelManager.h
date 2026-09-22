@@ -16,6 +16,7 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+    sf::Vector2f tileSize{30.f,30.f};
         //zapisuje poziom w tabeli stringów
         void readLevel(std::fstream& LevelTxt, std::vector<std::string>& levelPatern);
 
@@ -31,12 +32,27 @@ enum class ObjectType{
     portalShip
 };
 
+
 //podstwowy obiekt, będzie miał podklasy dla każdego typu obiektu (np blok poniżej)
 struct BaseObject{
     ObjectType type = ObjectType::none;
+    bool deadly=false;
+    bool solid=false;
+    sf::Vector2f pos{0,0};
+    sf::ConvexShape hitbox;
+    float rotation=0;
 };
 
 //podstawowa ściana
 struct Block : BaseObject{
     ObjectType type = ObjectType::block;
+
+    Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+//kolec
+struct Spike : BaseObject{
+    ObjectType type = ObjectType::spike;
+
+    Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };
