@@ -6,6 +6,7 @@
 #include <sstream>
 //cośtam
 #include "gameData.h"
+#include "collision.h"
 
 void setup(MainGameElements& gameElements, GameData& gameData){
     if (!gameElements.font.loadFromFile("assets/textures/arial.TTF")) {

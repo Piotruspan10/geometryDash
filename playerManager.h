@@ -24,7 +24,7 @@ class PlayerManager{
     PlayerType type = PlayerType::cube;
 
     sf::Vector2f pos={100,400};
-    sf::FloatRect hitbox;
+    sf::ConvexShape hitbox;
     const sf::Vector2f size{50.f,50.f};
 
     float speedY = 0;

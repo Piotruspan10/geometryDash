@@ -6,10 +6,11 @@
 #include "playerManager.h"
 
 PlayerManager::PlayerManager() {
-    hitbox.width=size.x;
-    hitbox.height=size.y;
-    hitbox.left=pos.x-(size.x/2.f);
-    hitbox.top=pos.y-(size.y/2.f);
+    hitbox.setPointCount(4);
+    hitbox.setPoint(0,{0,0});
+    hitbox.setPoint(1,{size.x,0});
+    hitbox.setPoint(2,{size.x,size.y});
+    hitbox.setPoint(3,{0,size.y});
 }
 
 void PlayerManager::reset() {
@@ -21,10 +22,11 @@ void PlayerManager::reset() {
     speedY = 0;
     currGravity = baseGravity;
 
-    hitbox.width=size.x;
-    hitbox.height=size.y;
-    hitbox.left=pos.x-(size.x/2.f);
-    hitbox.top=pos.y-(size.y/2.f);
+    hitbox.setPointCount(4);
+    hitbox.setPoint(0,{0,0});
+    hitbox.setPoint(1,{size.x,0});
+    hitbox.setPoint(2,{size.x,size.y});
+    hitbox.setPoint(3,{0,size.y});
 }
 
 void PlayerManager::update(const float dt) {
@@ -32,8 +34,7 @@ void PlayerManager::update(const float dt) {
 
     pos.y+=speedY;
 
-    hitbox.left=pos.x-(size.x/2.f);
-    hitbox.top=pos.y-(size.y/2.f);
+   hitbox.setPosition(pos-(size/2.f));
 }
 
 void PlayerManager::jump() {
@@ -41,9 +42,8 @@ void PlayerManager::jump() {
 }
 
 void PlayerManager::drawDebug(sf::RenderWindow& window) {
-    sf::RectangleShape debugShape;
-    debugShape.setSize({hitbox.width,hitbox.height});
-    debugShape.setPosition({hitbox.left,hitbox.top});
+    sf::ConvexShape debugShape;
+    debugShape=hitbox;
     debugShape.setFillColor(sf::Color(200,50,50,80));
     window.draw(debugShape);
 
