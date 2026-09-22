@@ -8,7 +8,10 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 #include <vector>
+#include <memory>
 #include <cmath>
+
+#include "objects.h"
 
 #pragma once
 
@@ -39,7 +42,7 @@ class PlayerManager{
     //resets all player values
     void reset();
 
-    void update(const float dt);
+    void update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects);
 
     void jump();
 

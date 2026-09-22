@@ -11,6 +11,8 @@
 #include <cmath>
 #include <fstream>
 
+#include "objects.h"
+
 #pragma once
 
 //ogarnia wszystko związane z poziomem
@@ -21,27 +23,9 @@ class LevelManager{
         void stringToVector(std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
 
 
+    
         //zapisuje poziom w tabeli stringów
         void readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate);
 
-};
-
-
-//typ objektu
-enum class ObjectType{
-    none,
-    block,
-    spike,
-    portalCube,
-    portalShip
-};
-
-//podstwowy obiekt, będzie miał podklasy dla każdego typu obiektu (np blok poniżej)
-struct BaseObject{
-    ObjectType type = ObjectType::none;
-};
-
-//podstawowa ściana
-struct Block : BaseObject{
-    ObjectType type = ObjectType::block;
+        sf::Vector2f tileSize{30.f,30.f};
 };

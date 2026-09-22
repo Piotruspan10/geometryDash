@@ -18,6 +18,10 @@
 struct GameData{
     GameplayManager gameplayManager;
     VisualManager visualManager;
+
+    //temporary
+    std::vector<std::unique_ptr<BaseObject>> obj;
+    
     GameData();
 };
 

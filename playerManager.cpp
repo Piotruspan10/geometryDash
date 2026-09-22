@@ -2,8 +2,11 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <memory>
 
 #include "playerManager.h"
+#include "objects.h"
+#include "collision.h"
 
 PlayerManager::PlayerManager() {
     hitbox.setPointCount(4);
@@ -11,6 +14,7 @@ PlayerManager::PlayerManager() {
     hitbox.setPoint(1,{size.x,0});
     hitbox.setPoint(2,{size.x,size.y});
     hitbox.setPoint(3,{0,size.y});
+    hitbox.setPosition(pos - size / 2.f);
 }
 
 void PlayerManager::reset() {
@@ -27,17 +31,44 @@ void PlayerManager::reset() {
     hitbox.setPoint(1,{size.x,0});
     hitbox.setPoint(2,{size.x,size.y});
     hitbox.setPoint(3,{0,size.y});
+    hitbox.setPosition(pos - size / 2.f);
 }
 
-void PlayerManager::update(const float dt) {
+void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {
+    //calcute Y speed
     speedY+=currGravity*dt;
 
-    pos.y+=speedY;
+    //check Y movement
+    grounded=false;
+    const float movement = speedY;
+    sf::ConvexShape tempHitbox = hitbox;
+    tempHitbox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, movement));
 
-   hitbox.setPosition(pos-(size/2.f));
+    for(auto& o : objects){
+        if(!o->solid) continue;
+
+        if(!checkCollision(tempHitbox,o->hitbox)) continue;
+
+        grounded=false;
+        if (speedY >= 0.f) {
+            tempHitbox.setPosition(
+                tempHitbox.getPosition().x,
+                o->hitbox.getPosition().y - size.y
+            );
+            grounded = true;
+        }
+
+        speedY = 0.f;
+    }
+
+
+    //set the calculated numbers
+    hitbox = tempHitbox;
+    pos = hitbox.getPosition() + size / 2.f;
 }
 
 void PlayerManager::jump() {
+    if(!grounded && !canJumpFromOrb) return;
     speedY= -jumpPower;
 }
 
