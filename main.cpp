@@ -7,6 +7,7 @@
 //cośtam
 #include "gameData.h"
 #include "collision.h"
+#include "objects.h"
 
 void setup(MainGameElements& gameElements, GameData& gameData){
     if (!gameElements.font.loadFromFile("assets/textures/arial.TTF")) {
@@ -33,9 +34,19 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
+    gameData.obj.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
+
+    if(checkCollision(gameData.gameplayManager.playerManager.hitbox,gameData.obj[0]->hitbox)){
+        gameData.obj[0]->hitbox.setFillColor(sf::Color::Red);
+    }
+    else{
+        gameData.obj[0]->hitbox.setFillColor(sf::Color::White);
+    }
+
 
     //THIS IS TEMPORARY
-    gameData.gameplayManager.playerManager.update(dt);
+    gameData.gameplayManager.playerManager.update(dt,gameData.obj);
+
 }
 
 void render(MainGameElements& gameElements, GameData& gameData){
@@ -43,17 +54,7 @@ void render(MainGameElements& gameElements, GameData& gameData){
 
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
-
-    Block s{sf::Vector2f{50,500},0,sf::Vector2f{300,30}};
-
-    if(checkCollision(gameData.gameplayManager.playerManager.hitbox,s.hitbox)){
-        s.hitbox.setFillColor(sf::Color::Red);
-    }
-    else{
-        s.hitbox.setFillColor(sf::Color::White);
-    }
-
-    gameElements.window.draw(s.hitbox);
+    gameElements.window.draw(gameData.obj[0]->hitbox);
     //
     gameElements.window.display();
 }

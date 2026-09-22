@@ -42,7 +42,7 @@ class PlayerManager{
     //resets all player values
     void reset();
 
-    void update(const float dt, std::vector<std::unique_ptr<BaseObject>> objects);
+    void update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects);
 
     void jump();
 
