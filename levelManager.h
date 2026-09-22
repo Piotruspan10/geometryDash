@@ -17,10 +17,7 @@
 class LevelManager{
     public:
         //zapisuje poziom w tabeli stringów
-        void readLevel(){
-            
-        };
-    
+        void readLevel(std::fstream& LevelTxt, std::vector<std::string>& levelPatern);
 
 };
 

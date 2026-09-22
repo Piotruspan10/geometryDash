@@ -6,7 +6,7 @@
 
 #include "levelManager.h"
 
-void readLevel(std::fstream& LevelTxt, std::vector<std::string>& levelPatern){
+void LevelManager::readLevel(std::fstream& LevelTxt, std::vector<std::string>& levelPatern){
     std::string levelLine;
     while(std::getline(LevelTxt, levelLine)){
         levelPatern.push_back(levelLine);
