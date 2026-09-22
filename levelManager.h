@@ -16,8 +16,13 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+
+        //podzespół readLevel
+        void stringToVector(std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
+
+
         //zapisuje poziom w tabeli stringów
-        void readLevel(std::fstream& LevelTxt, std::vector<std::string>& levelPatern);
+        void readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate);
 
 };
 
