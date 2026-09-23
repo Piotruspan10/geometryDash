@@ -9,12 +9,11 @@
 #include "collision.h"
 
 PlayerManager::PlayerManager() {
-    hitbox.setPointCount(4);
-    hitbox.setPoint(0,{0,0});
-    hitbox.setPoint(1,{size.x,0});
-    hitbox.setPoint(2,{size.x,size.y});
-    hitbox.setPoint(3,{0,size.y});
+
+    makeIntoBox(size,hitbox);
     hitbox.setPosition(pos - size / 2.f);
+    makeIntoBox(sf::Vector2{size.x,15.f},feetBox);
+    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.x-5.f));
 }
 
 void PlayerManager::reset() {
@@ -39,8 +38,7 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
     speedY+=currGravity*dt;
 
     //check Y movement
-    grounded=false;
-    const float movement = speedY;
+    const float movement = speedY * dt;
     sf::ConvexShape tempHitbox = hitbox;
     tempHitbox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, movement));
 
@@ -49,13 +47,11 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
 
         if(!checkCollision(tempHitbox,o->hitbox)) continue;
 
-        grounded=false;
         if (speedY >= 0.f) {
             tempHitbox.setPosition(
                 tempHitbox.getPosition().x,
                 o->hitbox.getPosition().y - size.y
             );
-            grounded = true;
         }
 
         speedY = 0.f;
@@ -65,6 +61,15 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
     //set the calculated numbers
     hitbox = tempHitbox;
     pos = hitbox.getPosition() + size / 2.f;
+
+    //check grounded state
+    grounded=false;
+    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.x-5.f));
+    for(auto& o : objects){
+        if(!o->solid) continue;
+        if(!checkCollision(feetBox,o->hitbox)) continue;
+        grounded = true;
+    }
 }
 
 void PlayerManager::jump() {
@@ -76,6 +81,10 @@ void PlayerManager::drawDebug(sf::RenderWindow& window) {
     sf::ConvexShape debugShape;
     debugShape=hitbox;
     debugShape.setFillColor(sf::Color(200,50,50,80));
+    window.draw(debugShape);
+
+    debugShape=feetBox;
+    debugShape.setFillColor(sf::Color(50,200,50,80));
     window.draw(debugShape);
 
     sf::CircleShape posPoint;

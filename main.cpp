@@ -34,8 +34,6 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
-    gameData.obj.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
-
     if(checkCollision(gameData.gameplayManager.playerManager.hitbox,gameData.obj[0]->hitbox)){
         gameData.obj[0]->hitbox.setFillColor(sf::Color::Red);
     }
@@ -53,8 +51,8 @@ void render(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.clear(sf::Color(50,50,50));
 
     //THIS IS TEMPORARY
-    gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
     gameElements.window.draw(gameData.obj[0]->hitbox);
+    gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
     //
     gameElements.window.display();
 }
@@ -62,6 +60,7 @@ void render(MainGameElements& gameElements, GameData& gameData){
 int main(){
     MainGameElements gameElements;
     GameData gameData;
+    gameData.obj.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
 
     setup(gameElements, gameData);
 

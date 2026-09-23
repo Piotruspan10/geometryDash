@@ -28,12 +28,13 @@ class PlayerManager{
 
     sf::Vector2f pos={100,400};
     sf::ConvexShape hitbox;
+    sf::ConvexShape feetBox;
     const sf::Vector2f size{50.f,50.f};
 
     float speedY = 0;
-    const float baseGravity = 60.f;
+    const float baseGravity = 3600.f;
     float currGravity = baseGravity;
-    float jumpPower = 16.f;
+    float jumpPower = 960.f;
     bool grounded=true;
     bool canJumpFromOrb = false;
 

@@ -7,7 +7,7 @@
 #include "levelManager.h"
 #include "objects.h"
 
-void LevelManager::stringToVector(std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate){
+void LevelManager::stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate){
     for(int x=0; x<=LevelLine.size()-1; x++){
         std::string tymczasowy;
         for(int j=0; j<=LevelLine[x].size()-1; j++){

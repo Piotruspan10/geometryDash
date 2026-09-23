@@ -18,14 +18,14 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+        std::vector<std::vector<int>> levelObjectsCodes;
+        sf::Vector2f tileSize{30.f,30.f};
 
         //podzespół readLevel
-        void stringToVector(std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
+        void stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
 
 
     
         //zapisuje poziom w tabeli stringów
         void readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate);
-
-        sf::Vector2f tileSize{30.f,30.f};
 };

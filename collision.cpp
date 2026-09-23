@@ -76,3 +76,11 @@ bool checkCollision(const sf::ConvexShape& s1, const sf::ConvexShape& s2){
 
     return true;
 }
+
+void makeIntoBox(sf::Vector2f size, sf::ConvexShape& shape){
+    shape.setPointCount(4);
+    shape.setPoint(0,{0,0});
+    shape.setPoint(1,{size.x,0});
+    shape.setPoint(2,{size.x,size.y});
+    shape.setPoint(3,{0,size.y});
+}
