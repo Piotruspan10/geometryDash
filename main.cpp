@@ -41,7 +41,6 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
         gameData.obj[0]->hitbox.setFillColor(sf::Color::White);
     }
 
-
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.update(dt,gameData.obj);
 
