@@ -70,11 +70,31 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
         if(!checkCollision(feetBox,o->hitbox)) continue;
         grounded = true;
     }
+
+    //set coyote timer
+    if(grounded){
+        coyoteTimer=coyoteTime;
+    }
+    else if(coyoteTimer>0){
+        coyoteTimer-=dt;
+    }
+
+    if(jumpBufferTimer>0){
+        internalJump();
+        jumpBufferTimer-=dt;
+    }
 }
 
 void PlayerManager::jump() {
+    jumpBufferTimer=jumpBufferTime;
+
+    internalJump();
+}
+
+void PlayerManager::internalJump() {
     if(!grounded && !canJumpFromOrb) return;
     speedY= -jumpPower;
+    jumpBufferTimer=0;
 }
 
 void PlayerManager::drawDebug(sf::RenderWindow& window) {

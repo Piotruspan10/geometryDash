@@ -29,7 +29,6 @@ struct BaseObject{
 //podstawowa ściana
 struct Block : BaseObject{
     ObjectType type = ObjectType::block;
-
     Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };
 

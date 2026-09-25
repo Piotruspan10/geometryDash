@@ -38,6 +38,11 @@ class PlayerManager{
     bool grounded=true;
     bool canJumpFromOrb = false;
 
+    const float coyoteTime=0.10f;
+    float coyoteTimer=0.f;
+    const float jumpBufferTime = 0.10f;
+    float jumpBufferTimer = 0.f;
+
     PlayerManager();
 
     //resets all player values
@@ -46,6 +51,9 @@ class PlayerManager{
     void update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects);
 
     void jump();
+
+    //this one doesnt trigger the jump buffer
+    void internalJump();
 
     //draws debug hitbox and position
     void drawDebug(sf::RenderWindow& window);
