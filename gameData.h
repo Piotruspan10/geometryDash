@@ -18,11 +18,12 @@
 #pragma once
 
 struct GameData{
+    GameState gameState = GameState::mainMenu;
+    
     GameplayManager gameplayManager;
     VisualManager visualManager;
-    MenuManager menuManager;
+    MenuManager menuManager{gameplayManager,visualManager,gameState};
 
-    GameState gameState = GameState::mainMenu;
 
     //temporary
     std::vector<std::unique_ptr<BaseObject>> obj;

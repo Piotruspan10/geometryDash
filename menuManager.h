@@ -21,4 +21,6 @@ class MenuManager{
     GameplayManager& gameplayManager;
     VisualManager& visualManager;
     GameState& gameState;
+
+    MenuManager(GameplayManager& gameplayManagerT,VisualManager& visualManagerT,GameState& gameStateT);
 };

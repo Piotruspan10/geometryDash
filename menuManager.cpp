@@ -7,3 +7,10 @@
 #include "visualManager.h"
 #include "commonValues.h"
 #include "menuManager.h"
+
+MenuManager::MenuManager(GameplayManager& gameplayManagerT,VisualManager& visualManagerT,GameState& gameStateT)
+        : gameplayManager(gameplayManagerT),
+            visualManager(visualManagerT),
+            gameState(gameStateT) {
+
+}

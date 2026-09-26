@@ -15,7 +15,7 @@ enum class GameState{
 
 namespace CONST
 {
-    bool debugMode = false;
+    inline bool debugMode = false;
     static constexpr int framerate = 60;
     static constexpr float windowSizeX=1280;
     static constexpr float windowSizeY=720;
