@@ -31,6 +31,9 @@ void PlayerManager::reset() {
     hitbox.setPoint(2,{size.x,size.y});
     hitbox.setPoint(3,{0,size.y});
     hitbox.setPosition(pos - size / 2.f);
+
+    jumpBufferTimer=0;
+    coyoteTimer=0;
 }
 
 void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {

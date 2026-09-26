@@ -29,6 +29,6 @@ Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     hitbox.setPoint(1,{tileSize.x,tileSize.y});
     hitbox.setPoint(2,{0,tileSize.y});
     hitbox.setPosition(pos);
-
+    
     deadly=true;
 }
