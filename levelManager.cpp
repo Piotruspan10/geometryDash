@@ -11,7 +11,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelLine, std
     for(int x=0; x<=LevelLine.size()-1; x++){
         std::string tymczasowy;
         for(int j=0; j<=LevelLine[x].size()-1; j++){
-            if(LevelLine[x][j]!=','){
+            if(LevelLine[j][x]!=','){
                 levelTemplate[x].push_back(std::stoi(tymczasowy));
                 tymczasowy="";
             }
@@ -30,4 +30,23 @@ void LevelManager::readLevel(std::fstream& LevelTxt, std::vector<std::vector<int
         stringToVector(levelPatern,LevelTemplate);
     }
 }
+
+void LevelManager::createOjekt(int& nr, sf::Vector2f& xy){
+    if(nr==0){
+        return;
+    }
+    else if(nr==1){
+        objects.push_back(std::make_unique<Block>(xy, 0, tileSize));
+    }
+    else if(nr==2){
+        objects.push_back(std::make_unique<Spike>(xy, 0, tileSize));
+    }
+    
+}
+void LevelManager::drawObjekt(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz){
+    sf::Vector2f xy{1280+(tileSize.x*2),tileSize.y*wiersz};
+    createOjekt(LevelTemplate[x][y], xy);
+}
+
+
 
