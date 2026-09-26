@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <memory>
 
 #pragma once
 
@@ -19,12 +20,6 @@ struct GameTextures{
 
 //ogarnia grafikę gameplayu
 class GameVisualManager{
-    public:
-};
-
-
-//klasa menu by można byłą ją raz zrobić i potem się nie martić o tworzenie nowych menu
-class BaseMenu{
     public:
 };
 

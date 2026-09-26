@@ -31,7 +31,7 @@ void LevelManager::readLevel(std::fstream& LevelTxt, std::vector<std::vector<int
     }
 }
 
-void LevelManager::createOjekt(int& nr, sf::Vector2f& xy){
+void LevelManager::createOject(int& nr, sf::Vector2f& xy){
     if(nr==0){
         return;
     }
@@ -43,9 +43,9 @@ void LevelManager::createOjekt(int& nr, sf::Vector2f& xy){
     }
     
 }
-void LevelManager::drawObjekt(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz){
-    sf::Vector2f xy{1280+(tileSize.x*2),tileSize.y*wiersz};
-    createOjekt(LevelTemplate[x][y], xy);
+void LevelManager::drawObject(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz){
+    sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
+    createOject(LevelTemplate[x][y], xy);
 }
 
 

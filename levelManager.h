@@ -13,6 +13,7 @@
 #include <memory>
 
 #include "objects.h"
+#include "commonValues.h"
 
 #pragma once
 
@@ -23,15 +24,15 @@ class LevelManager{
         sf::Vector2f tileSize{30.f,30.f};
         std::vector<std::unique_ptr<BaseObject>> objects;
 
+        const float earlyObjectSpawnDistance = CONST::windowSizeX + (tileSize.x*2);
+
         //podzespół readLevel
         void stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
-
-
     
         //zapisuje poziom w tabeli stringów !!!
         void readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate);
 
-        void createOjekt(int& nr, sf::Vector2f& xy);
-        void drawObjekt(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz);
+        void createOject(int& nr, sf::Vector2f& xy);
+        void drawObject(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz);
 
     };

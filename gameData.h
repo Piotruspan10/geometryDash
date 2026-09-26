@@ -12,12 +12,17 @@
 
 #include "gameplayManager.h"
 #include "visualManager.h"
+#include "menuManager.h"
+#include "commonValues.h"
 
 #pragma once
 
 struct GameData{
     GameplayManager gameplayManager;
     VisualManager visualManager;
+    MenuManager menuManager;
+
+    GameState gameState = GameState::mainMenu;
 
     //temporary
     std::vector<std::unique_ptr<BaseObject>> obj;
@@ -28,8 +33,6 @@ struct GameData{
 struct MainGameElements{
     bool debugMode =  false;
     static constexpr int framerate = 60;
-    static constexpr float windowSizeX=1280;
-    static constexpr float windowSizeY=720;
 
     sf::RenderWindow window;
     sf::Font font;

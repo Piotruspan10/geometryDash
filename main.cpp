@@ -24,10 +24,23 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
     while (gameElements.window.pollEvent(event)) {
         if(event.type == sf::Event::Closed)
             gameElements.window.close();
-        if(event.type == sf::Event::KeyPressed){
-            if(event.key.code == sf::Keyboard::Space){
-                //THIS IS TEMPORARY
-                gameData.gameplayManager.playerManager.jump();
+        
+        if(gameData.gameState==GameState::gameplay){
+            if(event.type == sf::Event::KeyPressed){
+                if(event.key.code == sf::Keyboard::Space){
+                    //THIS IS TEMPORARY
+                    gameData.gameplayManager.playerManager.jump();
+                }
+            }
+        }
+        else if(gameData.gameState==GameState::mainMenu){
+            if(event.type == sf::Event::KeyPressed){
+                if(event.key.code == sf::Keyboard::W){
+                    
+                }
+                else if(event.key.code == sf::Keyboard::S){
+
+                }
             }
         }
     }

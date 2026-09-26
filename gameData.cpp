@@ -6,12 +6,13 @@
 #include "gameData.h"
 #include "gameplayManager.h"
 #include "visualManager.h"
+#include "commonValues.h"
 
 GameData::GameData(){
     
 }
 
 MainGameElements::MainGameElements() 
-: window(sf::VideoMode(windowSizeX, windowSizeY), "GeometryDash", sf::Style::Default){
+: window(sf::VideoMode(CONST::windowSizeX, CONST::windowSizeY), "GeometryDash", sf::Style::Default){
 
 }
