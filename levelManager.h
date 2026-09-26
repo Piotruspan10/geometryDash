@@ -30,9 +30,9 @@ class LevelManager{
         void stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
     
         //zapisuje poziom w tabeli stringów !!!
-        void readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate);
+        void readLevel(const std::string& fileName, std::vector<std::vector<int>>& LevelTemplate);
 
-        void createOject(int& nr, sf::Vector2f& xy);
-        void drawObject(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz);
+        void createOject(int nr,const sf::Vector2f& xy);
+        void drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz);
 
     };

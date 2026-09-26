@@ -22,16 +22,19 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelLine, std
     }
 }
 
-void LevelManager::readLevel(std::fstream& LevelTxt, std::vector<std::vector<int>>& LevelTemplate){
+void LevelManager::readLevel(const std::string& fileName, std::vector<std::vector<int>>& LevelTemplate){
     std::string levelLine;
     std::vector<std::string> levelPatern;
+    std::ifstream LevelTxt;
+    LevelTxt.open(fileName);
     while(std::getline(LevelTxt, levelLine)){
         levelPatern.push_back(levelLine);
         stringToVector(levelPatern,LevelTemplate);
     }
+    LevelTxt.close();
 }
 
-void LevelManager::createOject(int& nr, sf::Vector2f& xy){
+void LevelManager::createOject(int nr,const sf::Vector2f& xy){
     if(nr==0){
         return;
     }
@@ -43,7 +46,7 @@ void LevelManager::createOject(int& nr, sf::Vector2f& xy){
     }
     
 }
-void LevelManager::drawObject(int& x, int& y, std::vector<std::vector<int>>& LevelTemplate, int wiersz){
+void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
     sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
     createOject(LevelTemplate[x][y], xy);
 }
