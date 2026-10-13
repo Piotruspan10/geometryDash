@@ -7,9 +7,8 @@
 #include "commonValues.h"
 #include "menuManager.h"
 
-MenuManager::MenuManager(GameplayManager& gameplayManagerT,VisualManager& visualManagerT,GameState& gameStateT)
+MenuManager::MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT)
         : gameplayManager(gameplayManagerT),
-            visualManager(visualManagerT),
             gameState(gameStateT) {
 
 }

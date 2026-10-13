@@ -18,8 +18,7 @@ class BaseMenu{
 class MenuManager{
     public:
     GameplayManager& gameplayManager;
-    VisualManager& visualManager;
     GameState& gameState;
 
-    MenuManager(GameplayManager& gameplayManagerT,VisualManager& visualManagerT,GameState& gameStateT);
+    MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 };
