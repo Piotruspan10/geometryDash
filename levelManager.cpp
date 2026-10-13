@@ -7,16 +7,19 @@
 #include "levelManager.h"
 #include "objects.h"
 
-void LevelManager::stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate){
-    for(int x=0; x<=LevelLine.size()-1; x++){
+void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern, std::vector<std::vector<int>>& levelTemplate){
+    levelTemplate.resize(LevelPatern.size());
+    for(int x=0; x<=LevelPatern.size()-1; x++){
         std::string tymczasowy;
-        for(int j=0; j<=LevelLine[x].size()-1; j++){
-            if(LevelLine[j][x]!=','){
-                levelTemplate[x].push_back(std::stoi(tymczasowy));
+        int LiczpaLiczb=0;
+        for(int j=0; j<=LevelPatern[x].size()-1; j++){
+            if(LevelPatern[x][j]==','){
+                levelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
                 tymczasowy="";
+                LiczpaLiczb++;
             }
             else{
-                tymczasowy+=LevelLine[x][j];
+                tymczasowy+=LevelPatern[x][j];
             }
         }
     }
@@ -29,8 +32,8 @@ void LevelManager::readLevel(const std::string& fileName, std::vector<std::vecto
     LevelTxt.open(fileName);
     while(std::getline(LevelTxt, levelLine)){
         levelPatern.push_back(levelLine);
-        stringToVector(levelPatern,LevelTemplate);
     }
+    stringToVector(levelPatern,LevelTemplate);
     LevelTxt.close();
 }
 
@@ -46,10 +49,8 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
     }
 }
 
+// zrobić z tego kolumne
 void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
     sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
     createOject(LevelTemplate[x][y], xy);
 }
-
-
-
