@@ -95,7 +95,7 @@ void PlayerManager::jump() {
 }
 
 void PlayerManager::internalJump() {
-    if(!grounded && !canJumpFromOrb) return;
+    if(!grounded && !canJumpFromOrb && coyoteTimer<=0) return;
     speedY= -jumpPower;
     jumpBufferTimer=0;
 }
