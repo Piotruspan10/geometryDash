@@ -34,22 +34,32 @@ void LevelManager::readLevel(const std::string& fileName, std::vector<std::vecto
     LevelTxt.close();
 }
 
-void LevelManager::createOject(int nr,const sf::Vector2f& xy){
+void LevelManager::createOject(int nr,const sf::Vector2f& xy, int x, int y){
     if(nr==0){
         return;
     }
     else if(nr==1){
-        objects.push_back(std::make_unique<Block>(xy, 0, tileSize));
+        objects[x][y]=(std::make_unique<Block>(xy, 0, tileSize));
     }
     else if(nr==2){
-        objects.push_back(std::make_unique<Spike>(xy, 0, tileSize));
+        objects[x][y]=(std::make_unique<Spike>(xy, 0, tileSize));
     }
     
 }
-void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
+void LevelManager::createTableObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
     sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
-    createOject(LevelTemplate[x][y], xy);
+
+        for(x=0;x<=LevelTemplate.size()-1;x++){
+            createOject(LevelTemplate[x][y], xy, x, y);
+            if(x==LevelTemplate.size()-1 & y<=LevelTemplate[x].size()-1){
+                y++;
+                x=0;
+            }
+        }
+
+    
 }
+
 
 
 
