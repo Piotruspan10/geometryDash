@@ -4,7 +4,6 @@
 #include <cmath>
 
 #include "gameplayManager.h"
-#include "visualManager.h"
 #include "commonValues.h"
 
 #pragma once

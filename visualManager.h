@@ -11,6 +11,10 @@
 #include <cmath>
 #include <memory>
 
+#include "gameplayManager.h"
+#include "menuManager.h"
+#include "commonValues.h"
+
 #pragma once
 
 //tekstury do gry są tutaj

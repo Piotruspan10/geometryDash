@@ -4,3 +4,6 @@
 #include <cmath>
 
 #include "visualManager.h"
+#include "gameplayManager.h"
+#include "menuManager.h"
+#include "commonValues.h"

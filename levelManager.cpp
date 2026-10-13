@@ -44,8 +44,8 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
     else if(nr==2){
         objects.push_back(std::make_unique<Spike>(xy, 0, tileSize));
     }
-    
 }
+
 void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
     sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
     createOject(LevelTemplate[x][y], xy);
