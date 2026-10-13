@@ -22,7 +22,7 @@ struct GameData{
     
     GameplayManager gameplayManager;
     VisualManager visualManager;
-    MenuManager menuManager{gameplayManager,visualManager,gameState};
+    MenuManager menuManager{gameplayManager,gameState};
 
 
     //temporary
