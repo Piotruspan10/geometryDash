@@ -90,11 +90,3 @@ int main(){
     
     return 0;
 }
-
-
-/*
-    cd "C:\Users\10pio\OneDrive\Dokumenty\Projekty C++\chessGame"
-    taskkill /IM Chess.exe /F
-
-
-*/

@@ -28,12 +28,12 @@ class LevelManager{
         const float earlyObjectSpawnDistance = CONST::windowSizeX + (tileSize.x*2);
 
         //podzespół readLevel
-        void stringToVector(const std::vector<std::string>& LevelLine, std::vector<std::vector<int>>& levelTemplate);
+        void stringToVector(const std::vector<std::string>& LevelLine);
     
         //zapisuje poziom w tabeli stringów !!!
-        void readLevel(const std::string& fileName, std::vector<std::vector<int>>& LevelTemplate);
+        void readLevel(const std::string& fileName);
 
         void createOject(int nr,const sf::Vector2f& xy);
-        void createColumn(int x,const std::vector<std::vector<int>>& LevelTemplate);
+        void createColumn(int x);
 
     };
