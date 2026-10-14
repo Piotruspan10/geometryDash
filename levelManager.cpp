@@ -7,14 +7,14 @@
 #include "levelManager.h"
 #include "objects.h"
 
-void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern, std::vector<std::vector<int>>& levelTemplate){
-    levelTemplate.resize(LevelPatern.size());
+void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern, std::vector<std::vector<int>>& LevelTemplate){
+    LevelTemplate.resize(LevelPatern.size());
     for(int x=0; x<=LevelPatern.size()-1; x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
         for(int j=0; j<=LevelPatern[x].size()-1; j++){
             if(LevelPatern[x][j]==','){
-                levelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
+                LevelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
                 tymczasowy="";
                 LiczpaLiczb++;
             }
@@ -50,7 +50,9 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
 }
 
 // zrobić z tego kolumne
-void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
-    sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
-    createOject(LevelTemplate[x][y], xy);
+void LevelManager::createColumn(int x,const std::vector<std::vector<int>>& LevelTemplate){
+    for(int y=0, wiersz=1; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
+        sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
+        createOject(LevelTemplate[x][y], xy);
+    }
 }

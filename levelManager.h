@@ -23,6 +23,7 @@ class LevelManager{
         std::vector<std::vector<int>> levelObjectsCodes;
         sf::Vector2f tileSize{30.f,30.f};
         std::vector<std::unique_ptr<BaseObject>> objects;
+        std::vector<std::vector<int>>& LevelTemplate;
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX + (tileSize.x*2);
 
@@ -33,6 +34,6 @@ class LevelManager{
         void readLevel(const std::string& fileName, std::vector<std::vector<int>>& LevelTemplate);
 
         void createOject(int nr,const sf::Vector2f& xy);
-        void drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz);
+        void createColumn(int x,const std::vector<std::vector<int>>& LevelTemplate);
 
     };
