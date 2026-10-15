@@ -7,6 +7,7 @@
 #include "levelManager.h"
 #include "objects.h"
 
+#pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.resize(LevelPatern.size());
     for(int x=0; x<=LevelPatern.size()-1; x++){
@@ -25,6 +26,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     }
 }
 
+//wkładać nazwe pliku
 void LevelManager::readLevel(const std::string& fileName){
     std::string levelLine;
     std::vector<std::string> levelPatern;
@@ -49,9 +51,11 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
     }
 }
 
+//wkładać kolumne
 void LevelManager::createColumn(int x){
     for(int y=0, wiersz=1; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
         sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
         createOject(LevelTemplate[x][y], xy);
     }
 }
+#pragma endregion
