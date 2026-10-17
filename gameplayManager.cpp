@@ -6,3 +6,7 @@
 #include "gameplayManager.h"
 #include "playerManager.h"
 #include "levelManager.h"
+
+GameplayManager::GameplayManager(){
+
+}

@@ -20,4 +20,6 @@ class GameplayManager{
     public:
     PlayerManager playerManager;
     LevelManager levelManager;
+
+    GameplayManager();
 };

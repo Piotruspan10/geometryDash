@@ -7,6 +7,10 @@
 #include "levelManager.h"
 #include "objects.h"
 
+LevelManager::LevelManager(){
+
+}
+
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.resize(LevelPatern.size());

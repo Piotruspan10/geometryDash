@@ -27,7 +27,7 @@ class LevelManager{
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
-        std::vector<std::vector<int>>& LevelTemplate;
+        std::vector<std::vector<int>> LevelTemplate;
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX + (tileSize.x*2);
 
@@ -41,4 +41,6 @@ class LevelManager{
         //robi kolumne za pomocą createObject
         void createColumn(int x);
 
-    };
+
+        LevelManager();
+};
