@@ -62,4 +62,9 @@ void LevelManager::createColumn(int x){
         createOject(LevelTemplate[x][y], xy);
     }
 }
+
+void LevelManager::resetLevel(){
+    objects.clear();
+}
+
 #pragma endregion
