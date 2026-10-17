@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <fstream>
+#include <algorithm>
 
 #include "levelManager.h"
 #include "objects.h"
@@ -13,7 +14,11 @@ LevelManager::LevelManager(){
 
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
-    LevelTemplate.resize(LevelPatern.size());
+        int maxSize=0;
+    for(const auto&s : LevelPatern){
+        maxSize=std::max(maxSize,int(s.size()));
+    }
+    LevelTemplate.resize(maxSize);
     for(int x=0; x<=LevelPatern.size()-1; x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
@@ -43,7 +48,7 @@ void LevelManager::readLevel(const std::string& fileName){
     LevelTxt.close();
 }
 
-void LevelManager::createOject(int nr,const sf::Vector2f& xy){
+void LevelManager::createObject(int nr,const sf::Vector2f& xy){
     if(nr==0){
         return;
     }
@@ -59,7 +64,7 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
 void LevelManager::createColumn(int x){
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
-        createOject(LevelTemplate[x][y], xy);
+        createObject(LevelTemplate[x][y], xy);
     }
 }
 
@@ -73,9 +78,9 @@ void LevelManager::createPierwszyEkran(){
 
 #pragma endregion
 
-void LevelManager::przesunWszstkoWLewo(){
+void LevelManager::przesunWszstkoWLewo(float dt){
     for(int x=0; x<=objects.size()-1; x++){
-        objects[x]->pos.x--;
+        objects[x]->pos.x =objects[x]->pos.x - (dt*levelSpit);
         objects[x]->hitbox.setPosition(objects[x]->pos);
     }
 }

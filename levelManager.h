@@ -11,6 +11,7 @@
 #include <cmath>
 #include <fstream>
 #include <memory>
+#include <algorithm>
 
 #include "objects.h"
 #include "commonValues.h"
@@ -25,11 +26,12 @@ class LevelManager{
         //jeśli to widzisz to to usuń bo to nic nierobi
         std::vector<std::vector<int>> levelObjectsCodes;
         //wielkość bloku
-        sf::Vector2f tileSize{52.f,52.f};
+        sf::Vector2f tileSize{64.f,64.f};
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
         std::vector<std::vector<int>> LevelTemplate;
+        float levelSpit=400;
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX - (tileSize.x*2);
 
@@ -39,14 +41,14 @@ class LevelManager{
         //zapisuje poziom w tabeli stringów !!!
         void readLevel(const std::string& fileName);
         //zmienia int na blok
-        void createOject(int nr,const sf::Vector2f& xy);
+        void createObject(int nr,const sf::Vector2f& xy);
         //robi kolumne za pomocą createObject
         void createColumn(int x);
 
 
         void createPierwszyEkran();
 
-        void przesunWszstkoWLewo();
+        void przesunWszstkoWLewo(float dt);
 
 
         //resetuje level

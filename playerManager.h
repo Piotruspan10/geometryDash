@@ -26,10 +26,10 @@ class PlayerManager{
     bool alive=true;
     PlayerType type = PlayerType::cube;
 
-    sf::Vector2f pos={100,450};
+    sf::Vector2f pos={100,542};
     sf::ConvexShape hitbox;
     sf::ConvexShape feetBox;
-    const sf::Vector2f size{50.f,50.f};
+    const sf::Vector2f size{64.f,64.f};
 
     float speedY = 0;
     const float baseGravity = 3600.f;

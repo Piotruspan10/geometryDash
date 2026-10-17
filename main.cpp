@@ -60,6 +60,7 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.update(dt,objects);
+    gameData.gameplayManager.levelManager.przesunWszstkoWLewo(dt);
 
 
 }
