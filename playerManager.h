@@ -23,21 +23,32 @@ enum class PlayerType{
 //ogarnia gracza
 class PlayerManager{
     public:
+    //base stats
     bool alive=true;
     PlayerType type = PlayerType::cube;
 
-    sf::Vector2f pos={100,542};
+    sf::Vector2f startPos{100,542};
+    sf::Vector2f pos = startPos;
     sf::ConvexShape hitbox;
     sf::ConvexShape feetBox;
     const sf::Vector2f size{64.f,64.f};
 
+    //cube stats
+    const float cubeGravity = 3600.f;
+    const float cubeJumpPower = 960.f;
+
+    //ship stats
+    const float shipGravity = 2000.f;
+    const float shipThrustPower = 4000.f;
+
+    //general jump stats
     float speedY = 0;
-    const float baseGravity = 3600.f;
-    float currGravity = baseGravity;
-    float jumpPower = 960.f;
+    float currGravity = cubeGravity;
     bool grounded=true;
     bool canJumpFromOrb = false;
+    bool isJumpHeldDown = false;
 
+    //jump helper stats
     const float coyoteTime=0.10f;
     float coyoteTimer=0.f;
     const float jumpBufferTime = 0.10f;
@@ -45,12 +56,16 @@ class PlayerManager{
 
     PlayerManager();
 
+    void setPlayerMode(const PlayerType& newType);
+
     //resets all player values
     void reset();
 
     void update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects);
 
     void jump();
+
+    void onHoldJump(const float dt);
 
     //this one doesnt trigger the jump buffer
     void internalJump();

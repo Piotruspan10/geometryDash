@@ -16,10 +16,12 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.setFramerateLimit(gameElements.framerate);
     gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
     gameData.gameplayManager.levelManager.createPierwszyEkran();
+
+    gameData.gameplayManager.playerManager.setPlayerMode(PlayerType::ship);
 }
 
 
-void processInput(MainGameElements& gameElements, GameData& gameData){
+void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
     sf::Event event;
 
     while (gameElements.window.pollEvent(event)) {
@@ -45,6 +47,9 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
             }
         }
     }
+
+    gameData.gameplayManager.playerManager.isJumpHeldDown=sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
+    gameData.gameplayManager.playerManager.onHoldJump(dt);
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
@@ -88,7 +93,7 @@ int main(){
         float dt = clock.restart().asSeconds();
         if(dt>0.16) dt=0;
 
-        processInput(gameElements, gameData);
+        processInput(gameElements, gameData, dt);
 
         update(gameElements, gameData,dt);
 
