@@ -21,6 +21,9 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+
+        
+
         int ii=0;
         //jak daleko jestes w poziomie
         float levelProgress = 0.f;
@@ -58,6 +61,8 @@ class LevelManager{
         void createReszteLevela();
 
         void usuńLevel();
+
+        void ruszanieKamerą(sf::View& camera, float dt);
 
 
         //resetuje level

@@ -119,6 +119,12 @@ void LevelManager::usuńLevel(){
         objects.end()
     );
 }
+
+void LevelManager::ruszanieKamerą(sf::View& camera, float dt){
+    if(pojawionaKolumna==LevelTemplate.size()){
+        //rusz kamerą w lewo
+    }
+}
 #pragma endregion
 #pragma endregion
 
@@ -133,6 +139,7 @@ void LevelManager::resetLevel(){
 }
 
 void LevelManager::updateLevel(float dt){
+    
     createReszteLevela();
     przesunWszstkoWLewo(dt);
     levelProgress+=levelSpit*dt;
