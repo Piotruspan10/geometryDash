@@ -72,7 +72,7 @@ PlayerManager::PlayerManager() {
 
     makeIntoBox(size,hitbox);
     hitbox.setPosition(pos - size / 2.f);
-    makeIntoBox(sf::Vector2{size.x,15.f},feetBox);
+    makeIntoBox(sf::Vector2{size.x,5.f},feetBox);
     feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.y-5.f));
 }
 
@@ -97,8 +97,34 @@ void PlayerManager::reset() {
 }
 
 void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {
-    //check if the player is dead
+    // Kill the player on deadly objects or solid objects overlapping from the side.
+    const float playerLeft = hitbox.getPosition().x;
+    const float playerRight = playerLeft + size.x;
+    const float playerTop = hitbox.getPosition().y;
+    const float playerBottom = playerTop + size.y;
+    constexpr float verticalContactTolerance = 2.f;
 
+    for (const auto& o : objects) {
+        if (!checkCollision(hitbox, o->hitbox)) continue;
+        if (o->deadly) {
+            alive = false;
+            return;
+        }
+        if (!o->solid) continue;
+
+        float surfaceY;
+        const bool onTopSurface =
+            getVerticalSurfaceY(o->hitbox, playerLeft, playerRight, true, surfaceY) &&
+            std::abs(playerBottom - surfaceY) <= verticalContactTolerance;
+        const bool underBottomSurface =
+            getVerticalSurfaceY(o->hitbox, playerLeft, playerRight, false, surfaceY) &&
+            std::abs(playerTop - surfaceY) <= verticalContactTolerance;
+
+        if (!onTopSurface && !underBottomSurface) {
+            alive = false;
+            return;
+        }
+    }
 
     //calcute Y speed
     speedY+=currGravity*dt;
@@ -112,8 +138,6 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
     const float previousBottom = previousTop + size.y;
     const float nextTop = tempHitbox.getPosition().y;
     const float nextBottom = nextTop + size.y;
-    const float playerLeft = hitbox.getPosition().x;
-    const float playerRight = playerLeft + size.x;
     bool collided = false;
     float snapSurfaceY = speedY > 0.f ? std::numeric_limits<float>::max()
                                       : std::numeric_limits<float>::lowest();
@@ -163,8 +187,8 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
     for(auto& o : objects){
         if(!o->solid) continue;
         if(!checkCollision(feetBox,o->hitbox)) continue;
-        alive=false;
-        return;
+        grounded = true;
+        break;
     }
 
     //set coyote timer
@@ -191,4 +215,5 @@ void PlayerManager::internalJump() {
     if(!grounded && !canJumpFromOrb && coyoteTimer<=0) return;
     speedY= -jumpPower;
     jumpBufferTimer=0;
+    coyoteTimer=0;
 }

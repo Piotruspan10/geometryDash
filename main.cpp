@@ -60,8 +60,8 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.update(dt,objects);
-    gameData.gameplayManager.levelManager.objects[5]->pos.x--;
-    gameData.gameplayManager.levelManager.objects[5]->hitbox.setPosition(gameData.gameplayManager.levelManager.objects[5]->pos);
+    gameData.gameplayManager.levelManager.objects[10]->pos.x--;
+    gameData.gameplayManager.levelManager.objects[10]->hitbox.setPosition(gameData.gameplayManager.levelManager.objects[10]->pos);
 
 }
 
