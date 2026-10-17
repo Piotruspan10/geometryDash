@@ -21,14 +21,11 @@ struct GameData{
     GameState gameState = GameState::gameplay;
     
     GameplayManager gameplayManager;
-    VisualManager visualManager;
     MenuManager menuManager{gameplayManager,gameState};
+    VisualManager visualManager;
 
 
-    //temporary
-    std::vector<std::unique_ptr<BaseObject>> obj;
-    
-    GameData();
+    GameData(sf::RenderWindow& window);
 };
 
 struct MainGameElements{

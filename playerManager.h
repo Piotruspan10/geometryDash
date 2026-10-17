@@ -54,7 +54,4 @@ class PlayerManager{
 
     //this one doesnt trigger the jump buffer
     void internalJump();
-
-    //draws debug hitbox and position
-    void drawDebug(sf::RenderWindow& window);
 };

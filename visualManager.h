@@ -25,17 +25,38 @@ struct GameTextures{
 //ogarnia grafikę gameplayu
 class GameVisualManager{
     public:
+    GameplayManager& gameplayManager;
+    GameState& gameState;
+    sf::RenderWindow& window;
+
+    GameTextures textures;
+
+    GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT);
+
+    void drawLevelObjects();
+    void drawPlayer();
 };
 
 //ogarnia menu
 class MenuVisualManager{
     public:
+    MenuManager& menuManager;
+    sf::RenderWindow& window;
+    MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT);
 };
 
 
 //skleja oba visual managery w kupę
 class VisualManager{
     public:
+    GameplayManager& gameplayManager;
+    GameState& gameState;
+    MenuManager& menuManager;
+
+    sf::RenderWindow& window;
+
     GameVisualManager gameVisualManager;
     MenuVisualManager menuVisualManager;
+
+    VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT);
 };

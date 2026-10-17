@@ -4,7 +4,6 @@
 #include <cmath>
 #include <fstream>
 #include <sstream>
-//cośtam
 #include "gameData.h"
 #include "collision.h"
 #include "objects.h"
@@ -17,7 +16,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.setFramerateLimit(gameElements.framerate);
 }
 
-//whyuqhuyaghfhushf9iudshao
+
 void processInput(MainGameElements& gameElements, GameData& gameData){
     sf::Event event;
 
@@ -47,15 +46,18 @@ void processInput(MainGameElements& gameElements, GameData& gameData){
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
-    if(checkCollision(gameData.gameplayManager.playerManager.hitbox,gameData.obj[0]->hitbox)){
-        gameData.obj[0]->hitbox.setFillColor(sf::Color::Red);
-    }
-    else{
-        gameData.obj[0]->hitbox.setFillColor(sf::Color::White);
+    auto& objects = gameData.gameplayManager.levelManager.objects;
+    for(auto& object : objects){
+        if(checkCollision(gameData.gameplayManager.playerManager.hitbox,object->hitbox)){
+            object->hitbox.setFillColor(sf::Color::Red);
+        }
+        else{
+            object->hitbox.setFillColor(sf::Color::White);
+        }
     }
 
     //THIS IS TEMPORARY
-    gameData.gameplayManager.playerManager.update(dt,gameData.obj);
+    gameData.gameplayManager.playerManager.update(dt,objects);
 
 }
 
@@ -63,16 +65,16 @@ void render(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.clear(sf::Color(50,50,50));
 
     //THIS IS TEMPORARY
-    gameElements.window.draw(gameData.obj[0]->hitbox);
-    gameData.gameplayManager.playerManager.drawDebug(gameElements.window);
+    gameData.visualManager.gameVisualManager.drawLevelObjects();
+    gameData.visualManager.gameVisualManager.drawPlayer();
     //
     gameElements.window.display();
 }
 
 int main(){
     MainGameElements gameElements;
-    GameData gameData;
-    gameData.obj.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
+    GameData gameData{gameElements.window};
+    gameData.gameplayManager.levelManager.objects.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
 
     setup(gameElements, gameData);
 

@@ -99,21 +99,3 @@ void PlayerManager::internalJump() {
     speedY= -jumpPower;
     jumpBufferTimer=0;
 }
-
-void PlayerManager::drawDebug(sf::RenderWindow& window) {
-    sf::ConvexShape debugShape;
-    debugShape=hitbox;
-    debugShape.setFillColor(sf::Color(200,50,50,80));
-    window.draw(debugShape);
-
-    debugShape=feetBox;
-    debugShape.setFillColor(sf::Color(50,200,50,80));
-    window.draw(debugShape);
-
-    sf::CircleShape posPoint;
-    posPoint.setRadius(2);
-    posPoint.setOrigin(posPoint.getRadius(),posPoint.getRadius());
-    posPoint.setFillColor(sf::Color(50,50,200));
-    posPoint.setPosition(pos);
-    window.draw(posPoint);
-}

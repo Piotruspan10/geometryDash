@@ -8,7 +8,8 @@
 #include "visualManager.h"
 #include "commonValues.h"
 
-GameData::GameData(){
+GameData::GameData(sf::RenderWindow& window)
+    : visualManager{gameplayManager,gameState,menuManager,window}{
     
 }
 
