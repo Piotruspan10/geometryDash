@@ -72,6 +72,12 @@ void LevelManager::createColumn(int x){
     pojawionaKolumna++;
 }
 
+void LevelManager::updateLevel(float dt){
+    levelProgress+=levelSpit*dt;
+    createReszteLevela();
+    przesunWszstkoWLewo(dt);
+}
+
 void LevelManager::createPierwszyEkran(){
     for(int x=0; x<LevelTemplate.size(); x++){
         if(x<=CONST::windowSizeX/tileSize.x){
