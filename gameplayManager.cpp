@@ -17,6 +17,6 @@ void GameplayManager::update(float dt){
         levelManager.resetLevel();
     }
 
-    levelManager.przesunWszstkoWLewo(dt);
+    levelManager.updateLevel(dt);
     playerManager.update(dt, levelManager.objects);
 }

@@ -65,10 +65,6 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
     }
 
     //THIS IS TEMPORARY
-    gameData.gameplayManager.levelManager.levelProgress+=gameData.gameplayManager.levelManager.levelSpit*dt;
-    gameData.gameplayManager.playerManager.update(dt,objects);
-    gameData.gameplayManager.levelManager.przesunWszstkoWLewo(dt);
-    gameData.gameplayManager.levelManager.createReszteLevela();
     gameData.gameplayManager.update(dt);
 
 }

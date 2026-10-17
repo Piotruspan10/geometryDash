@@ -47,6 +47,7 @@ class LevelManager{
         //robi kolumne za pomocą createObject
         void createColumn(int x);
 
+        void updateLevel(float dt);
 
         void createPierwszyEkran();
 
