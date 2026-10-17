@@ -21,7 +21,7 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
-        int ii=levelProgress*tileSize.x;
+        int ii=0;
         //jak daleko jestes w poziomie
         float levelProgress = 0.f;
         //jeśli to widzisz to to usuń bo to nic nierobi
@@ -35,7 +35,7 @@ class LevelManager{
         float levelSpit=400;
         int pojawionaKolumna=0;
 
-        const float earlyObjectSpawnDistance = CONST::windowSizeX - (tileSize.x*2);
+        const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
         //podzespół readLevel
         void stringToVector(const std::vector<std::string>& LevelLine);
@@ -46,6 +46,8 @@ class LevelManager{
         void createObject(int nr,const sf::Vector2f& xy);
         //robi kolumne za pomocą createObject
         void createColumn(int x);
+        //reszta levela
+        void createColumn2(int x);
 
         void updateLevel(float dt);
 

@@ -71,11 +71,21 @@ void LevelManager::createColumn(int x){
     }
     pojawionaKolumna++;
 }
+void LevelManager::createColumn2(int x){
+    if(pojawionaKolumna>=LevelTemplate.size()){
+        return;
+    }
+    for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
+        sf::Vector2f xy{earlyObjectSpawnDistance-(levelProgress-ii),tileSize.y*wiersz};
+        createObject(LevelTemplate[x][y], xy);
+    }
+    pojawionaKolumna++;
+}
 
 void LevelManager::updateLevel(float dt){
-    levelProgress+=levelSpit*dt;
     createReszteLevela();
     przesunWszstkoWLewo(dt);
+    levelProgress+=levelSpit*dt;
 }
 
 void LevelManager::createPierwszyEkran(){
@@ -84,16 +94,16 @@ void LevelManager::createPierwszyEkran(){
             createColumn(x);
         }
     }
-    levelProgress+=pojawionaKolumna*tileSize.x;
-    ii=levelProgress*tileSize.x;
+    levelProgress=pojawionaKolumna*tileSize.x;
+    ii=levelProgress;
     
 }
 
 void LevelManager::createReszteLevela(){
     
-    while(ii<levelProgress){
-        createColumn(pojawionaKolumna);
-        ii+64;
+    if(ii<=levelProgress){
+        createColumn2(pojawionaKolumna);
+        ii+=tileSize.x;
     }
 }
 
@@ -109,6 +119,8 @@ void LevelManager::przesunWszstkoWLewo(float dt){
 void LevelManager::resetLevel(){
     objects.clear();
     levelProgress = 0.f;
+    pojawionaKolumna=0;
     createPierwszyEkran();
+    
     
 }
