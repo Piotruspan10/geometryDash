@@ -32,6 +32,7 @@ class LevelManager{
         //mapa poziomu w intach
         std::vector<std::vector<int>> LevelTemplate;
         float levelSpit=400;
+        int pojawionaKolumna=0;
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX - (tileSize.x*2);
 
