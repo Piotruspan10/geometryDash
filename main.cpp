@@ -15,7 +15,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
 
     gameElements.window.setFramerateLimit(gameElements.framerate);
     gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
-    gameData.gameplayManager.levelManager.createColumn(0);
+    gameData.gameplayManager.levelManager.createPierwszyEkran();
 }
 
 
@@ -60,8 +60,7 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.update(dt,objects);
-    gameData.gameplayManager.levelManager.objects[5]->pos.x--;
-    gameData.gameplayManager.levelManager.objects[5]->hitbox.setPosition(gameData.gameplayManager.levelManager.objects[5]->pos);
+    
 
 }
 
@@ -78,7 +77,7 @@ void render(MainGameElements& gameElements, GameData& gameData){
 int main(){
     MainGameElements gameElements;
     GameData gameData{gameElements.window};
-    gameData.gameplayManager.levelManager.objects.push_back(std::make_unique<Block>(sf::Vector2f{50,500}, 0, sf::Vector2f{300,30}));
+    
 
     setup(gameElements, gameData);
 

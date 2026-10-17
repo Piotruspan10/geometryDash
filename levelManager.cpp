@@ -57,9 +57,25 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
 
 //wkładać kolumne
 void LevelManager::createColumn(int x){
-    for(int y=0, wiersz=0; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
-        sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
+    for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
+        sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
         createOject(LevelTemplate[x][y], xy);
     }
 }
+
+void LevelManager::createPierwszyEkran(){
+    for(int x=0; x<LevelTemplate.size(); x++){
+        if(x<=CONST::windowSizeX/tileSize.x){
+            createColumn(x);
+        }
+    }
+}
+
 #pragma endregion
+
+void LevelManager::przesunWszstkoWLewo(){
+    for(int x=0; x<=objects.size()-1; x++){
+        objects[x]->pos.x--;
+        objects[x]->hitbox.setPosition(objects[x]->pos);
+    }
+}
