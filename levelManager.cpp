@@ -82,12 +82,8 @@ void LevelManager::createColumn2(int x){
     pojawionaKolumna++;
 }
 
-void LevelManager::updateLevel(float dt){
-    createReszteLevela();
-    przesunWszstkoWLewo(dt);
-    levelProgress+=levelSpit*dt;
-}
 
+#pragma region Level
 void LevelManager::createPierwszyEkran(){
     for(int x=0; x<LevelTemplate.size(); x++){
         if(x<=CONST::windowSizeX/tileSize.x){
@@ -107,14 +103,25 @@ void LevelManager::createReszteLevela(){
     }
 }
 
-#pragma endregion
-
 void LevelManager::przesunWszstkoWLewo(float dt){
     for(int x=0; x<=objects.size()-1; x++){
         objects[x]->pos.x =objects[x]->pos.x - (dt*levelSpit);
         objects[x]->hitbox.setPosition(objects[x]->pos);
     }
 }
+
+void LevelManager::usuńLevel(){
+    objects.erase(
+        std::remove_if(objects.begin(), objects.end(),
+            [](const std::unique_ptr<BaseObject>& object) {
+                return object->pos.x <= -64.f;
+            }),
+        objects.end()
+    );
+}
+#pragma endregion
+#pragma endregion
+
 
 void LevelManager::resetLevel(){
     objects.clear();
@@ -123,4 +130,11 @@ void LevelManager::resetLevel(){
     createPierwszyEkran();
     
     
+}
+
+void LevelManager::updateLevel(float dt){
+    createReszteLevela();
+    przesunWszstkoWLewo(dt);
+    levelProgress+=levelSpit*dt;
+    usuńLevel();
 }

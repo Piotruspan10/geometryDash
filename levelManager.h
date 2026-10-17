@@ -57,6 +57,8 @@ class LevelManager{
 
         void createReszteLevela();
 
+        void usuńLevel();
+
 
         //resetuje level
         void resetLevel();
