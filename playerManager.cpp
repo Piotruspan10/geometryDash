@@ -3,17 +3,77 @@
 #include <vector>
 #include <cmath>
 #include <memory>
+#include <algorithm>
+#include <limits>
 
 #include "playerManager.h"
 #include "objects.h"
 #include "collision.h"
+
+namespace {
+// Finds the upper or lower polygon edge that overlaps the player's horizontal span.
+bool getVerticalSurfaceY(const sf::ConvexShape& shape, float left, float right,
+                         bool topSurface, float& surfaceY) {
+    // These points include the shape's position, rotation, and other transforms.
+    const std::vector<sf::Vector2f> points = getPointsOfHitbox(shape);
+    if (points.size() < 3) return false;
+
+    // The polygon center lets us determine which direction each edge faces.
+    sf::Vector2f center{0.f, 0.f};
+    for (const sf::Vector2f& point : points) {
+        center += point;
+    }
+    center /= static_cast<float>(points.size());
+
+    bool foundSurface = false;
+    surfaceY = topSurface ? std::numeric_limits<float>::max()
+                          : std::numeric_limits<float>::lowest();
+
+    for (std::size_t i = 0; i < points.size(); ++i) {
+        const sf::Vector2f a = points[i];
+        const sf::Vector2f b = points[(i + 1) % points.size()];
+        const sf::Vector2f edge = b - a;
+        const float edgeLength = std::sqrt(edge.x * edge.x + edge.y * edge.y);
+        // Vertical edges cannot provide a y value for a given x.
+        if (edgeLength == 0.f || a.x == b.x) continue;
+
+        // Keep only edges whose outward normal points up for a floor,
+        // or down for a ceiling.
+        sf::Vector2f outwardNormal{edge.y / edgeLength, -edge.x / edgeLength};
+        const sf::Vector2f midpoint = (a + b) / 2.f;
+        const sf::Vector2f toCenter = center - midpoint;
+        if (outwardNormal.x * toCenter.x + outwardNormal.y * toCenter.y > 0.f) {
+            outwardNormal = -outwardNormal;
+        }
+
+        if (topSurface ? outwardNormal.y >= 0.f : outwardNormal.y <= 0.f) continue;
+
+        const float overlapLeft = std::max(left, std::min(a.x, b.x));
+        const float overlapRight = std::min(right, std::max(a.x, b.x));
+        if (overlapLeft > overlapRight) continue;
+
+        // Interpolate the edge height at both ends of the player's overlap.
+        const float slope = (b.y - a.y) / (b.x - a.x);
+        const float yAtLeft = a.y + (overlapLeft - a.x) * slope;
+        const float yAtRight = a.y + (overlapRight - a.x) * slope;
+        const float candidateY = topSurface ? std::min(yAtLeft, yAtRight)
+                                            : std::max(yAtLeft, yAtRight);
+        // Select the closest top edge or lowest underside among matching edges.
+        surfaceY = topSurface ? std::min(surfaceY, candidateY)
+                              : std::max(surfaceY, candidateY);
+        foundSurface = true;
+    }
+
+    return foundSurface;
+}
+}
 
 PlayerManager::PlayerManager() {
 
     makeIntoBox(size,hitbox);
     hitbox.setPosition(pos - size / 2.f);
     makeIntoBox(sf::Vector2{size.x,15.f},feetBox);
-    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.x-5.f));
+    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.y-5.f));
 }
 
 void PlayerManager::reset() {
@@ -37,6 +97,9 @@ void PlayerManager::reset() {
 }
 
 void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {
+    //check if the player is dead
+
+
     //calcute Y speed
     speedY+=currGravity*dt;
 
@@ -45,18 +108,47 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
     sf::ConvexShape tempHitbox = hitbox;
     tempHitbox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, movement));
 
-    for(auto& o : objects){
-        if(!o->solid) continue;
+    const float previousTop = hitbox.getPosition().y;
+    const float previousBottom = previousTop + size.y;
+    const float nextTop = tempHitbox.getPosition().y;
+    const float nextBottom = nextTop + size.y;
+    const float playerLeft = hitbox.getPosition().x;
+    const float playerRight = playerLeft + size.x;
+    bool collided = false;
+    float snapSurfaceY = speedY > 0.f ? std::numeric_limits<float>::max()
+                                      : std::numeric_limits<float>::lowest();
 
-        if(!checkCollision(tempHitbox,o->hitbox)) continue;
+    // Only resolve surfaces crossed during this frame, avoiding snaps from
+    // merely overlapping a polygon's side.
+    if (speedY != 0.f) {
+        for (const auto& o : objects) {
+            if (!o->solid) continue;
 
-        if (speedY >= 0.f) {
-            tempHitbox.setPosition(
-                tempHitbox.getPosition().x,
-                o->hitbox.getPosition().y - size.y
-            );
+            float surfaceY;
+            const bool topSurface = speedY > 0.f;
+            if (!getVerticalSurfaceY(o->hitbox, playerLeft, playerRight,
+                                     topSurface, surfaceY)) {
+                continue;
+            }
+
+            const bool crossedSurface = topSurface
+                ? previousBottom <= surfaceY && nextBottom >= surfaceY
+                : previousTop >= surfaceY && nextTop <= surfaceY;
+            if (!crossedSurface) continue;
+
+            // If several surfaces were crossed, resolve the first one reached.
+            if (!collided || (topSurface ? surfaceY < snapSurfaceY
+                                         : surfaceY > snapSurfaceY)) {
+                snapSurfaceY = surfaceY;
+                collided = true;
+            }
         }
+    }
 
+    if (collided) {
+        // Align the player's bottom with a floor, or top with a ceiling.
+        const float snappedY = speedY > 0.f ? snapSurfaceY - size.y : snapSurfaceY;
+        tempHitbox.setPosition(tempHitbox.getPosition().x, snappedY);
         speedY = 0.f;
     }
 
@@ -67,11 +159,12 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
 
     //check grounded state
     grounded=false;
-    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.x-5.f));
+    feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.y-5.f));
     for(auto& o : objects){
         if(!o->solid) continue;
         if(!checkCollision(feetBox,o->hitbox)) continue;
-        grounded = true;
+        alive=false;
+        return;
     }
 
     //set coyote timer

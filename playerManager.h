@@ -26,7 +26,7 @@ class PlayerManager{
     bool alive=true;
     PlayerType type = PlayerType::cube;
 
-    sf::Vector2f pos={100,400};
+    sf::Vector2f pos={100,450};
     sf::ConvexShape hitbox;
     sf::ConvexShape feetBox;
     const sf::Vector2f size{50.f,50.f};
