@@ -14,6 +14,8 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     }
 
     gameElements.window.setFramerateLimit(gameElements.framerate);
+    gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
+    gameData.gameplayManager.levelManager.createColumn(0);
 }
 
 
@@ -58,6 +60,8 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 
     //THIS IS TEMPORARY
     gameData.gameplayManager.playerManager.update(dt,objects);
+    gameData.gameplayManager.levelManager.objects[5]->pos.x--;
+    gameData.gameplayManager.levelManager.objects[5]->hitbox.setPosition(gameData.gameplayManager.levelManager.objects[5]->pos);
 
 }
 

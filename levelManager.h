@@ -23,13 +23,13 @@ class LevelManager{
         //jeśli to widzisz to to usuń bo to nic nierobi
         std::vector<std::vector<int>> levelObjectsCodes;
         //wielkość bloku
-        sf::Vector2f tileSize{30.f,30.f};
+        sf::Vector2f tileSize{52.f,52.f};
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
         std::vector<std::vector<int>> LevelTemplate;
 
-        const float earlyObjectSpawnDistance = CONST::windowSizeX + (tileSize.x*2);
+        const float earlyObjectSpawnDistance = CONST::windowSizeX - (tileSize.x*2);
 
         //podzespół readLevel
         void stringToVector(const std::vector<std::string>& LevelLine);

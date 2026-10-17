@@ -57,7 +57,7 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
 
 //wkładać kolumne
 void LevelManager::createColumn(int x){
-    for(int y=0, wiersz=1; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
+    for(int y=0, wiersz=0; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
         sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
         createOject(LevelTemplate[x][y], xy);
     }
