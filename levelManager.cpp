@@ -7,14 +7,15 @@
 #include "levelManager.h"
 #include "objects.h"
 
-void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern, std::vector<std::vector<int>>& levelTemplate){
-    levelTemplate.resize(LevelPatern.size());
+#pragma region Mapa
+void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
+    LevelTemplate.resize(LevelPatern.size());
     for(int x=0; x<=LevelPatern.size()-1; x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
         for(int j=0; j<=LevelPatern[x].size()-1; j++){
             if(LevelPatern[x][j]==','){
-                levelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
+                LevelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
                 tymczasowy="";
                 LiczpaLiczb++;
             }
@@ -25,7 +26,8 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern, s
     }
 }
 
-void LevelManager::readLevel(const std::string& fileName, std::vector<std::vector<int>>& LevelTemplate){
+//wkładać nazwe pliku
+void LevelManager::readLevel(const std::string& fileName){
     std::string levelLine;
     std::vector<std::string> levelPatern;
     std::ifstream LevelTxt;
@@ -33,7 +35,7 @@ void LevelManager::readLevel(const std::string& fileName, std::vector<std::vecto
     while(std::getline(LevelTxt, levelLine)){
         levelPatern.push_back(levelLine);
     }
-    stringToVector(levelPatern,LevelTemplate);
+    stringToVector(levelPatern);
     LevelTxt.close();
 }
 
@@ -49,8 +51,11 @@ void LevelManager::createOject(int nr,const sf::Vector2f& xy){
     }
 }
 
-// zrobić z tego kolumne
-void LevelManager::drawObject(int x, int y,const std::vector<std::vector<int>>& LevelTemplate, int wiersz){
-    sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
-    createOject(LevelTemplate[x][y], xy);
+//wkładać kolumne
+void LevelManager::createColumn(int x){
+    for(int y=0, wiersz=1; y<=LevelTemplate[x].size()-1; y++, wiersz++){   
+        sf::Vector2f xy{earlyObjectSpawnDistance,tileSize.y*wiersz};
+        createOject(LevelTemplate[x][y], xy);
+    }
 }
+#pragma endregion
