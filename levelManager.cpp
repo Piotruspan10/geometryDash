@@ -66,6 +66,7 @@ void LevelManager::createColumn(int x){
         sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
         createObject(LevelTemplate[x][y], xy);
     }
+    pojawionaKolumna++;
 }
 
 void LevelManager::createPierwszyEkran(){
