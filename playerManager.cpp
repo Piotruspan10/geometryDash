@@ -76,14 +76,29 @@ PlayerManager::PlayerManager() {
     feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.y-5.f));
 }
 
+void PlayerManager::setPlayerMode(const PlayerType& newType){
+    switch (newType)
+    {
+    case PlayerType::cube:
+        type=PlayerType::cube;
+        currGravity=cubeGravity;
+        break;
+    case PlayerType::ship:
+        type=PlayerType::ship;
+        currGravity=shipGravity;
+        break;
+    }
+}
+
 void PlayerManager::reset() {
     alive=true;
     grounded=false;
     canJumpFromOrb=false;
 
-    pos={100,542};
+    pos=startPos;
     speedY = 0;
-    currGravity = baseGravity;
+    
+    setPlayerMode(PlayerType::cube);
 
     hitbox.setPointCount(4);
     hitbox.setPoint(0,{0,0});
@@ -212,8 +227,16 @@ void PlayerManager::jump() {
 }
 
 void PlayerManager::internalJump() {
+    if(type!=PlayerType::cube) return;
     if(!grounded && !canJumpFromOrb && coyoteTimer<=0) return;
-    speedY= -jumpPower;
+    speedY= -cubeJumpPower;
     jumpBufferTimer=0;
     coyoteTimer=0;
+}
+
+void PlayerManager::onHoldJump(const float dt){
+    if(!isJumpHeldDown) return;
+    if(type!=PlayerType::ship) return;
+
+    speedY-=shipThrustPower*dt;
 }
