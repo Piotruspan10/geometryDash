@@ -16,6 +16,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.setFramerateLimit(gameElements.framerate);
     gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
     gameData.gameplayManager.levelManager.createPierwszyEkran();
+    gameData.gameplayManager.levelManager.levelProgress=gameData.gameplayManager.levelManager.pojawionaKolumna*gameData.gameplayManager.levelManager.tileSize.x;
 
     gameData.gameplayManager.playerManager.setPlayerMode(PlayerType::ship);
 }
@@ -64,9 +65,10 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
     }
 
     //THIS IS TEMPORARY
+    gameData.gameplayManager.levelManager.levelProgress+=gameData.gameplayManager.levelManager.levelSpit*dt;
     gameData.gameplayManager.playerManager.update(dt,objects);
     gameData.gameplayManager.levelManager.przesunWszstkoWLewo(dt);
-
+    gameData.gameplayManager.levelManager.createReszteLevela();
 
 }
 

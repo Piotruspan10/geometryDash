@@ -21,6 +21,7 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+        int ii=0;
         //jak daleko jestes w poziomie
         float levelProgress = 0.f;
         //jeśli to widzisz to to usuń bo to nic nierobi
@@ -50,6 +51,8 @@ class LevelManager{
         void createPierwszyEkran();
 
         void przesunWszstkoWLewo(float dt);
+
+        void createReszteLevela();
 
 
         //resetuje level

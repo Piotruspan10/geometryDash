@@ -77,6 +77,16 @@ void LevelManager::createPierwszyEkran(){
     }
 }
 
+void LevelManager::createReszteLevela(){
+    if(pojawionaKolumna>=LevelTemplate.size()){
+        return;
+    }
+    if(ii<=levelProgress){
+        createColumn(pojawionaKolumna);
+        ii+64;
+    }
+}
+
 #pragma endregion
 
 void LevelManager::przesunWszstkoWLewo(float dt){
