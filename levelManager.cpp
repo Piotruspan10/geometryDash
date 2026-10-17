@@ -62,6 +62,9 @@ void LevelManager::createObject(int nr,const sf::Vector2f& xy){
 
 //wkładać kolumne
 void LevelManager::createColumn(int x){
+    if(pojawionaKolumna>=LevelTemplate.size()){
+        return;
+    }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
         createObject(LevelTemplate[x][y], xy);
@@ -75,13 +78,14 @@ void LevelManager::createPierwszyEkran(){
             createColumn(x);
         }
     }
+    levelProgress+=pojawionaKolumna*tileSize.x;
+    ii=levelProgress*tileSize.x;
+    
 }
 
 void LevelManager::createReszteLevela(){
-    if(pojawionaKolumna>=LevelTemplate.size()){
-        return;
-    }
-    if(ii<=levelProgress){
+    
+    while(ii<levelProgress){
         createColumn(pojawionaKolumna);
         ii+64;
     }
@@ -100,4 +104,5 @@ void LevelManager::resetLevel(){
     objects.clear();
     levelProgress = 0.f;
     createPierwszyEkran();
+    
 }

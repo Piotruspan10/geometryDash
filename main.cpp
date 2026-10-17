@@ -16,7 +16,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.setFramerateLimit(gameElements.framerate);
     gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
     gameData.gameplayManager.levelManager.createPierwszyEkran();
-    gameData.gameplayManager.levelManager.levelProgress=gameData.gameplayManager.levelManager.pojawionaKolumna*gameData.gameplayManager.levelManager.tileSize.x;
+    
 
     gameData.gameplayManager.playerManager.setPlayerMode(PlayerType::ship);
 }
