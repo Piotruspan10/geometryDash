@@ -81,7 +81,7 @@ void PlayerManager::reset() {
     grounded=false;
     canJumpFromOrb=false;
 
-    pos={100,400};
+    pos={100,450};
     speedY = 0;
     currGravity = baseGravity;
 
