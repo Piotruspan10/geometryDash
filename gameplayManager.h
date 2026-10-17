@@ -21,5 +21,7 @@ class GameplayManager{
     PlayerManager playerManager;
     LevelManager levelManager;
 
+    void update(float dt);
+
     GameplayManager();
 };

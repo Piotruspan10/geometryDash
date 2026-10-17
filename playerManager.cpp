@@ -82,10 +82,12 @@ void PlayerManager::setPlayerMode(const PlayerType& newType){
     case PlayerType::cube:
         type=PlayerType::cube;
         currGravity=cubeGravity;
+        maxVerticalSpeed=cubeMaxVerticalSpeed;
         break;
     case PlayerType::ship:
         type=PlayerType::ship;
         currGravity=shipGravity;
+        maxVerticalSpeed=shipMaxVerticalSpeed;
         break;
     }
 }
@@ -143,6 +145,10 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
 
     //calcute Y speed
     speedY+=currGravity*dt;
+
+    //clamp y speed
+    if(speedY<-maxVerticalSpeed.first) speedY=-maxVerticalSpeed.first;
+    if(speedY>maxVerticalSpeed.second) speedY=maxVerticalSpeed.second;
 
     //check Y movement
     const float movement = speedY * dt;
