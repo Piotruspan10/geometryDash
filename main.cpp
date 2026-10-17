@@ -86,6 +86,7 @@ int main(){
 
     while (gameElements.window.isOpen()){
         float dt = clock.restart().asSeconds();
+        if(dt>0.16) dt=0;
 
         processInput(gameElements, gameData);
 
