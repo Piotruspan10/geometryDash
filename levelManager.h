@@ -20,6 +20,8 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
+        //jak daleko jestes w poziomie
+        float levelProgress = 0.f;
         //jeśli to widzisz to to usuń bo to nic nierobi
         std::vector<std::vector<int>> levelObjectsCodes;
         //wielkość bloku
@@ -41,10 +43,15 @@ class LevelManager{
         //robi kolumne za pomocą createObject
         void createColumn(int x);
 
+<<<<<<< HEAD
         void createPierwszyEkran();
 
         void przesunWszstkoWLewo();
 
+=======
+        //resetuje level
+        void resetLevel();
+>>>>>>> fb60c02d0410a12612a8312b51e6a9380324cf47
 
         LevelManager();
 };

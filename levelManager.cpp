@@ -63,6 +63,7 @@ void LevelManager::createColumn(int x){
     }
 }
 
+<<<<<<< HEAD
 void LevelManager::createPierwszyEkran(){
     for(int x=0; x<LevelTemplate.size(); x++){
         if(x<=CONST::windowSizeX/tileSize.x){
@@ -79,3 +80,10 @@ void LevelManager::przesunWszstkoWLewo(){
         objects[x]->hitbox.setPosition(objects[x]->pos);
     }
 }
+=======
+void LevelManager::resetLevel(){
+    objects.clear();
+}
+
+#pragma endregion
+>>>>>>> fb60c02d0410a12612a8312b51e6a9380324cf47
