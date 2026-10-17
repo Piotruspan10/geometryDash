@@ -27,7 +27,7 @@ class PlayerManager{
     bool alive=true;
     PlayerType type = PlayerType::cube;
 
-    sf::Vector2f startPos{100,542};
+    sf::Vector2f startPos{128,542};
     sf::Vector2f pos = startPos;
     sf::ConvexShape hitbox;
     sf::ConvexShape feetBox;
@@ -36,10 +36,12 @@ class PlayerManager{
     //cube stats
     const float cubeGravity = 3600.f;
     const float cubeJumpPower = 960.f;
+    const std::pair<float,float> cubeMaxVerticalSpeed = {3000,3000};
 
     //ship stats
     const float shipGravity = 2000.f;
-    const float shipThrustPower = 4000.f;
+    const float shipThrustPower = 3500.f;
+    const std::pair<float,float> shipMaxVerticalSpeed = {500,500};
 
     //general jump stats
     float speedY = 0;
@@ -47,6 +49,9 @@ class PlayerManager{
     bool grounded=true;
     bool canJumpFromOrb = false;
     bool isJumpHeldDown = false;
+
+    //first one is up speed, second one is down speed
+    std::pair<float,float> maxVerticalSpeed = cubeMaxVerticalSpeed;
 
     //jump helper stats
     const float coyoteTime=0.10f;

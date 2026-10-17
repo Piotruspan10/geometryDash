@@ -10,3 +10,13 @@
 GameplayManager::GameplayManager(){
 
 }
+
+void GameplayManager::update(float dt){
+    if(!playerManager.alive){
+        playerManager.reset();
+        levelManager.resetLevel();
+    }
+
+    levelManager.przesunWszstkoWLewo(dt);
+    playerManager.update(dt, levelManager.objects);
+}

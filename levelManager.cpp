@@ -95,3 +95,9 @@ void LevelManager::przesunWszstkoWLewo(float dt){
         objects[x]->hitbox.setPosition(objects[x]->pos);
     }
 }
+
+void LevelManager::resetLevel(){
+    objects.clear();
+    levelProgress = 0.f;
+    createPierwszyEkran();
+}
