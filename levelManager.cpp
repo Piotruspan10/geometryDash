@@ -18,7 +18,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     for(const auto& s : LevelPatern){
         maxSize=std::max(maxSize,int(s.size()));
     }
-    LevelTemplate.resize(maxSize);
+    LevelTemplate.resize(maxSize/2.f + 1);
     for(int x=0; x<=LevelPatern.size()-1; x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
@@ -35,7 +35,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     }
 
     //kiedy skończyć level (mozńa zmieniać tą dodatnią wartość)
-    endLevelDistance=maxSize*tileSize.x + 1210.f;
+    endLevelDistance=(maxSize/2.f)*tileSize.x + 1210.f;
 }
 
 //wkładać nazwe pliku
