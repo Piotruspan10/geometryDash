@@ -20,7 +20,7 @@
 struct GameData{
     GameState gameState = GameState::gameplay;
     
-    GameplayManager gameplayManager;
+    GameplayManager gameplayManager{gameState};
     MenuManager menuManager{gameplayManager,gameState};
     VisualManager visualManager;
 

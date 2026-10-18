@@ -7,16 +7,24 @@
 #include "playerManager.h"
 #include "levelManager.h"
 
-GameplayManager::GameplayManager(){
+GameplayManager::GameplayManager(GameState& gamestateT) :
+    gamestate(gamestateT){
 
 }
 
 void GameplayManager::update(float dt){
+    if(gamestate != GameState::gameplay) return;
+
     if(!playerManager.alive){
         playerManager.reset();
         levelManager.resetLevel();
     }
 
-    levelManager.updateLevel(dt);
-    playerManager.update(dt, levelManager.objects);
+    if(!levelManager.levelEnded){
+        levelManager.updateLevel(dt);
+        playerManager.update(dt, levelManager.objects);
+    }
+    else{
+        gamestate = GameState::mainMenu;
+    }
 }

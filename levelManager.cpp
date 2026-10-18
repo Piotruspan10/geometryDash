@@ -14,8 +14,8 @@ LevelManager::LevelManager(){
 
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
-        int maxSize=0;
-    for(const auto&s : LevelPatern){
+    int maxSize=0;
+    for(const auto& s : LevelPatern){
         maxSize=std::max(maxSize,int(s.size()));
     }
     LevelTemplate.resize(maxSize);
@@ -33,6 +33,9 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
             }
         }
     }
+
+    //kiedy skończyć level (mozńa zmieniać tą dodatnią wartość)
+    endLevelDistance=maxSize*tileSize.x + 1210.f;
 }
 
 //wkładać nazwe pliku
@@ -76,7 +79,7 @@ void LevelManager::createColumn2(int x){
         return;
     }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
-        sf::Vector2f xy{earlyObjectSpawnDistance-(levelProgress-ii),tileSize.y*wiersz};
+        sf::Vector2f xy{earlyObjectSpawnDistance-(levelProgress-spawnNewColumnDistance),tileSize.y*wiersz};
         createObject(LevelTemplate[x][y], xy);
     }
     pojawionaKolumna++;
@@ -91,30 +94,30 @@ void LevelManager::createPierwszyEkran(){
         }
     }
     levelProgress=pojawionaKolumna*tileSize.x;
-    ii=levelProgress;
+    spawnNewColumnDistance=levelProgress;
     
 }
 
 void LevelManager::createReszteLevela(){
     
-    if(ii<=levelProgress){
+    if(spawnNewColumnDistance<=levelProgress){
         createColumn2(pojawionaKolumna);
-        ii+=tileSize.x;
+        spawnNewColumnDistance+=tileSize.x;
     }
 }
 
-void LevelManager::przesunWszstkoWLewo(float dt){
-    for(int x=0; x<=objects.size()-1; x++){
-        objects[x]->pos.x =objects[x]->pos.x - (dt*levelSpit);
-        objects[x]->hitbox.setPosition(objects[x]->pos);
+void LevelManager::przesunWszystkoWLewo(float dt){
+    for(auto& o : objects){
+        o->pos.x -= dt*levelSpeed;
+        o->hitbox.setPosition(o->pos);
     }
 }
 
-void LevelManager::usuńLevel(){
+void LevelManager::usunNiepotrzebnyLevel(){
     objects.erase(
         std::remove_if(objects.begin(), objects.end(),
-            [](const std::unique_ptr<BaseObject>& object) {
-                return object->pos.x <= -64.f;
+            [this](const std::unique_ptr<BaseObject>& object) {
+                return object->pos.x <= objectDespawnDistance;
             }),
         objects.end()
     );
@@ -133,15 +136,21 @@ void LevelManager::resetLevel(){
     objects.clear();
     levelProgress = 0.f;
     pojawionaKolumna=0;
+    levelEnded=false;
     createPierwszyEkran();
     
     
 }
 
 void LevelManager::updateLevel(float dt){
+    if(levelProgress>endLevelDistance){
+        levelEnded=true;
+        objects.clear();
+        return;
+    }
     
     createReszteLevela();
-    przesunWszstkoWLewo(dt);
-    levelProgress+=levelSpit*dt;
-    usuńLevel();
+    przesunWszystkoWLewo(dt);
+    levelProgress+=levelSpeed*dt;
+    usunNiepotrzebnyLevel();
 }

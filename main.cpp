@@ -54,27 +54,26 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
 }
 
 void update(MainGameElements& gameElements, GameData& gameData, float dt){
-    auto& objects = gameData.gameplayManager.levelManager.objects;
-    for(auto& object : objects){
-        if(checkCollision(gameData.gameplayManager.playerManager.hitbox,object->hitbox)){
-            object->hitbox.setFillColor(sf::Color::Red);
+    if(gameData.gameState == GameState::gameplay){
+        for(auto& o : gameData.gameplayManager.levelManager.objects){
+            if(checkCollision(gameData.gameplayManager.playerManager.hitbox,o->hitbox)){
+                o->hitbox.setFillColor(sf::Color::Red);
+            }
+            else{
+                o->hitbox.setFillColor(sf::Color::White);
+            }
         }
-        else{
-            object->hitbox.setFillColor(sf::Color::White);
-        }
+        gameData.gameplayManager.update(dt);
     }
-
-    //THIS IS TEMPORARY
-    gameData.gameplayManager.update(dt);
-
 }
 
 void render(MainGameElements& gameElements, GameData& gameData){
     gameElements.window.clear(sf::Color(50,50,50));
 
-    //THIS IS TEMPORARY
-    gameData.visualManager.gameVisualManager.drawLevelObjects();
-    gameData.visualManager.gameVisualManager.drawPlayer();
+    if(gameData.gameState == GameState::gameplay){
+        gameData.visualManager.gameVisualManager.drawLevelObjects();
+        gameData.visualManager.gameVisualManager.drawPlayer();
+    }
     //
     gameElements.window.display();
 }

@@ -21,7 +21,9 @@ class GameplayManager{
     PlayerManager playerManager;
     LevelManager levelManager;
 
+    GameState& gamestate;
+
     void update(float dt);
 
-    GameplayManager();
+    GameplayManager(GameState& gamestateT);
 };

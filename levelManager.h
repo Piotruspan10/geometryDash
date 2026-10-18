@@ -23,21 +23,29 @@ class LevelManager{
     public:
 
         
-
-        int ii=0;
+        //na jakim dystansie spawnować nową kolumnę
+        int spawnNewColumnDistance=0;
         //jak daleko jestes w poziomie
         float levelProgress = 0.f;
-        //jeśli to widzisz to to usuń bo to nic nierobi
-        std::vector<std::vector<int>> levelObjectsCodes;
         //wielkość bloku
         sf::Vector2f tileSize{64.f,64.f};
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
         std::vector<std::vector<int>> LevelTemplate;
-        float levelSpit=400;
+        float levelSpeed=400;
+        //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
 
+        //kiedy skończyć level
+        float endLevelDistance=0;
+        //czy poziom się skończył
+        bool levelEnded=false;
+
+        //kiedy despawnować obiekty
+        float objectDespawnDistance = -64;
+        //kiedy despawnować jak będziemy ruszać kamerę w lewo
+        float endLevelDespawnDistance = -1280;
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
         //podzespół readLevel
@@ -56,11 +64,11 @@ class LevelManager{
 
         void createPierwszyEkran();
 
-        void przesunWszstkoWLewo(float dt);
+        void przesunWszystkoWLewo(float dt);
 
         void createReszteLevela();
 
-        void usuńLevel();
+        void usunNiepotrzebnyLevel();
 
         void ruszanieKamerą(sf::View& camera, float dt);
 
