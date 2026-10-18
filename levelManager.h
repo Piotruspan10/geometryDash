@@ -45,8 +45,7 @@ class LevelManager{
 
         //kiedy despawnować obiekty
         float objectDespawnDistance = -64;
-        //kiedy despawnować jak będziemy ruszać kamerę w lewo
-        float endLevelDespawnDistance = -1280;
+
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
         //podzespół readLevel

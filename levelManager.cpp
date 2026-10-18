@@ -126,7 +126,10 @@ void LevelManager::usunNiepotrzebnyLevel(){
 
 void LevelManager::ruszanieKamerą(float dt){
     if(pojawionaKolumna==LevelTemplate.size()){
-        
+        sf::View view = window.getView();
+        view.setCenter(view.getCenter() - sf::Vector2f(levelSpeed * dt, 0.f));
+        window.setView(view);
+        objectDespawnDistance-=levelSpeed*dt;
     }
 }
 #pragma endregion
@@ -139,6 +142,7 @@ void LevelManager::resetLevel(){
     pojawionaKolumna=0;
     levelEnded=false;
     createPierwszyEkran();
+    objectDespawnDistance=-tileSize.x;
     
     
 }
@@ -150,7 +154,9 @@ void LevelManager::updateLevel(float dt){
         return;
     }
     
+    
     createReszteLevela();
+    ruszanieKamerą(dt);
     przesunWszystkoWLewo(dt);
     levelProgress+=levelSpeed*dt;
     usunNiepotrzebnyLevel();
