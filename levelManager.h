@@ -34,7 +34,7 @@ class LevelManager{
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
         std::vector<std::vector<int>> LevelTemplate;
-        float levelSpeed=400;
+        float levelSpeed=450;
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
 

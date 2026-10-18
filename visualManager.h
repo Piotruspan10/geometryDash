@@ -19,7 +19,7 @@
 
 //tekstury do gry są tutaj
 struct GameTextures{
-
+    sf::Texture kiub;
 };
 
 //ogarnia grafikę gameplayu
@@ -32,6 +32,7 @@ class GameVisualManager{
     GameTextures textures;
 
     GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT);
+    void LoadTekstury();
 
     void drawLevelObjects();
     void drawPlayer();

@@ -18,7 +18,8 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameData.gameplayManager.levelManager.createPierwszyEkran();
     
 
-    gameData.gameplayManager.playerManager.setPlayerMode(PlayerType::ship);
+
+    gameData.visualManager.gameVisualManager.LoadTekstury();
 }
 
 
@@ -68,7 +69,7 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 }
 
 void render(MainGameElements& gameElements, GameData& gameData){
-    gameElements.window.clear(sf::Color(50,50,50));
+    gameElements.window.clear(sf::Color(50,50,150));
 
     if(gameData.gameState == GameState::gameplay){
         gameData.visualManager.gameVisualManager.drawLevelObjects();

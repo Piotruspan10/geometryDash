@@ -8,6 +8,13 @@
 #include "menuManager.h"
 #include "commonValues.h"
 
+void GameVisualManager::LoadTekstury(){
+    if(textures.kiub.loadFromFile("assets/textures/kiub.png")==false){
+        window.close();
+    }
+}
+
+
 GameVisualManager::GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT)
         : gameplayManager(gameplayManagerT),
             gameState(gameStateT),
@@ -20,9 +27,11 @@ void GameVisualManager::drawLevelObjects(){
    }
 }
 void GameVisualManager::drawPlayer(){
+
     sf::ConvexShape debugShape;
     debugShape=gameplayManager.playerManager.hitbox;
-    debugShape.setFillColor(sf::Color(200,50,50,80));
+    debugShape.setTexture(&textures.kiub);
+    
     window.draw(debugShape);
 
     debugShape=gameplayManager.playerManager.feetBox;
