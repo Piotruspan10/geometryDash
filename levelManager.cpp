@@ -8,7 +8,8 @@
 #include "levelManager.h"
 #include "objects.h"
 
-LevelManager::LevelManager(){
+LevelManager::LevelManager(sf::RenderWindow& windowT) :
+    window(windowT){
 
 }
 
