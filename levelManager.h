@@ -70,7 +70,7 @@ class LevelManager{
 
         void usunNiepotrzebnyLevel();
 
-        void ruszanieKamerą(sf::View& camera, float dt);
+        void ruszanieKamerą(float dt);
 
 
         //resetuje level

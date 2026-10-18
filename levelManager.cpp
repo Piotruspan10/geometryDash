@@ -123,9 +123,9 @@ void LevelManager::usunNiepotrzebnyLevel(){
     );
 }
 
-void LevelManager::ruszanieKamerą(sf::View& camera, float dt){
+void LevelManager::ruszanieKamerą(float dt){
     if(pojawionaKolumna==LevelTemplate.size()){
-        //rusz kamerą w lewo
+        
     }
 }
 #pragma endregion
