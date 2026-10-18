@@ -21,7 +21,8 @@
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
-
+        //okienko
+        sf::RenderWindow& window;
         
         //na jakim dystansie spawnować nową kolumnę
         int spawnNewColumnDistance=0;
@@ -77,5 +78,5 @@ class LevelManager{
         void resetLevel();
 
 
-        LevelManager();
+        LevelManager(sf::RenderWindow& windowT);
 };

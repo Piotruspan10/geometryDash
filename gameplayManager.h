@@ -25,5 +25,5 @@ class GameplayManager{
 
     void update(float dt);
 
-    GameplayManager(GameState& gamestateT);
+    GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT);
 };

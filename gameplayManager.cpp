@@ -7,8 +7,9 @@
 #include "playerManager.h"
 #include "levelManager.h"
 
-GameplayManager::GameplayManager(GameState& gamestateT) :
-    gamestate(gamestateT){
+GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT) :
+    gamestate(gamestateT),
+    levelManager(windowT){
 
 }
 
