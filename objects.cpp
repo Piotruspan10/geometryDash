@@ -21,7 +21,7 @@ Block::Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     hitbox.setPoint(1,{tileSize.x,0});
     hitbox.setPoint(2,{tileSize.x,tileSize.y});
     hitbox.setPoint(3,{0,tileSize.y});
-    hitbox.setPosition(pos);
+    hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
@@ -42,7 +42,7 @@ Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     hitbox.setPoint(0,{tileSize.x/2.f,0});
     hitbox.setPoint(1,{tileSize.x,tileSize.y});
     hitbox.setPoint(2,{0,tileSize.y});
-    hitbox.setPosition(pos);
+    hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
@@ -63,7 +63,7 @@ ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/2.f});
     hitbox.setPoint(1,{tileSize.x,tileSize.y});
     hitbox.setPoint(2,{0,tileSize.y});
-    hitbox.setPosition(pos);
+    hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
@@ -85,7 +85,7 @@ CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     hitbox.setPoint(1,{tileSize.x,0});
     hitbox.setPoint(2,{tileSize.x,tileSize.y*2.f});
     hitbox.setPoint(3,{0,tileSize.y*2.f});
-    hitbox.setPosition(pos);
+    hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
@@ -107,7 +107,7 @@ ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     hitbox.setPoint(1,{tileSize.x,0});
     hitbox.setPoint(2,{tileSize.x,tileSize.y*2.f});
     hitbox.setPoint(3,{0,tileSize.y*2.f});
-    hitbox.setPosition(pos);
+    hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y};

@@ -23,6 +23,10 @@ class GameplayManager{
 
     GameState& gamestate;
 
+    const float cameraBoundry = levelManager.tileSize.y * 3.f;
+
+    void updateCameraY();
+
     void update(float dt);
 
     GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT);

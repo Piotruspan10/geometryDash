@@ -21,7 +21,7 @@ enum class ObjectType{
 struct BaseObject{
     protected:
     sf::Vector2f pos{0,0};
-    
+
     public:
     ObjectType type = ObjectType::none;
 
@@ -33,6 +33,7 @@ struct BaseObject{
     sf::ConvexShape hitbox;
     float rotation=0;
 
+    //handles setting both pos and hitbox position
     void setPosition(const sf::Vector2f& newPos);
     sf::Vector2f getPos(){ return pos; }
 };

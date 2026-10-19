@@ -38,6 +38,12 @@ class LevelManager{
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
 
+        //the top of the level
+        float levelTop = 0.f;
+        //the bottom of the level, set while loading level
+        float levelBottom = 0.f;
+
+
         //kiedy skończyć level
         float endLevelDistance=0;
         //czy poziom się skończył

@@ -37,6 +37,8 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
 
     //kiedy skończyć level (mozńa zmieniać tą dodatnią wartość)
     endLevelDistance=(maxSize/2.f)*tileSize.x + 1210.f;
+
+    levelBottom = tileSize.x * LevelPatern.size();
 }
 
 //wkładać nazwe pliku

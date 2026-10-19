@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <algorithm>
 
 #include "gameplayManager.h"
 #include "playerManager.h"
@@ -11,6 +12,40 @@ GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT
     gamestate(gamestateT),
     levelManager(windowT){
 
+}
+
+void GameplayManager::updateCameraY(){
+    sf::View view = levelManager.window.getView();
+    const sf::Vector2f viewSize = view.getSize();
+    const float halfViewHeight = viewSize.y / 2.f;
+    const float boundary = std::min(cameraBoundry, halfViewHeight);
+    const float viewTop = view.getCenter().y - halfViewHeight;
+    const float viewBottom = view.getCenter().y + halfViewHeight;
+    float cameraY = view.getCenter().y;
+
+    //Keep the camera still until the player reaches the vertical dead-zone edge.
+    if(playerManager.pos.y < viewTop + boundary){
+        cameraY = playerManager.pos.y + halfViewHeight - boundary;
+    }
+    else if(playerManager.pos.y > viewBottom - boundary){
+        cameraY = playerManager.pos.y - halfViewHeight + boundary;
+    }
+
+    //Clamp the view to the level, or center it if the level is shorter than the view.
+    const float minCameraY = levelManager.levelTop + halfViewHeight;
+    const float maxCameraY = levelManager.levelBottom - halfViewHeight;
+    if(levelManager.levelBottom - levelManager.levelTop <= viewSize.y){
+        cameraY = (levelManager.levelTop + levelManager.levelBottom) / 2.f;
+    }
+    else if(cameraY < minCameraY){
+        cameraY = minCameraY;
+    }
+    else if(cameraY > maxCameraY){
+        cameraY = maxCameraY;
+    }
+
+    view.setCenter(view.getCenter().x, cameraY);
+    levelManager.window.setView(view);
 }
 
 void GameplayManager::update(float dt){
@@ -24,6 +59,7 @@ void GameplayManager::update(float dt){
     if(!levelManager.levelEnded){
         levelManager.updateLevel(dt);
         playerManager.update(dt, levelManager.objects);
+        updateCameraY();
     }
     else{
         gamestate = GameState::mainMenu;
