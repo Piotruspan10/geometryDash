@@ -19,13 +19,22 @@ enum class ObjectType{
 
 //podstwowy obiekt, będzie miał podklasy dla każdego typu obiektu (np blok poniżej)
 struct BaseObject{
+    protected:
+    sf::Vector2f pos{0,0};
+    
+    public:
     ObjectType type = ObjectType::none;
+
     bool deadly=false;
     bool solid=false;
     bool interactible=false;
-    sf::Vector2f pos{0,0};
+
+    sf::Vector2f center{0,0};
     sf::ConvexShape hitbox;
     float rotation=0;
+
+    void setPosition(const sf::Vector2f& newPos);
+    sf::Vector2f getPos(){ return pos; }
 };
 
 //podstawowa ściana

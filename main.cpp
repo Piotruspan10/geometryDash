@@ -58,10 +58,21 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
     if(gameData.gameState == GameState::gameplay){
         for(auto& o : gameData.gameplayManager.levelManager.objects){
             if(checkCollision(gameData.gameplayManager.playerManager.hitbox,o->hitbox)){
-                o->hitbox.setFillColor(sf::Color::Red);
+                o->hitbox.setFillColor(sf::Color::Magenta);
             }
             else{
-                o->hitbox.setFillColor(sf::Color::White);
+                if(o->solid){
+                    o->hitbox.setFillColor(sf::Color::White);
+                }
+                else if(o->deadly){
+                    o->hitbox.setFillColor(sf::Color::Red);
+                }
+                else if(o->interactible){
+                    o->hitbox.setFillColor(sf::Color::Green);
+                }
+                else{
+                    o->hitbox.setFillColor(sf::Color(100,100,100));
+                }
             }
         }
         gameData.gameplayManager.update(dt);

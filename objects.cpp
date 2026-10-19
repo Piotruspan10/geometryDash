@@ -6,11 +6,16 @@
 
 #include "objects.h"
 
+void BaseObject::setPosition(const sf::Vector2f& newPos){
+    pos=newPos;
+    hitbox.setPosition(pos+center);
+}
+
 Block::Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
-    pos=posT;
     rotation=rotationT;
     type=ObjectType::block;
 
+    //create hitbox
     hitbox.setPointCount(4);
     hitbox.setPoint(0,{0,0});
     hitbox.setPoint(1,{tileSize.x,0});
@@ -18,42 +23,63 @@ Block::Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     hitbox.setPoint(3,{0,tileSize.y});
     hitbox.setPosition(pos);
 
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    setPosition(posT);
+
+    //properties
     solid=true;
 }
 
 Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
-    pos=posT;
     rotation=rotationT;
     type=ObjectType::spike;
 
+    //create hitbox
     hitbox.setPointCount(3);
     hitbox.setPoint(0,{tileSize.x/2.f,0});
     hitbox.setPoint(1,{tileSize.x,tileSize.y});
     hitbox.setPoint(2,{0,tileSize.y});
     hitbox.setPosition(pos);
-    
+
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    setPosition(posT);
+
+    //properties
     deadly=true;
 }
 
 ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
-    pos=posT;
     rotation=rotationT;
     type=ObjectType::shortSpike;
 
+    //create hitbox
     hitbox.setPointCount(3);
     hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/2.f});
     hitbox.setPoint(1,{tileSize.x,tileSize.y});
     hitbox.setPoint(2,{0,tileSize.y});
     hitbox.setPosition(pos);
-    
+
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    setPosition(posT);
+
+    //properties
     deadly=true;
 }
 
 CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
-    pos=posT;
     rotation=rotationT;
     type=ObjectType::portalCube;
 
+    //create hitbox
     hitbox.setPointCount(4);
     hitbox.setPoint(0,{0,0});
     hitbox.setPoint(1,{tileSize.x,0});
@@ -61,17 +87,21 @@ CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     hitbox.setPoint(3,{0,tileSize.y*2.f});
     hitbox.setPosition(pos);
 
-    interactible=true;
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
+    hitbox.setOrigin(center);
 
-    //TEMP
-    hitbox.setFillColor(sf::Color::Green);
+    setPosition(posT);
+
+    //properties
+    interactible=true;
 }
 
 ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
-    pos=posT;
     rotation=rotationT;
     type=ObjectType::portalShip;
 
+    //create hitbox
     hitbox.setPointCount(4);
     hitbox.setPoint(0,{0,0});
     hitbox.setPoint(1,{tileSize.x,0});
@@ -79,8 +109,12 @@ ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     hitbox.setPoint(3,{0,tileSize.y*2.f});
     hitbox.setPosition(pos);
 
-    interactible=true;
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
+    hitbox.setOrigin(center);
 
-     //TEMP
-    hitbox.setFillColor(sf::Color::Green);
+    setPosition(posT);
+
+    //properties
+    interactible=true;
 }

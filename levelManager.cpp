@@ -118,8 +118,7 @@ void LevelManager::createReszteLevela(){
 
 void LevelManager::przesunWszystkoWLewo(float dt){
     for(auto& o : objects){
-        o->pos.x -= dt*levelSpeed;
-        o->hitbox.setPosition(o->pos);
+        o->setPosition(sf::Vector2f{o->getPos().x - dt*levelSpeed,o->getPos().y});
     }
 }
 
@@ -127,7 +126,7 @@ void LevelManager::usunNiepotrzebnyLevel(){
     objects.erase(
         std::remove_if(objects.begin(), objects.end(),
             [this](const std::unique_ptr<BaseObject>& object) {
-                return object->pos.x <= objectDespawnDistance;
+                return object->getPos().x <= objectDespawnDistance;
             }),
         objects.end()
     );
