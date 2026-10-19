@@ -114,6 +114,20 @@ void PlayerManager::reset() {
 }
 
 void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {
+    //check for interactions
+    for(auto& o : objects){
+        if(o->interactible==false) continue;
+
+        if(checkCollision(o->hitbox,hitbox)){
+            if(type!=PlayerType::cube && o->type==ObjectType::portalCube){
+                setPlayerMode(PlayerType::cube);
+            }
+            else if(type!=PlayerType::ship && o->type==ObjectType::portalShip){
+                setPlayerMode(PlayerType::ship);
+            }
+        }
+    }
+
     // Kill the player on deadly objects or solid objects overlapping from the side.
     const float playerLeft = hitbox.getPosition().x;
     const float playerRight = playerLeft + size.x;
@@ -196,7 +210,6 @@ void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<Bas
         tempHitbox.setPosition(tempHitbox.getPosition().x, snappedY);
         speedY = 0.f;
     }
-
 
     //set the calculated numbers
     hitbox = tempHitbox;

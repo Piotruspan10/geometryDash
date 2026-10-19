@@ -56,7 +56,7 @@ class PlayerManager{
     //jump helper stats
     const float coyoteTime=0.10f;
     float coyoteTimer=0.f;
-    const float jumpBufferTime = 0.10f;
+    const float jumpBufferTime = 0.08f;
     float jumpBufferTimer = 0.f;
 
     PlayerManager();
