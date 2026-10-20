@@ -10,6 +10,7 @@
 #include <vector>
 #include <cmath>
 #include <memory>
+#include <unordered_map>
 
 #include "gameplayManager.h"
 #include "menuManager.h"
@@ -18,13 +19,14 @@
 #pragma once
 
 //tekstury do gry są tutaj
-struct GameTextures{
-    sf::Texture kiub;
+struct GameTextures {
+    std::unordered_map<PlayerType,int> playerTexturesIndex;
+    std::unordered_map<PlayerType, std::vector<sf::Texture>> playerTextures;
 };
 
 //ogarnia grafikę gameplayu
-class GameVisualManager{
-    public:
+class GameVisualManager {
+public:
     GameplayManager& gameplayManager;
     GameState& gameState;
     sf::RenderWindow& window;
@@ -39,17 +41,16 @@ class GameVisualManager{
 };
 
 //ogarnia menu
-class MenuVisualManager{
-    public:
+class MenuVisualManager {
+public:
     MenuManager& menuManager;
     sf::RenderWindow& window;
     MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT);
 };
 
-
 //skleja oba visual managery w kupę
-class VisualManager{
-    public:
+class VisualManager {
+public:
     GameplayManager& gameplayManager;
     GameState& gameState;
     MenuManager& menuManager;
@@ -59,5 +60,5 @@ class VisualManager{
     GameVisualManager gameVisualManager;
     MenuVisualManager menuVisualManager;
 
-    VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT);
+    VisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT);
 };

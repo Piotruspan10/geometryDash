@@ -9,8 +9,24 @@
 #include "commonValues.h"
 
 void GameVisualManager::LoadTekstury(){
-    if(textures.kiub.loadFromFile("assets/textures/kiub.png")==false){
-        window.close();
+    for(int i=0;i<2;i++){
+        textures.playerTexturesIndex[PlayerType(i)]=0;
+    }
+
+    sf::Texture temp;
+    //cube
+    for(const auto& f : findFiles("assets/textures/player/cube",".png")){
+        if(temp.loadFromFile(f.string())==false){
+            window.close();
+        }
+        textures.playerTextures[PlayerType::cube].push_back(temp);
+    }
+    //ship
+    for(const auto& f : findFiles("assets/textures/player/ship",".png")){
+        if(temp.loadFromFile(f.string())==false){
+            window.close();
+        }
+        textures.playerTextures[PlayerType::ship].push_back(temp);
     }
 }
 
@@ -27,23 +43,43 @@ void GameVisualManager::drawLevelObjects(){
    }
 }
 void GameVisualManager::drawPlayer(){
+    sf::Sprite playerSprite;
+    const auto& player = gameplayManager.playerManager;
+    sf::Texture* playerTexture = nullptr;
 
-    sf::ConvexShape debugShape;
-    debugShape=gameplayManager.playerManager.hitbox;
-    debugShape.setTexture(&textures.kiub);
-    
-    window.draw(debugShape);
+    auto setCorrectTexture = [this, &playerTexture](PlayerType type){
+        if(textures.playerTextures[type].size()>textures.playerTexturesIndex[type]){
+            playerTexture = &textures.playerTextures[type][textures.playerTexturesIndex[type]];
+        }
+    };
 
-    debugShape=gameplayManager.playerManager.feetBox;
-    debugShape.setFillColor(sf::Color(50,200,50,80));
-    window.draw(debugShape);
+    if(player.type == PlayerType::ship){
+        setCorrectTexture(PlayerType::ship);
+    }
+    else if(player.type == PlayerType::cube){
+        setCorrectTexture(PlayerType::cube);
+    }
+    else {
+        return;
+    }
 
-    sf::CircleShape posPoint;
-    posPoint.setRadius(2);
-    posPoint.setOrigin(posPoint.getRadius(),posPoint.getRadius());
-    posPoint.setFillColor(sf::Color(50,50,200));
-    posPoint.setPosition(gameplayManager.playerManager.pos);
-    window.draw(posPoint);
+    if(playerTexture == nullptr){
+        return;
+    }
+
+    playerSprite.setTexture(*playerTexture);
+    playerSprite.setScale(
+        player.size.x / static_cast<float>(playerTexture->getSize().x),
+        player.size.y / static_cast<float>(playerTexture->getSize().y)
+    );
+
+    playerSprite.setOrigin(sf::Vector2f{
+        playerSprite.getLocalBounds().width / 2.f,
+        playerSprite.getLocalBounds().height / 2.f
+    });
+    playerSprite.setPosition(player.pos);
+
+    window.draw(playerSprite);
 }
 
 MenuVisualManager::MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT)

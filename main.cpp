@@ -14,7 +14,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     }
 
     gameElements.window.setFramerateLimit(gameElements.framerate);
-    gameData.gameplayManager.levelManager.readLevel("assets/poziom.txt");
+    gameData.gameplayManager.levelManager.readLevel("assets/levels/poziom.txt");
     gameData.gameplayManager.levelManager.createPierwszyEkran();
     
 
