@@ -79,12 +79,12 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
     }
 }
 
-void render(MainGameElements& gameElements, GameData& gameData){
+void render(MainGameElements& gameElements, GameData& gameData, float dt){
     gameElements.window.clear(sf::Color(50,50,150));
 
     if(gameData.gameState == GameState::gameplay){
         gameData.visualManager.gameVisualManager.drawLevelObjects();
-        gameData.visualManager.gameVisualManager.drawPlayer();
+        gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
     }
     //
     gameElements.window.display();
@@ -107,7 +107,7 @@ int main(){
 
         update(gameElements, gameData,dt);
 
-        render(gameElements, gameData);
+        render(gameElements, gameData, dt);
     }
     
     return 0;

@@ -78,6 +78,8 @@ class LevelManager{
 
         void ruszanieKamerą(float dt);
 
+        float liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku);
+
 
         //resetuje level
         void resetLevel();

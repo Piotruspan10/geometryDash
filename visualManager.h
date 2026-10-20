@@ -32,12 +32,13 @@ public:
     sf::RenderWindow& window;
 
     GameTextures textures;
+    float texturesRotation=0;
 
     GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT);
     void LoadTekstury();
 
     void drawLevelObjects();
-    void drawPlayer();
+    void drawPlayer(float dt, float rotation);
 };
 
 //ogarnia menu

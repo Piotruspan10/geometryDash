@@ -42,7 +42,7 @@ void GameVisualManager::drawLevelObjects(){
         window.draw(o->hitbox);
    }
 }
-void GameVisualManager::drawPlayer(){
+void GameVisualManager::drawPlayer(float dt, float rotation){
     sf::Sprite playerSprite;
     const auto& player = gameplayManager.playerManager;
     sf::Texture* playerTexture = nullptr;
@@ -78,6 +78,11 @@ void GameVisualManager::drawPlayer(){
         playerSprite.getLocalBounds().height / 2.f
     });
     playerSprite.setPosition(player.pos);
+
+    if(player.grounded==false && player.type==PlayerType::cube){
+        texturesRotation+=gameplayManager.levelManager.liczenieObrotów(dt, player.cubeGravity , player.cubeJumpPower);
+        playerSprite.rotate(texturesRotation);
+    }
 
     window.draw(playerSprite);
 }
