@@ -39,7 +39,7 @@ class PlayerManager{
     const std::pair<float,float> cubeMaxVerticalSpeed = {3000,3000};
 
     //ship stats
-    const float shipGravity = 2000.f;
+    const float shipGravity = 1800.f;
     const float shipThrustPower = 3500.f;
     const std::pair<float,float> shipMaxVerticalSpeed = {500,500};
 
