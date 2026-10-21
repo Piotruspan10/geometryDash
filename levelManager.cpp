@@ -145,11 +145,7 @@ void LevelManager::ruszanieKamerą(float dt){
 #pragma endregion
 #pragma endregion
 
-float LevelManager::liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku){
-    float ilośćKlatek=(mocSkoku/(dt*grawitacjaKości))+((mocSkoku-(dt*grawitacjaKości))/(dt*grawitacjaKości));
-    float ilośćObrotów=180/ilośćKlatek;
-    return ilośćObrotów;
-}
+
 
 
 

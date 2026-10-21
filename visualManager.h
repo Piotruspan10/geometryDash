@@ -39,6 +39,7 @@ public:
 
     void drawLevelObjects();
     void drawPlayer(float dt, float rotation);
+    float liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku);
 };
 
 //ogarnia menu

@@ -8,6 +8,16 @@
 #include "menuManager.h"
 #include "commonValues.h"
 
+#include <iostream>
+
+
+float GameVisualManager::liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku){
+    float ilośćKlatek=(mocSkoku/(dt*grawitacjaKości))+((mocSkoku-(dt*grawitacjaKości))/(dt*grawitacjaKości));
+    float ilośćObrotów=180/ilośćKlatek;
+    return ilośćObrotów;
+}
+
+
 void GameVisualManager::LoadTekstury(){
     for(int i=0;i<2;i++){
         textures.playerTexturesIndex[PlayerType(i)]=0;
@@ -80,8 +90,18 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     playerSprite.setPosition(player.pos);
 
     if(player.grounded==false && player.type==PlayerType::cube){
-        texturesRotation+=gameplayManager.levelManager.liczenieObrotów(dt, player.cubeGravity , player.cubeJumpPower);
+        texturesRotation+=liczenieObrotów(dt, player.cubeGravity , player.cubeJumpPower);
+        if(texturesRotation>=360) texturesRotation-=360;
         playerSprite.rotate(texturesRotation);
+    }
+    else if(player.grounded==true && player.type==PlayerType::cube){
+        if(texturesRotation>=360) texturesRotation-=360;
+        if(texturesRotation<45 && texturesRotation>=0 || texturesRotation>=305 && texturesRotation<360) texturesRotation=0;
+        else if(texturesRotation<135 && texturesRotation>=45) texturesRotation=90;
+        else if(texturesRotation>=135 && texturesRotation<225) texturesRotation=180;
+        else if(texturesRotation>=225 && texturesRotation<305) texturesRotation=270;
+        std::cout << texturesRotation <<"\n";
+        playerSprite.setRotation(texturesRotation);
     }
 
     window.draw(playerSprite);
