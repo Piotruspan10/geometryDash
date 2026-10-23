@@ -5,6 +5,7 @@
 #include <fstream>
 
 #include "objects.h"
+#include "collision.h"
 
 void BaseObject::setPosition(const sf::Vector2f& newPos){
     pos=newPos;
@@ -16,11 +17,7 @@ Block::Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     type=ObjectType::block;
 
     //create hitbox
-    hitbox.setPointCount(4);
-    hitbox.setPoint(0,{0,0});
-    hitbox.setPoint(1,{tileSize.x,0});
-    hitbox.setPoint(2,{tileSize.x,tileSize.y});
-    hitbox.setPoint(3,{0,tileSize.y});
+    makeIntoBox(tileSize,hitbox);
     hitbox.setRotation(rotation);
 
     //set up center
@@ -73,6 +70,47 @@ ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vecto
 
     //properties
     deadly=true;
+}
+
+SpikeFloor::SpikeFloor(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
+    rotation=rotationT;
+    type=ObjectType::spikeFloor;
+
+    //create hitbox
+    hitbox.setPointCount(4);
+    hitbox.setPoint(0,{0,(tileSize.y*3)/4});
+    hitbox.setPoint(1,{tileSize.x,(tileSize.y*3)/4});
+    hitbox.setPoint(2,{tileSize.x,tileSize.y});
+    hitbox.setPoint(3,{0,tileSize.y});
+    hitbox.setRotation(rotation);
+    hitbox.setRotation(rotation);
+
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    setPosition(posT);
+
+    //properties
+    deadly=true;
+}
+
+Platform::Platform(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
+    rotation=rotationT;
+    type=ObjectType::block;
+
+    //create hitbox
+    makeIntoBox({tileSize.x,tileSize.y/2.f},hitbox);
+    hitbox.setRotation(rotation);
+
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    setPosition(posT);
+
+    //properties
+    solid=true;
 }
 
 CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){

@@ -67,6 +67,12 @@ void LevelManager::createObject(int nr,const sf::Vector2f& xy){
     else if(nr==int(ObjectType::shortSpike)){
         objects.push_back(std::make_unique<ShortSpike>(xy, 0, tileSize));
     }
+    else if(nr==int(ObjectType::spikeFloor)){
+        objects.push_back(std::make_unique<SpikeFloor>(xy, 0, tileSize));
+    }
+    else if(nr==int(ObjectType::platform)){
+        objects.push_back(std::make_unique<Platform>(xy, 0, tileSize));
+    }
     else if(nr==int(ObjectType::portalCube)){
         objects.push_back(std::make_unique<CubePortal>(xy, 0, tileSize));
     }

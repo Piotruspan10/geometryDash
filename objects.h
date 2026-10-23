@@ -12,6 +12,8 @@ enum class ObjectType{
     block,
     spike,
     shortSpike,
+    spikeFloor,
+    platform,
     portalCube,
     portalShip
 };
@@ -51,6 +53,14 @@ struct Spike : BaseObject{
 //krótki kolec
 struct ShortSpike : BaseObject{
     ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+struct SpikeFloor : BaseObject{
+    SpikeFloor(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+struct Platform : BaseObject{
+    Platform(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };
 
 //portal zmieniający w kostkę
