@@ -8,6 +8,8 @@
 #include "collision.h"
 #include "objects.h"
 
+// bugi do naprawy/rzeczy do zrobienia: w resecie ustawiać kiedy znikają bloki
+
 void setup(MainGameElements& gameElements, GameData& gameData){
     if (!gameElements.font.loadFromFile("assets/textures/arial.TTF")) {
         gameElements.window.close();
