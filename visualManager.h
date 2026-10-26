@@ -22,6 +22,12 @@
 struct GameTextures {
     std::unordered_map<PlayerType,int> playerTexturesIndex;
     std::unordered_map<PlayerType, std::vector<sf::Texture>> playerTextures;
+    sf::Texture sPortal;
+    sf::Texture cPortal;
+    sf::Texture blokS;
+    sf::Texture kolecS;
+    sf::Texture malyKolecS;
+    sf::Texture floorKolecS;
 };
 
 //ogarnia grafikę gameplayu
