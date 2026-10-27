@@ -33,6 +33,8 @@ struct BaseObject{
 
     sf::Vector2f center{0,0};
     sf::ConvexShape hitbox;
+    // Local-space rectangle defining the rendered texture's size and offset.
+    sf::FloatRect textureBox{0.f, 0.f, 0.f, 0.f};
     float rotation=0;
 
     //handles setting both pos and hitbox position

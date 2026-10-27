@@ -8,7 +8,7 @@
 
 #include "playerManager.h"
 #include "objects.h"
-#include "collision.h"
+#include "../helper/collision.h"
 
 namespace {
 // Finds the upper or lower polygon edge that overlaps the player's horizontal span.

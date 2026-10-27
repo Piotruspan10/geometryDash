@@ -4,9 +4,9 @@
 #include <cmath>
 
 #include "gameData.h"
-#include "gameplayManager.h"
-#include "visualManager.h"
-#include "commonValues.h"
+#include "gameplay/gameplayManager.h"
+#include "visual/visualManager.h"
+#include "helper/commonValues.h"
 
 GameData::GameData(sf::RenderWindow& window)
     : visualManager{gameplayManager,gameState,menuManager,window},

@@ -4,9 +4,9 @@
 #include <cmath>
 #include <fstream>
 #include <sstream>
-#include "gameData.h"
-#include "collision.h"
-#include "objects.h"
+#include "src/gameData.h"
+#include "src/helper/collision.h"
+#include "src/gameplay/objects.h"
 
 // bugi do naprawy/rzeczy do zrobienia: w resecie ustawiać kiedy znikają bloki
 

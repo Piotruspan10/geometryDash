@@ -12,9 +12,9 @@
 #include <memory>
 #include <unordered_map>
 
-#include "gameplayManager.h"
+#include "../gameplay/gameplayManager.h"
 #include "menuManager.h"
-#include "commonValues.h"
+#include "../helper/commonValues.h"
 
 #pragma once
 
@@ -22,12 +22,8 @@
 struct GameTextures {
     std::unordered_map<PlayerType,int> playerTexturesIndex;
     std::unordered_map<PlayerType, std::vector<sf::Texture>> playerTextures;
-    sf::Texture sPortal;
-    sf::Texture cPortal;
-    sf::Texture blokS;
-    sf::Texture kolecS;
-    sf::Texture malyKolecS;
-    sf::Texture floorKolecS;
+
+    std::unordered_map<ObjectType, sf::Texture> objectTextures;
 };
 
 //ogarnia grafikę gameplayu

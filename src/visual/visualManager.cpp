@@ -4,9 +4,9 @@
 #include <cmath>
 
 #include "visualManager.h"
-#include "gameplayManager.h"
+#include "../gameplay/gameplayManager.h"
 #include "menuManager.h"
-#include "commonValues.h"
+#include "../helper/commonValues.h"
 
 
 float GameVisualManager::liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku){
@@ -37,19 +37,20 @@ void GameVisualManager::LoadTekstury(){
         textures.playerTextures[PlayerType::ship].push_back(temp);
     }
 
-    if(textures.sPortal.loadFromFile("assets/textures/balon.png")==false){
+
+    if(textures.objectTextures[ObjectType::portalShip].loadFromFile("assets/textures/portalShip.png")==false){
         window.close();
     }
-    if(textures.cPortal.loadFromFile("assets/textures/atak.png")==false){
+    if(textures.objectTextures[ObjectType::portalCube].loadFromFile("assets/textures/portalCube.png")==false){
         window.close();
     }
-    if(textures.blokS.loadFromFile("assets/textures/blok.png")==false){
+    if(textures.objectTextures[ObjectType::block].loadFromFile("assets/textures/block.png")==false){
         window.close();
     }
-    if(textures.kolecS.loadFromFile("assets/textures/kolec.png")==false){
+    if(textures.objectTextures[ObjectType::spike].loadFromFile("assets/textures/spike.png")==false){
         window.close();
     }
-    if(textures.malyKolecS.loadFromFile("assets/textures/malyKolec.png")==false){
+    if(textures.objectTextures[ObjectType::shortSpike].loadFromFile("assets/textures/shortSpike.png")==false){
         window.close();
     }
 }
@@ -61,94 +62,44 @@ GameVisualManager::GameVisualManager(GameplayManager& gameplayManagerT, GameStat
             window(windowT) {
 }
 
-void GameVisualManager::drawLevelObjects(){// napraw malyKolec i zrób resztę bloków (czy ty(@PiotrusPan10) nie zjebałeś małych kolców?)
+void GameVisualManager::drawLevelObjects(){
    for(auto& o : gameplayManager.levelManager.objects){
-        if(o->type==ObjectType::block){
+        const auto texture = textures.objectTextures.find(o->type);
 
-            sf::Sprite blok;
+        //czy jest debug?
+        if(CONST::debugMode){
+            window.draw(o->hitbox);
+            continue;
+        }
 
-            blok.setTexture(textures.blokS);
-            const sf::FloatRect obwódBloku = o->hitbox.getGlobalBounds();
-            blok.setScale(
-                obwódBloku.width / static_cast<float>(textures.blokS.getSize().x),
-                obwódBloku.height / static_cast<float>(textures.blokS.getSize().y)
-            );
-            blok.setOrigin(
-                textures.blokS.getSize().x / 2.f,
-                textures.blokS.getSize().y / 2.f
-            );
-            blok.setPosition(o->hitbox.getPosition());
-            window.draw(blok);
-        } 
-        else if(o->type==ObjectType::portalShip){
+        //czy jest textura?
+        if(texture == textures.objectTextures.end()){
+            window.draw(o->hitbox);
+            continue;
+        }
 
-            sf::Sprite portalStatku;
+        //czy rozmiar ma sens?
+        const sf::Vector2u textureSize = texture->second.getSize();
+        if(textureSize.x == 0 || textureSize.y == 0 ||
+           o->textureBox.width <= 0.f || o->textureBox.height <= 0.f){
+            window.draw(o->hitbox);
+            continue;
+        }
 
-            portalStatku.setTexture(textures.sPortal);
-            const sf::FloatRect obwódBloku = o->hitbox.getGlobalBounds();
-            portalStatku.setScale(
-                obwódBloku.width / static_cast<float>(textures.sPortal.getSize().x),
-                obwódBloku.height / static_cast<float>(textures.sPortal.getSize().y)
-            );
-            portalStatku.setOrigin(
-                textures.cPortal.getSize().x / 2.f,
-                textures.cPortal.getSize().y / 2.f
-            );
-            portalStatku.setPosition(o->hitbox.getPosition());
-            window.draw(portalStatku);
-        } 
-        else if(o->type==ObjectType::portalCube){
-
-            sf::Sprite portalKiuba;
-
-            portalKiuba.setTexture(textures.cPortal);
-            const sf::FloatRect obwódBloku = o->hitbox.getGlobalBounds();
-            portalKiuba.setScale(
-                obwódBloku.width / static_cast<float>(textures.cPortal.getSize().x),
-                obwódBloku.height / static_cast<float>(textures.cPortal.getSize().y)
-            );
-            portalKiuba.setOrigin(
-                textures.sPortal.getSize().x / 2.f,
-                textures.sPortal.getSize().y / 2.f
-            );
-            portalKiuba.setPosition(o->hitbox.getPosition());
-            window.draw(portalKiuba);
-        } 
-        else if(o->type==ObjectType::spike){
-
-            sf::Sprite kolec;
-
-            kolec.setTexture(textures.kolecS);
-            const sf::FloatRect obwódBloku = o->hitbox.getGlobalBounds();
-            kolec.setScale(
-                obwódBloku.width / static_cast<float>(textures.kolecS.getSize().x),
-                obwódBloku.height / static_cast<float>(textures.kolecS.getSize().y)
-            );
-            kolec.setOrigin(
-                textures.kolecS.getSize().x / 2.f,
-                textures.kolecS.getSize().y / 2.f
-            );
-            kolec.setPosition(o->hitbox.getPosition());
-            window.draw(kolec);
-        } 
-        else if(o->type==ObjectType::shortSpike){
-
-            sf::Sprite malyKolec;
-
-            malyKolec.setTexture(textures.malyKolecS);
-            const sf::FloatRect obwódBloku = o->hitbox.getGlobalBounds();
-            malyKolec.setScale(
-                obwódBloku.width / static_cast<float>(textures.malyKolecS.getSize().x),
-                obwódBloku.height / static_cast<float>(textures.malyKolecS.getSize().y)
-            );
-            malyKolec.setOrigin(
-                textures.malyKolecS.getSize().x / 2.f,
-                textures.malyKolecS.getSize().y / 2.f
-            );
-            malyKolec.setPosition(o->hitbox.getPosition());
-            window.draw(malyKolec);
-        } 
-        else window.draw(o->hitbox);
+        //ustaw wszystko poprawnie
+        sf::Sprite sprite(texture->second);
+        sprite.setScale(
+            o->textureBox.width / static_cast<float>(textureSize.x),
+            o->textureBox.height / static_cast<float>(textureSize.y)
+        );
+        sprite.setOrigin(textureSize.x / 2.f, textureSize.y / 2.f);
+        const sf::Vector2f textureCenter{
+            o->textureBox.left + o->textureBox.width / 2.f,
+            o->textureBox.top + o->textureBox.height / 2.f
+        };
+        sprite.setPosition(o->hitbox.getTransform().transformPoint(textureCenter));
+        sprite.setRotation(o->hitbox.getRotation());
+        window.draw(sprite);
     }
 }
 void GameVisualManager::drawPlayer(float dt, float rotation){

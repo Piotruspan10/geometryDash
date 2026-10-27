@@ -10,10 +10,10 @@
 #include <vector>
 #include <cmath>
 
-#include "gameplayManager.h"
-#include "visualManager.h"
-#include "menuManager.h"
-#include "commonValues.h"
+#include "gameplay/gameplayManager.h"
+#include "visual/visualManager.h"
+#include "visual/menuManager.h"
+#include "helper/commonValues.h"
 
 #pragma once
 

@@ -5,7 +5,7 @@
 #include <fstream>
 
 #include "objects.h"
-#include "collision.h"
+#include "../helper/collision.h"
 
 void BaseObject::setPosition(const sf::Vector2f& newPos){
     pos=newPos;
@@ -23,6 +23,8 @@ Block::Block(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
     hitbox.setOrigin(center);
+
+    textureBox={0.f,0.f,tileSize.x,tileSize.y};
 
     setPosition(posT);
 
@@ -45,6 +47,8 @@ Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
     hitbox.setOrigin(center);
 
+    textureBox={0.f,0.f,tileSize.x,tileSize.y};
+
     setPosition(posT);
 
     //properties
@@ -65,6 +69,8 @@ ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
     hitbox.setOrigin(center);
+
+    textureBox={0.f,tileSize.y/2.f,tileSize.x,tileSize.y/2.f};
 
     setPosition(posT);
 
@@ -88,6 +94,7 @@ SpikeFloor::SpikeFloor(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
     hitbox.setOrigin(center);
+    textureBox={0.f,0.f,tileSize.x,tileSize.y};
 
     setPosition(posT);
 
@@ -106,6 +113,7 @@ Platform::Platform(const sf::Vector2f& posT, float rotationT,const sf::Vector2f&
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
     hitbox.setOrigin(center);
+    textureBox={0.f,0.f,tileSize.x,tileSize.y/2.f};
 
     setPosition(posT);
 
@@ -128,6 +136,7 @@ CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
     hitbox.setOrigin(center);
+    textureBox={0.f,0.f,tileSize.x,tileSize.y*2.f};
 
     setPosition(posT);
 
@@ -150,6 +159,7 @@ ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
     hitbox.setOrigin(center);
+    textureBox={0.f,0.f,tileSize.x,tileSize.y*2.f};
 
     setPosition(posT);
 

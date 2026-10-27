@@ -3,8 +3,8 @@
 #include <vector>
 #include <cmath>
 
-#include "gameplayManager.h"
-#include "commonValues.h"
+#include "../gameplay/gameplayManager.h"
+#include "../helper/commonValues.h"
 
 #pragma once
 

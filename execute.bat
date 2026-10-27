@@ -1,1 +1,1 @@
-g++ main.cpp gameData.cpp gameplayManager.cpp levelManager.cpp playerManager.cpp MenuManager.cpp visualManager.cpp collision.cpp objects.cpp -o GeometryDash -lsfml-graphics -lsfml-window -lsfml-system
+g++ main.cpp src/gameData.cpp src/gameplay/gameplayManager.cpp src/gameplay/levelManager.cpp src/gameplay/playerManager.cpp src/gameplay/objects.cpp src/visual/menuManager.cpp src/visual/visualManager.cpp src/helper/collision.cpp -o GeometryDash -lsfml-graphics -lsfml-window -lsfml-system
