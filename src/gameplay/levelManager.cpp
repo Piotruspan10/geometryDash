@@ -179,6 +179,7 @@ void LevelManager::resetLevel(){
 
 void LevelManager::updateLevel(float dt){
     if(levelProgress>endLevelDistance){
+        window.setView(window.getDefaultView());
         levelEnded=true;
         objects.clear();
         return;

@@ -53,6 +53,9 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::shortSpike].loadFromFile("assets/textures/shortSpike.png")==false){
         window.close();
     }
+    if(textures.objectTextures[ObjectType::spikeFloor].loadFromFile("assets/textures/podlogaKolcuw.png")==false){
+        window.close();
+    }
 }
 
 
