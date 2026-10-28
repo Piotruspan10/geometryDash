@@ -23,6 +23,9 @@ class LevelManager{
     public:
         //okienko
         sf::RenderWindow& window;
+
+        //załadowane pliki poziomów
+        std::vector<std::string> levelFiles;
         
         //na jakim dystansie spawnować nową kolumnę
         int spawnNewColumnDistance=0;
@@ -52,7 +55,11 @@ class LevelManager{
         //kiedy despawnować obiekty
         float objectDespawnDistance = -64;
 
+
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
+
+        //załaduj wszystkie pliki poziomów do wektora levelFiles
+        void loadLevelFiles();
 
         //podzespół readLevel
         void stringToVector(const std::vector<std::string>& LevelLine);

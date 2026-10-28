@@ -4,6 +4,7 @@
 #include <cmath>
 #include <fstream>
 #include <algorithm>
+#include <filesystem>
 
 #include "levelManager.h"
 #include "objects.h"
@@ -11,6 +12,14 @@
 LevelManager::LevelManager(sf::RenderWindow& windowT) :
     window(windowT){
 
+}
+
+void LevelManager::loadLevelFiles(){
+    levelFiles.clear();
+    for(const auto& f : findFiles("assets/levels",".txt")){
+        levelFiles.push_back(f.string());
+    }
+    std::sort(levelFiles.begin(),levelFiles.end());
 }
 
 #pragma region Mapa
