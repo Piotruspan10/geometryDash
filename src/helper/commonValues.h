@@ -13,6 +13,7 @@ enum class GameState{
     levelSelect,
     settings,
     gameplay,
+    skinMenu,
     paused
 };
 

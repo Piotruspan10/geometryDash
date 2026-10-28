@@ -65,3 +65,9 @@ void GameplayManager::update(float dt){
         gamestate = GameState::mainMenu;
     }
 }
+
+void GameplayManager::startLevel(int index){
+    levelManager.readLevel(levelManager.levelFiles[index]);
+    levelManager.resetLevel();
+    gamestate=GameState::gameplay;
+}

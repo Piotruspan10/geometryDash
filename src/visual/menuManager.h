@@ -47,6 +47,8 @@ class MenuManager{
 
     MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 
+    void setGameState(GameState stateT);
+
     void createMainMenu();
     void createSkinMenu();
     void createLevelMenu();

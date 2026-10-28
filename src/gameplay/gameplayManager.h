@@ -29,5 +29,7 @@ class GameplayManager{
 
     void update(float dt);
 
+    void startLevel(int index);
+
     GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT);
 };
