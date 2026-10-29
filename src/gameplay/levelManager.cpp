@@ -173,13 +173,12 @@ void LevelManager::resetLevel(){
     levelEnded=false;
     createPierwszyEkran();
     objectDespawnDistance=-tileSize.x;
-    
+    window.setView(window.getDefaultView());
     
 }
 
 void LevelManager::updateLevel(float dt){
     if(levelProgress>endLevelDistance){
-        window.setView(window.getDefaultView());
         levelEnded=true;
         objects.clear();
         return;
