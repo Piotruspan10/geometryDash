@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <functional>
+#include <unordered_map>
 
 #include "../gameplay/gameplayManager.h"
 #include "../helper/commonValues.h"
@@ -34,20 +35,29 @@ class BaseMenu{
     void addButton(const sf::Vector2f& posT,const sf::Vector2f& sizeT,const std::function<void()>& onClickT);
 };
 
+enum class MenuAction{
+    up,
+    down,
+    left,
+    right,
+    click,
+    exit
+};
+
 class MenuManager{
     public:
     GameplayManager& gameplayManager;
     GameState& gameState;
 
-    BaseMenu mainMenu;
-    BaseMenu skinMenu;
-    BaseMenu levelMenu;
-    BaseMenu settingsMenu;
-    BaseMenu pauseMenu;
+    std::unordered_map<GameState, BaseMenu> menus;
 
     MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 
     void setGameState(GameState stateT);
+
+    void menuMoveAction(MenuAction action);
+    void menuEscapeAction();
+    void doMenuAction(MenuAction action);
 
     void createMainMenu();
     void createSkinMenu();

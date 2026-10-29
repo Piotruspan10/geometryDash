@@ -18,7 +18,7 @@
 #pragma once
 
 struct GameData{
-    GameState gameState = GameState::gameplay;
+    GameState gameState = GameState::mainMenu;
     
     GameplayManager gameplayManager;
     MenuManager menuManager{gameplayManager,gameState};

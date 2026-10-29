@@ -48,8 +48,20 @@ public:
 class MenuVisualManager {
 public:
     MenuManager& menuManager;
+    GameState& gameState;
     sf::RenderWindow& window;
-    MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT);
+
+    MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
+
+    void drawMenus();
+
+    /*
+    void drawMainMenu();
+    void drawSkinMenu();
+    void drawLevelMenu();
+    void drawPauseMenu();
+    void drawMainMenu();
+    */
 };
 
 //skleja oba visual managery w kupę

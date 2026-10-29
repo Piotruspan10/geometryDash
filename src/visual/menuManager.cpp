@@ -14,12 +14,13 @@ MenuButton::MenuButton(int myIndexT, const sf::Vector2f& posT, const sf::Vector2
             myIndex(myIndexT) {
 
     shape.setSize(sizeT);
-    shape.setPosition(pos-shape.getPosition()/2.f);
+    shape.setPosition(posT);
+    shape.setOrigin(shape.getSize()/2.f);
 }
 
 void MenuButton::setPosition(const sf::Vector2f& posT) {
     pos = posT;
-    shape.setPosition(pos-shape.getPosition()/2.f);
+    shape.setPosition(pos);
 }
 
 void BaseMenu::addButton(const sf::Vector2f& posT, const sf::Vector2f& sizeT, const std::function<void()>& onClickT) {
@@ -28,7 +29,14 @@ void BaseMenu::addButton(const sf::Vector2f& posT, const sf::Vector2f& sizeT, co
 
 MenuManager::MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT)
         : gameplayManager(gameplayManagerT),
-            gameState(gameStateT) {
+            gameState(gameStateT),
+            menus{
+                {GameState::mainMenu, {}},
+                {GameState::skinMenu, {}},
+                {GameState::levelSelect, {}},
+                {GameState::settings, {}},
+                {GameState::paused, {}}
+            } {
 
 }
 
@@ -41,6 +49,7 @@ void MenuManager::setGameState(GameState stateT){
     case GameState::levelSelect:
         gameState=GameState::levelSelect;
         gameplayManager.levelManager.loadLevelFiles();
+        createLevelMenu();
         break;
     case GameState::settings:
         gameState=GameState::settings;
@@ -57,15 +66,92 @@ void MenuManager::setGameState(GameState stateT){
     }
 }
 
+void MenuManager::menuMoveAction(MenuAction action){
+    int xMul=0, yMul=0, sideMul=0;
+    switch(action){
+        case MenuAction::down:
+        xMul=0;
+        yMul=1;
+        sideMul=1;
+        break;
+        case MenuAction::up:
+        xMul=0;
+        yMul=-1;
+        sideMul=1;
+        break;
+        case MenuAction::right:
+        xMul=1;
+        yMul=0;
+        sideMul=-1;
+        break;
+        case MenuAction::left:
+        xMul=-1;
+        yMul=0;
+        sideMul=-1;
+        break;
+    }
+
+    BaseMenu& menu = menus.at(gameState);
+    const sf::Vector2f anchorButtonPos = menu.buttons[menu.menuPos].pos;
+
+    float minDis=-1;
+    int selectedButtonIdx=-1;
+
+    for(int i=0;i<menu.buttons.size();i++){
+        if(i==menu.menuPos) continue;
+
+        //get vector relative to anchor
+        sf::Vector2f bPos=menu.buttons[i].pos-anchorButtonPos;
+
+        //if it is in the correct quarter of the screen
+        if(bPos.x*xMul>=0 && bPos.y*yMul>=0 && abs(bPos.x)*sideMul<=abs(bPos.y)*sideMul){
+            float dis=bPos.x*bPos.x + bPos.y*bPos.y;
+
+            if(minDis==-1 || dis<minDis){
+                minDis=dis;
+                selectedButtonIdx=i;
+            }
+        }
+    }
+
+    if(selectedButtonIdx==-1 || minDis==-1) return;
+
+    menu.menuPos=selectedButtonIdx;
+}
+
+void MenuManager::menuEscapeAction(){
+
+}
+
+void MenuManager::doMenuAction(MenuAction action){
+    switch (action){
+        case MenuAction::click:
+        menus[gameState].buttons[menus[gameState].menuPos].onClick();
+        break;
+        case MenuAction::exit:
+        menuEscapeAction();
+        break;
+        case MenuAction::up:
+        case MenuAction::down:
+        case MenuAction::left:
+        case MenuAction::right:
+        menuMoveAction(action);
+        break;
+    }
+}
+
+#pragma region menuCreation
+
 void MenuManager::createMainMenu() {
-    mainMenu.buttons.clear();
-    mainMenu.addButton({680,390},{200,200}, [this]() {
+    BaseMenu& menu = menus.at(GameState::mainMenu);
+    menu.buttons.clear();
+    menu.addButton({640,360},{200,200}, [this]() {
         setGameState(GameState::levelSelect);
     });
-    mainMenu.addButton({380,390},{100,100}, [this]() {
+    menu.addButton({340,360},{100,100}, [this]() {
         setGameState(GameState::skinMenu);
     });
-    mainMenu.addButton({980,390},{100,100}, [this]() {
+    menu.addButton({940,360},{100,100}, [this]() {
         setGameState(GameState::settings);
     });
 }
@@ -74,9 +160,10 @@ void MenuManager::createSkinMenu() {
 }
 
 void MenuManager::createLevelMenu() {
-    levelMenu.buttons.clear();
+    BaseMenu& menu = menus.at(GameState::levelSelect);
+    menu.buttons.clear();
     for(int i=0;i<gameplayManager.levelManager.levelFiles.size();i++){
-        levelMenu.addButton({300,100+250*i},{680,200}, [this, i]() {
+        menu.addButton({640,float(100+250*i)},{680,100}, [this, i]() {
             gameplayManager.startLevel(i);
         });
     }
@@ -87,3 +174,5 @@ void MenuManager::createSettingsMenu() {
 
 void MenuManager::createPausesMenu() {
 }
+
+#pragma endregion

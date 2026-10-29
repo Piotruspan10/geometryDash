@@ -159,9 +159,28 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     window.draw(playerSprite);
 }
 
-MenuVisualManager::MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT)
+MenuVisualManager::MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT)
         : menuManager(menuManagerT),
-          window(windowT) {
+          window(windowT),
+          gameState(gameStateT) {
+}
+
+void MenuVisualManager::drawMenus(){
+    const auto menuIt = menuManager.menus.find(gameState);
+    if(menuIt == menuManager.menus.end()){
+        return;
+    }
+    BaseMenu& menu = menuIt->second;
+
+    for(int i=0;i<menu.buttons.size();i++){
+        if(menu.menuPos==i){
+            menu.buttons[i].shape.setFillColor(sf::Color::Green);
+        }
+        else{
+            menu.buttons[i].shape.setFillColor(sf::Color::White);
+        }
+        window.draw(menu.buttons[i].shape);
+    }
 }
 
 VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT)
@@ -170,5 +189,5 @@ VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameSt
             menuManager(menuManagerT),
             window(windowT),
             gameVisualManager(gameplayManager, gameState, window),
-            menuVisualManager(menuManager, window) {
+            menuVisualManager(menuManager, window, gameState) {
 }

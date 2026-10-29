@@ -19,6 +19,10 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameData.gameplayManager.levelManager.readLevel("assets/levels/poziom.txt");
     gameData.gameplayManager.levelManager.createPierwszyEkran();
     
+    gameData.menuManager.createMainMenu();
+    gameData.menuManager.createSkinMenu();
+    gameData.menuManager.createSettingsMenu();
+    gameData.menuManager.createPausesMenu();
 
 
     gameData.visualManager.gameVisualManager.LoadTekstury();
@@ -40,13 +44,25 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                 }
             }
         }
-        else if(gameData.gameState==GameState::mainMenu){
+        else if(gameData.gameState!=GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
                 if(event.key.code == sf::Keyboard::W){
-                    
+                    gameData.menuManager.doMenuAction(MenuAction::up);
+                }
+                else if(event.key.code == sf::Keyboard::A){
+                    gameData.menuManager.doMenuAction(MenuAction::left);
                 }
                 else if(event.key.code == sf::Keyboard::S){
-
+                    gameData.menuManager.doMenuAction(MenuAction::down);
+                }
+                else if(event.key.code == sf::Keyboard::D){
+                    gameData.menuManager.doMenuAction(MenuAction::right);
+                }
+                else if(event.key.code == sf::Keyboard::Space){
+                    gameData.menuManager.doMenuAction(MenuAction::click);
+                }
+                else if(event.key.code == sf::Keyboard::Escape){
+                    gameData.menuManager.doMenuAction(MenuAction::exit);
                 }
             }
         }
@@ -87,6 +103,9 @@ void render(MainGameElements& gameElements, GameData& gameData, float dt){
     if(gameData.gameState == GameState::gameplay){
         gameData.visualManager.gameVisualManager.drawLevelObjects();
         gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
+    }
+    else{
+        gameData.visualManager.menuVisualManager.drawMenus();
     }
     //
     gameElements.window.display();
