@@ -24,6 +24,7 @@ void LevelManager::loadLevelFiles(){
 
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
+    LevelTemplate.clear();
     int maxSize=0;
     for(const auto& s : LevelPatern){
         maxSize=std::max(maxSize,int(s.size()));

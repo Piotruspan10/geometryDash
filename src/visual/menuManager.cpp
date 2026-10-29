@@ -67,6 +67,8 @@ void MenuManager::setGameState(GameState stateT){
 }
 
 void MenuManager::menuMoveAction(MenuAction action){
+    //ta funkcja jest zajebista i nie waż się jej dotykać (do Samiego)
+
     int xMul=0, yMul=0, sideMul=0;
     switch(action){
         case MenuAction::down:
@@ -107,7 +109,7 @@ void MenuManager::menuMoveAction(MenuAction action){
         if(bPos.x*xMul>=0 && bPos.y*yMul>=0 && abs(bPos.x)*sideMul<=abs(bPos.y)*sideMul){
             float dis=bPos.x*bPos.x + bPos.y*bPos.y;
 
-            if(minDis==-1 || dis<minDis){
+            if(minDis == -1 || dis<minDis){
                 minDis=dis;
                 selectedButtonIdx=i;
             }
