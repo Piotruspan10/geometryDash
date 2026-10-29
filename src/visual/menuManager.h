@@ -49,14 +49,19 @@ class MenuManager{
     GameplayManager& gameplayManager;
     GameState& gameState;
 
+    //all the actual menus
     std::unordered_map<GameState, BaseMenu> menus;
 
     MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 
+    //sefely set teh gamestate
     void setGameState(GameState stateT);
 
+    //actions like up,down,left,right
     void menuMoveAction(MenuAction action);
+    //clicking the "escape" key on keyboard
     void menuEscapeAction();
+    //menu actions
     void doMenuAction(MenuAction action);
 
     void createMainMenu();

@@ -126,19 +126,36 @@ void MenuManager::menuEscapeAction(){
 }
 
 void MenuManager::doMenuAction(MenuAction action){
+    //czy istniejie takie menu
+    const auto menuIt = menus.find(gameState);
+    if (menuIt == menus.end()) {
+        return;
+    }
+
+    //czy pozycja w menu jest okej
+    BaseMenu& menu = menuIt->second;
+    if (menu.buttons.empty() ||
+        menu.menuPos < 0 ||
+        menu.menuPos >= static_cast<int>(menu.buttons.size())) {
+        return; // No valid button is selected.
+    }
+
     switch (action){
         case MenuAction::click:
-        menus[gameState].buttons[menus[gameState].menuPos].onClick();
-        break;
+            //upewnić się czy istniejie funkcja
+            if (menu.buttons[menu.menuPos].onClick) {
+                menu.buttons[menu.menuPos].onClick();
+            }
+            break;
         case MenuAction::exit:
-        menuEscapeAction();
-        break;
+            menuEscapeAction();
+            break;
         case MenuAction::up:
         case MenuAction::down:
         case MenuAction::left:
         case MenuAction::right:
-        menuMoveAction(action);
-        break;
+            menuMoveAction(action);
+            break;
     }
 }
 
