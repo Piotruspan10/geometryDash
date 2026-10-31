@@ -5,7 +5,6 @@
 #include <fstream>
 #include <algorithm>
 #include <filesystem>
-#include <iostream>
 
 #include "levelManager.h"
 #include "objects.h"
@@ -26,12 +25,16 @@ void LevelManager::loadLevelFiles(){
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.clear();
-    int maxSize=0;
+    int maxColumns=0;
     int licznikDoCzegoś=0;
     for(const auto& s : LevelPatern){
-        maxSize=std::max(maxSize,int(s.size()));
+        int columns=static_cast<int>(std::count(s.begin(),s.end(),','));
+        if(!s.empty() && s.back()!=','){
+            columns++;
+        }
+        maxColumns=std::max(maxColumns,columns);
     }
-    LevelTemplate.resize(maxSize/2.f + 1);
+    LevelTemplate.resize(maxColumns);
     for(int x=0; x<LevelPatern.size(); x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
@@ -60,7 +63,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     }
 
     //kiedy skończyć level (mozńa zmieniać tą dodatnią wartość)
-    endLevelDistance=(maxSize/2.f)*tileSize.x + 1210.f;
+    endLevelDistance=maxColumns*tileSize.x + 1210.f;
 
     levelBottom = tileSize.x * LevelPatern.size();
 }
@@ -103,7 +106,6 @@ void LevelManager::createObject(int nr,float ob,const sf::Vector2f& xy){
     else if(nr==int(ObjectType::portalShip)){
         objects.push_back(std::make_unique<ShipPortal>(xy, ob, tileSize));
     }
-    std::cout << ob;
 }
 
 //wkładać kolumne
