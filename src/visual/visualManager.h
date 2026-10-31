@@ -20,7 +20,6 @@
 
 //tekstury do gry są tutaj
 struct GameTextures {
-    std::unordered_map<PlayerType,int> playerTexturesIndex;
     std::unordered_map<PlayerType, std::vector<sf::Texture>> playerTextures;
 
     std::unordered_map<ObjectType, sf::Texture> objectTextures;
@@ -31,12 +30,13 @@ class GameVisualManager {
 public:
     GameplayManager& gameplayManager;
     GameState& gameState;
+    MenuManager& menuManager;
     sf::RenderWindow& window;
 
     GameTextures textures;
     float texturesRotation=0;
 
-    GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT);
+    GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT);
     void LoadTekstury();
 
     void drawLevelObjects();

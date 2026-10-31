@@ -7,6 +7,7 @@
 #include "../gameplay/gameplayManager.h"
 #include "../helper/commonValues.h"
 #include "menuManager.h"
+#include "../helper/commonValues.h"
 
 MenuButton::MenuButton(int myIndexT, const sf::Vector2f& posT, const sf::Vector2f& sizeT, const std::function<void()>& onClickT)
         : pos(posT),
@@ -159,6 +160,10 @@ void MenuManager::doMenuAction(MenuAction action){
     }
 }
 
+void MenuManager::updateSkinMenu(){
+
+}
+
 #pragma region menuCreation
 
 void MenuManager::createMainMenu() {
@@ -176,6 +181,20 @@ void MenuManager::createMainMenu() {
 }
 
 void MenuManager::createSkinMenu() {
+    BaseMenu& menu = menus.at(GameState::skinMenu);
+    menu.buttons.clear();
+    const float horizontalSpacing = 200.f;
+    const float verticalSpacing = 200.f;
+    PlayerType tempType;
+
+    for(int i=0;i<int(PlayerType::size);i++){
+        tempType=PlayerType(i);
+        for(int j=0;j<playerTexturesAmount[tempType];j++){
+            menu.addButton(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(i-playerTexturesIndex[tempType])),(CONST::windowSizeY/2)+verticalSpacing*i},{128,128},[this, tempType, j]() {
+                playerTexturesIndex[tempType]=j;
+            });
+        }
+    }
 }
 
 void MenuManager::createLevelMenu() {

@@ -18,24 +18,30 @@ float GameVisualManager::liczenieObrotów(float dt, float grawitacjaKości, floa
 
 void GameVisualManager::LoadTekstury(){
     for(int i=0;i<2;i++){
-        textures.playerTexturesIndex[PlayerType(i)]=0;
+        menuManager.playerTexturesIndex[PlayerType(i)]=0;
     }
 
     sf::Texture temp;
     //cube
+    int amount=0;
     for(const auto& f : findFiles("assets/textures/player/cube",".png")){
         if(temp.loadFromFile(f.string())==false){
             window.close();
         }
+        amount++;
         textures.playerTextures[PlayerType::cube].push_back(temp);
     }
+    menuManager.playerTexturesAmount[PlayerType::cube]=amount;
     //ship
+    amount=0;
     for(const auto& f : findFiles("assets/textures/player/ship",".png")){
         if(temp.loadFromFile(f.string())==false){
             window.close();
         }
+        amount++;
         textures.playerTextures[PlayerType::ship].push_back(temp);
     }
+    menuManager.playerTexturesAmount[PlayerType::ship]=amount;
 
 
     if(textures.objectTextures[ObjectType::portalShip].loadFromFile("assets/textures/portalShip.png")==false){
@@ -59,9 +65,10 @@ void GameVisualManager::LoadTekstury(){
 }
 
 
-GameVisualManager::GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, sf::RenderWindow& windowT)
+GameVisualManager::GameVisualManager(GameplayManager& gameplayManagerT, GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT)
         : gameplayManager(gameplayManagerT),
             gameState(gameStateT),
+            menuManager(menuManagerT),
             window(windowT) {
 }
 
@@ -111,8 +118,8 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     sf::Texture* playerTexture = nullptr;
 
     auto setCorrectTexture = [this, &playerTexture](PlayerType type){
-        if(textures.playerTextures[type].size()>textures.playerTexturesIndex[type]){
-            playerTexture = &textures.playerTextures[type][textures.playerTexturesIndex[type]];
+        if(textures.playerTextures[type].size()>menuManager.playerTexturesIndex[type]){
+            playerTexture = &textures.playerTextures[type][menuManager.playerTexturesIndex[type]];
         }
     };
 
@@ -188,6 +195,6 @@ VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameSt
             gameState(gameStateT),
             menuManager(menuManagerT),
             window(windowT),
-            gameVisualManager(gameplayManager, gameState, window),
+            gameVisualManager(gameplayManager, gameState, menuManager, window),
             menuVisualManager(menuManager, window, gameState) {
 }
