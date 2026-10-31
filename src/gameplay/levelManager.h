@@ -16,18 +16,14 @@
 #include "objects.h"
 #include "../helper/commonValues.h"
 
+
+#pragma once
+
 struct cosDoBlokuw{
    float rodzaj;
    float obrut;
 };
 
-#pragma once
-
-struct cosZBlokuw
-{
-    int blok;
-    float obrut;
-};
 
 
 //ogarnia wszystko związane z poziomem
@@ -49,7 +45,8 @@ class LevelManager{
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
 
-        std::vector<std::vector<cosZBlokuw>> LevelTemplate;
+        std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
+
 
         float levelSpeed=500;
         //ile kolumn już jest pojawione
@@ -69,6 +66,8 @@ class LevelManager{
         //kiedy despawnować obiekty
         float objectDespawnDistance = -64;
 
+        int licznikDoCzegoś=0;
+
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
@@ -81,7 +80,7 @@ class LevelManager{
         //zapisuje poziom w tabeli stringów !!!
         void readLevel(const std::string& fileName);
         //zmienia int na blok
-        void createObject(int nr,const sf::Vector2f& xy);
+        void createObject(int nr,int ob,const sf::Vector2f& xy);
         //robi kolumne za pomocą createObject
         void createColumn(int x);
         //reszta levela

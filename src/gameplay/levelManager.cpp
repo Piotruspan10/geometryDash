@@ -34,11 +34,30 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
         std::string tymczasowy;
         int LiczpaLiczb=0;
         for(int j=0; j<=LevelPatern[x].size()-1; j++){
-            if(LevelPatern[x][j]==';'){
-                LevelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
+            cosDoBlokuw lepszyTymczasowy;
+            if(LevelPatern[x][j]==','){
+                if(licznikDoCzegoś>=1){
+                    lepszyTymczasowy.obrut=0;
+                    LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
+                    
+                    LiczpaLiczb++;
+                    licznikDoCzegoś=0;
+                }
+                
+                lepszyTymczasowy.rodzaj=std::stoi(tymczasowy);
+                LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
+                licznikDoCzegoś++;
+                tymczasowy="";
+                
+            }
+            else if(LevelPatern[x][j]==';'){
+                if(tymczasowy==""||tymczasowy==" ") tymczasowy="0";
+                lepszyTymczasowy.obrut=std::stoi(tymczasowy);
+                LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
                 
                 tymczasowy="";
                 LiczpaLiczb++;
+                licznikDoCzegoś=0;
             }
             else{
                 tymczasowy+=LevelPatern[x][j];
@@ -65,30 +84,30 @@ void LevelManager::readLevel(const std::string& fileName){
     LevelTxt.close();
 }
 
-void LevelManager::createObject(int nr,const sf::Vector2f& xy){
+void LevelManager::createObject(int nr,int ob,const sf::Vector2f& xy){
     if(nr==0){
         return;
     }
     else if(nr==int(ObjectType::block)){
-        objects.push_back(std::make_unique<Block>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<Block>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::spike)){
-        objects.push_back(std::make_unique<Spike>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<Spike>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::shortSpike)){
-        objects.push_back(std::make_unique<ShortSpike>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<ShortSpike>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::spikeFloor)){
-        objects.push_back(std::make_unique<SpikeFloor>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<SpikeFloor>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::platform)){
-        objects.push_back(std::make_unique<Platform>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<Platform>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::portalCube)){
-        objects.push_back(std::make_unique<CubePortal>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<CubePortal>(xy, ob, tileSize));
     }
     else if(nr==int(ObjectType::portalShip)){
-        objects.push_back(std::make_unique<ShipPortal>(xy, 0, tileSize));
+        objects.push_back(std::make_unique<ShipPortal>(xy, ob, tileSize));
     }
 }
 
@@ -99,7 +118,7 @@ void LevelManager::createColumn(int x){
     }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
-        createObject(LevelTemplate[x][y].blok, xy);
+        createObject(LevelTemplate[x][y].rodzaj, LevelTemplate[x][y].obrut, xy);
     }
     pojawionaKolumna++;
 }
@@ -109,7 +128,7 @@ void LevelManager::createColumn2(int x){
     }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{earlyObjectSpawnDistance-(levelProgress-spawnNewColumnDistance),tileSize.y*wiersz};
-        createObject(LevelTemplate[x][y].blok, xy);
+        createObject(LevelTemplate[x][y].rodzaj, LevelTemplate[x][y].obrut, xy);
     }
     pojawionaKolumna++;
 }
