@@ -20,8 +20,8 @@
 #pragma once
 
 struct cosDoBlokuw{
-   float rodzaj;
-   float obrut;
+   int rodzaj=0;
+   float obrut=0;
 };
 
 
