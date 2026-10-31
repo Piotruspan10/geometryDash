@@ -35,29 +35,34 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
         int LiczpaLiczb=0;
         for(int j=0; j<=LevelPatern[x].size()-1; j++){
             cosDoBlokuw lepszyTymczasowy;
+            int licznikDoTestów=0;
             if(LevelPatern[x][j]==','){
                 if(licznikDoCzegoś>=1){
                     lepszyTymczasowy.obrut=0;
-                    LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
+                    LevelTemplate[LiczpaLiczb][licznikDoTestów].obrut=lepszyTymczasowy.obrut;
                     
                     LiczpaLiczb++;
                     licznikDoCzegoś=0;
+                    licznikDoTestów++;
                 }
                 
-                lepszyTymczasowy.rodzaj=std::stoi(tymczasowy);
+                lepszyTymczasowy.rodzaj=std::stof(tymczasowy);
                 LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
                 licznikDoCzegoś++;
                 tymczasowy="";
+
+                
                 
             }
             else if(LevelPatern[x][j]==';'){
                 if(tymczasowy==""||tymczasowy==" ") tymczasowy="0";
-                lepszyTymczasowy.obrut=std::stoi(tymczasowy);
-                LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
+                lepszyTymczasowy.obrut=std::stof(tymczasowy);
+                LevelTemplate[LiczpaLiczb][licznikDoTestów].obrut=lepszyTymczasowy.obrut;
                 
                 tymczasowy="";
                 LiczpaLiczb++;
                 licznikDoCzegoś=0;
+                licznikDoTestów++;
             }
             else{
                 tymczasowy+=LevelPatern[x][j];
