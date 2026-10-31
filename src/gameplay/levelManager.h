@@ -78,7 +78,7 @@ class LevelManager{
         //zapisuje poziom w tabeli stringów !!!
         void readLevel(const std::string& fileName);
         //zmienia int na blok
-        void createObject(int nr,int ob,const sf::Vector2f& xy);
+        void createObject(int nr,float ob,const sf::Vector2f& xy);
         //robi kolumne za pomocą createObject
         void createColumn(int x);
         //reszta levela

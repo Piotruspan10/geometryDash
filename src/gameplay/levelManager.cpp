@@ -5,6 +5,7 @@
 #include <fstream>
 #include <algorithm>
 #include <filesystem>
+#include <iostream>
 
 #include "levelManager.h"
 #include "objects.h"
@@ -31,43 +32,30 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
         maxSize=std::max(maxSize,int(s.size()));
     }
     LevelTemplate.resize(maxSize/2.f + 1);
-    for(int x=0; x<=LevelPatern.size()-1; x++){
+    for(int x=0; x<LevelPatern.size(); x++){
         std::string tymczasowy;
         int LiczpaLiczb=0;
-        for(int j=0; j<=LevelPatern[x].size()-1; j++){
-            cosDoBlokuw lepszyTymczasowy;
-            int licznikDoTestów=0;
+        cosDoBlokuw lepszyTymczasowy;
+        for(int j=0; j<LevelPatern[x].size(); j++){
+            
             if(LevelPatern[x][j]==','){
-                if(licznikDoCzegoś>=1){
-                    lepszyTymczasowy.obrut=0;
-                    LevelTemplate[LiczpaLiczb][licznikDoTestów].obrut=lepszyTymczasowy.obrut;
-                    
-                    LiczpaLiczb++;
-                    licznikDoCzegoś=0;
-                    licznikDoTestów++;
-                }
-                
-                lepszyTymczasowy.rodzaj=std::stof(tymczasowy);
+                lepszyTymczasowy.rodzaj=std::stoi(tymczasowy);
                 LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
-                licznikDoCzegoś++;
-                tymczasowy="";
-
-                
-                
-            }
-            else if(LevelPatern[x][j]==';'){
-                if(tymczasowy==""||tymczasowy==" ") tymczasowy="0";
-                lepszyTymczasowy.obrut=std::stof(tymczasowy);
-                LevelTemplate[LiczpaLiczb][licznikDoTestów].obrut=lepszyTymczasowy.obrut;
-                
                 tymczasowy="";
                 LiczpaLiczb++;
-                licznikDoCzegoś=0;
-                licznikDoTestów++;
+                lepszyTymczasowy.obrut=0;
+                
             }
-            else{
+            else if(LevelPatern[x][j]>='a' && LevelPatern[x][j]<='z'){
+                lepszyTymczasowy.obrut=(LevelPatern[x][j]-'a')*15;
+            }
+            else if(LevelPatern[x][j]>='A' && LevelPatern[x][j]<='Z'){
+                lepszyTymczasowy.obrut=(LevelPatern[x][j]-'A')*15;
+            }
+            else if(LevelPatern[x][j]>='0' && LevelPatern[x][j]<='9'){
                 tymczasowy+=LevelPatern[x][j];
             }
+            else tymczasowy="";
         }
     }
 
@@ -90,7 +78,7 @@ void LevelManager::readLevel(const std::string& fileName){
     LevelTxt.close();
 }
 
-void LevelManager::createObject(int nr,int ob,const sf::Vector2f& xy){
+void LevelManager::createObject(int nr,float ob,const sf::Vector2f& xy){
     if(nr==0){
         return;
     }
@@ -115,6 +103,7 @@ void LevelManager::createObject(int nr,int ob,const sf::Vector2f& xy){
     else if(nr==int(ObjectType::portalShip)){
         objects.push_back(std::make_unique<ShipPortal>(xy, ob, tileSize));
     }
+    std::cout << ob;
 }
 
 //wkładać kolumne
