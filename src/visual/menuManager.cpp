@@ -60,6 +60,7 @@ void MenuManager::setGameState(GameState stateT){
         break;
     case GameState::skinMenu:
         gameState=GameState::skinMenu;
+        createSkinMenu();
         break;
     default:
         gameState=stateT;
@@ -120,6 +121,10 @@ void MenuManager::menuMoveAction(MenuAction action){
     if(selectedButtonIdx==-1 || minDis==-1) return;
 
     menu.menuPos=selectedButtonIdx;
+
+    if(gameState==GameState::skinMenu){
+        updateSkinMenu();
+    }
 }
 
 void MenuManager::menuEscapeAction(){
@@ -161,7 +166,35 @@ void MenuManager::doMenuAction(MenuAction action){
 }
 
 void MenuManager::updateSkinMenu(){
+    BaseMenu& menu = menus.at(GameState::skinMenu);
+    const float horizontalSpacing = 150.f;
+    const float verticalSpacing = 200.f;
+    int startIdx = 0;
+    int selectedRow = -1;
 
+    for(int i=0;i<int(PlayerType::size);i++){
+        const int rowCount = playerTexturesAmount[PlayerType(i)];
+        if(menu.menuPos >= startIdx && menu.menuPos < startIdx + rowCount){
+            selectedRow = i;
+            break;
+        }
+        startIdx += rowCount;
+    }
+
+    if(selectedRow == -1){
+        return;
+    }
+
+    const PlayerType selectedType = PlayerType(selectedRow);
+    const int rowCount = playerTexturesAmount[selectedType];
+    if(startIdx + rowCount > static_cast<int>(menu.buttons.size())){
+        return;
+    }
+
+    const int selectedSkin = menu.menuPos - startIdx;
+    for(int i=0;i<rowCount;i++){
+        menu.buttons[i+startIdx].setPosition(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(i-selectedSkin)),(CONST::windowSizeY/2)+verticalSpacing*selectedRow});
+    }
 }
 
 #pragma region menuCreation
@@ -183,14 +216,14 @@ void MenuManager::createMainMenu() {
 void MenuManager::createSkinMenu() {
     BaseMenu& menu = menus.at(GameState::skinMenu);
     menu.buttons.clear();
-    const float horizontalSpacing = 200.f;
+    const float horizontalSpacing = 150.f;
     const float verticalSpacing = 200.f;
     PlayerType tempType;
 
     for(int i=0;i<int(PlayerType::size);i++){
         tempType=PlayerType(i);
         for(int j=0;j<playerTexturesAmount[tempType];j++){
-            menu.addButton(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(i-playerTexturesIndex[tempType])),(CONST::windowSizeY/2)+verticalSpacing*i},{128,128},[this, tempType, j]() {
+            menu.addButton(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(j-playerTexturesIndex[tempType])),(CONST::windowSizeY/2)+verticalSpacing*i},{128,128},[this, tempType, j]() {
                 playerTexturesIndex[tempType]=j;
             });
         }
