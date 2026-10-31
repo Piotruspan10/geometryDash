@@ -23,6 +23,13 @@ struct cosDoBlokuw{
 
 #pragma once
 
+struct cosZBlokuw
+{
+    int blok;
+    float obrut;
+};
+
+
 //ogarnia wszystko związane z poziomem
 class LevelManager{
     public:
@@ -41,7 +48,9 @@ class LevelManager{
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
-        std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
+
+        std::vector<std::vector<cosZBlokuw>> LevelTemplate;
+
         float levelSpeed=500;
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
