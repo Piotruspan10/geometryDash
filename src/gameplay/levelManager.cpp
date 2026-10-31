@@ -34,8 +34,9 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
         std::string tymczasowy;
         int LiczpaLiczb=0;
         for(int j=0; j<=LevelPatern[x].size()-1; j++){
-            if(LevelPatern[x][j]==','){
+            if(LevelPatern[x][j]==';'){
                 LevelTemplate[LiczpaLiczb].push_back(std::stoi(tymczasowy));
+                
                 tymczasowy="";
                 LiczpaLiczb++;
             }
@@ -98,7 +99,7 @@ void LevelManager::createColumn(int x){
     }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{x*(tileSize.x),tileSize.y*wiersz};
-        createObject(LevelTemplate[x][y], xy);
+        createObject(LevelTemplate[x][y].blok, xy);
     }
     pojawionaKolumna++;
 }
@@ -108,7 +109,7 @@ void LevelManager::createColumn2(int x){
     }
     for(int y=0, wiersz=0; y<LevelTemplate[x].size(); y++, wiersz++){   
         sf::Vector2f xy{earlyObjectSpawnDistance-(levelProgress-spawnNewColumnDistance),tileSize.y*wiersz};
-        createObject(LevelTemplate[x][y], xy);
+        createObject(LevelTemplate[x][y].blok, xy);
     }
     pojawionaKolumna++;
 }
