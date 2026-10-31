@@ -26,6 +26,7 @@ void LevelManager::loadLevelFiles(){
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.clear();
     int maxSize=0;
+    int licznikDoCzegoś=0;
     for(const auto& s : LevelPatern){
         maxSize=std::max(maxSize,int(s.size()));
     }

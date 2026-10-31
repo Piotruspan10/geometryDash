@@ -66,8 +66,6 @@ class LevelManager{
         //kiedy despawnować obiekty
         float objectDespawnDistance = -64;
 
-        int licznikDoCzegoś=0;
-
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
