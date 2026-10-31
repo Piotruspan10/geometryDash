@@ -16,6 +16,11 @@
 #include "objects.h"
 #include "../helper/commonValues.h"
 
+struct cosDoBlokuw{
+   float rodzaj;
+   float obrut;
+};
+
 #pragma once
 
 //ogarnia wszystko związane z poziomem
@@ -36,7 +41,7 @@ class LevelManager{
         //zapisuje kolumny które robi createObject
         std::vector<std::unique_ptr<BaseObject>> objects;
         //mapa poziomu w intach
-        std::vector<std::vector<int>> LevelTemplate;
+        std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
         float levelSpeed=500;
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
