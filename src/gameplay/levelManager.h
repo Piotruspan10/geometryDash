@@ -16,6 +16,11 @@
 #include "objects.h"
 #include "../helper/commonValues.h"
 
+struct cosDoBlokuw{
+   float rodzaj;
+   float obrut;
+};
+
 #pragma once
 
 struct cosZBlokuw
@@ -45,6 +50,7 @@ class LevelManager{
         //mapa poziomu w intach
 
         std::vector<std::vector<cosZBlokuw>> LevelTemplate;
+
         float levelSpeed=500;
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
