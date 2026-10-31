@@ -52,6 +52,9 @@ class MenuManager{
     //all the actual menus
     std::unordered_map<GameState, BaseMenu> menus;
 
+    std::unordered_map<PlayerType,int> playerTexturesIndex;
+    std::unordered_map<PlayerType,int> playerTexturesAmount;
+
     MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 
     //sefely set teh gamestate
@@ -63,6 +66,8 @@ class MenuManager{
     void menuEscapeAction();
     //menu actions
     void doMenuAction(MenuAction action);
+
+    void updateSkinMenu();
 
     void createMainMenu();
     void createSkinMenu();

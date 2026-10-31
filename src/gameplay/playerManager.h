@@ -17,7 +17,8 @@
 
 enum class PlayerType{
     cube,
-    ship
+    ship,
+    size
 };
 
 //ogarnia gracza
