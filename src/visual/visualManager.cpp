@@ -149,19 +149,21 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     });
     playerSprite.setPosition(player.pos);
 
-    if(player.grounded==false && player.type==PlayerType::cube){
-        texturesRotation+=liczenieObrotów(dt, player.cubeGravity , player.cubeJumpPower);
-        if(texturesRotation>=360) texturesRotation-=360;
-        playerSprite.rotate(texturesRotation);
+    //rotation
+    if(gameState==GameState::gameplay){
+        if(player.grounded==false && player.type==PlayerType::cube){
+            texturesRotation+=liczenieObrotów(dt, player.cubeGravity , player.cubeJumpPower);
+            if(texturesRotation>=360) texturesRotation-=360;
+        }
+        else if(player.grounded==true && player.type==PlayerType::cube){
+            if(texturesRotation>=360) texturesRotation-=360;
+            if(texturesRotation<45 && texturesRotation>=0 || texturesRotation>=305 && texturesRotation<360) texturesRotation=0;
+            else if(texturesRotation<135 && texturesRotation>=45) texturesRotation=90;
+            else if(texturesRotation>=135 && texturesRotation<225) texturesRotation=180;
+            else if(texturesRotation>=225 && texturesRotation<305) texturesRotation=270;
+        }
     }
-    else if(player.grounded==true && player.type==PlayerType::cube){
-        if(texturesRotation>=360) texturesRotation-=360;
-        if(texturesRotation<45 && texturesRotation>=0 || texturesRotation>=305 && texturesRotation<360) texturesRotation=0;
-        else if(texturesRotation<135 && texturesRotation>=45) texturesRotation=90;
-        else if(texturesRotation>=135 && texturesRotation<225) texturesRotation=180;
-        else if(texturesRotation>=225 && texturesRotation<305) texturesRotation=270;
-        playerSprite.setRotation(texturesRotation);
-    }
+    playerSprite.setRotation(texturesRotation);
 
     window.draw(playerSprite);
 }

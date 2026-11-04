@@ -128,10 +128,33 @@ void MenuManager::menuMoveAction(MenuAction action){
 }
 
 void MenuManager::menuEscapeAction(){
-
+    //w przypdaku mainMEnu wychodzi z gry w main.cpp
+    switch (gameState)
+    {
+    case GameState::settings:
+        setGameState(GameState::mainMenu);
+        break;
+    case GameState::skinMenu:
+        setGameState(GameState::mainMenu);
+        break;
+    case GameState::levelSelect:
+        setGameState(GameState::mainMenu);
+        break;
+    case GameState::gameplay:
+        setGameState(GameState::paused);
+        break;
+    case GameState::paused:
+        setGameState(GameState::gameplay);
+        break;
+    }
 }
 
 void MenuManager::doMenuAction(MenuAction action){
+    //always allow triying to escape
+    if(action==MenuAction::exit){
+        menuEscapeAction();
+    }
+
     //czy istniejie takie menu
     const auto menuIt = menus.find(gameState);
     if (menuIt == menus.end()) {
@@ -152,9 +175,6 @@ void MenuManager::doMenuAction(MenuAction action){
             if (menu.buttons[menu.menuPos].onClick) {
                 menu.buttons[menu.menuPos].onClick();
             }
-            break;
-        case MenuAction::exit:
-            menuEscapeAction();
             break;
         case MenuAction::up:
         case MenuAction::down:

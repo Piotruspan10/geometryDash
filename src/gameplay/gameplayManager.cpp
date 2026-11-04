@@ -63,6 +63,7 @@ void GameplayManager::update(float dt){
     }
     else{
         gamestate = GameState::mainMenu;
+        levelManager.window.setView(levelManager.window.getDefaultView());
     }
 }
 

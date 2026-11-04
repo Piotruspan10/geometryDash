@@ -37,8 +37,10 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
         if(gameData.gameState==GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
                 if(event.key.code == sf::Keyboard::Space){
-                    //THIS IS TEMPORARY
                     gameData.gameplayManager.playerManager.jump();
+                }
+                else if(event.key.code == sf::Keyboard::Escape){
+                    gameData.menuManager.doMenuAction(MenuAction::exit);
                 }
             }
         }
@@ -60,7 +62,11 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                     gameData.menuManager.doMenuAction(MenuAction::click);
                 }
                 else if(event.key.code == sf::Keyboard::Escape){
-                    gameData.menuManager.doMenuAction(MenuAction::exit);
+                    if (gameData.gameState == GameState::mainMenu) {
+                        gameElements.window.close();
+                    } else {
+                        gameData.menuManager.doMenuAction(MenuAction::exit);
+                    }
                 }
             }
         }
@@ -101,6 +107,11 @@ void render(MainGameElements& gameElements, GameData& gameData, float dt){
     if(gameData.gameState == GameState::gameplay){
         gameData.visualManager.gameVisualManager.drawLevelObjects();
         gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
+    }
+    else if(gameData.gameState == GameState::paused){
+        gameData.visualManager.gameVisualManager.drawLevelObjects();
+        gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
+        gameData.visualManager.menuVisualManager.drawMenus();
     }
     else{
         gameData.visualManager.menuVisualManager.drawMenus();
