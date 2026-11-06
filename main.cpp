@@ -31,9 +31,13 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
     sf::Event event;
 
     while (gameElements.window.pollEvent(event)) {
+        //constatnt controls
         if(event.type == sf::Event::Closed)
             gameElements.window.close();
-        
+        if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::F1){
+            CONST::debugMode=!CONST::debugMode;
+        }        
+        //gameplay controls
         if(gameData.gameState==GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
                 if(event.key.code == sf::Keyboard::Space){
@@ -44,6 +48,7 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                 }
             }
         }
+        // non-gameplay controls
         else if(gameData.gameState!=GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
                 if(event.key.code == sf::Keyboard::W){
@@ -67,6 +72,10 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                     } else {
                         gameData.menuManager.doMenuAction(MenuAction::exit);
                     }
+                }
+                else if(event.key.code == sf::Keyboard::R){
+                    gameData.gameplayManager.playerManager.reset();
+                    gameData.gameplayManager.levelManager.resetLevel();
                 }
             }
         }

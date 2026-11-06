@@ -7,6 +7,7 @@
 #include "gameplayManager.h"
 #include "playerManager.h"
 #include "levelManager.h"
+#include "../helper/collision.h"
 
 GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT) :
     gamestate(gamestateT),
@@ -48,6 +49,31 @@ void GameplayManager::updateCameraY(){
     levelManager.window.setView(view);
 }
 
+void GameplayManager::checkInteractibleObjects(){
+    playerManager.canJumpFromOrb=false;
+
+    for(auto& o : levelManager.objects){
+        if(o->interactible==false) continue;
+
+        if(checkCollision(o->hitbox,playerManager.hitbox)){
+            if(playerManager.type!=PlayerType::cube && o->type==ObjectType::portalCube){
+                playerManager.setPlayerMode(PlayerType::cube);
+            }
+            else if(playerManager.type!=PlayerType::ship && o->type==ObjectType::portalShip){
+                playerManager.setPlayerMode(PlayerType::ship);
+            }
+            else if(o->type==ObjectType::jumpPadYellow){
+                playerManager.speedY= -1100;
+                playerManager.jumpBufferTimer=0;
+                playerManager.coyoteTimer=0;
+            }
+            else if(o->type==ObjectType::orbYellow){
+                playerManager.canJumpFromOrb=true;
+            }
+        }
+    }
+}
+
 void GameplayManager::update(float dt){
     if(gamestate != GameState::gameplay) return;
 
@@ -58,6 +84,7 @@ void GameplayManager::update(float dt){
 
     if(!levelManager.levelEnded){
         levelManager.updateLevel(dt);
+        checkInteractibleObjects();
         playerManager.update(dt, levelManager.objects);
         updateCameraY();
     }

@@ -113,6 +113,11 @@ void GameVisualManager::drawLevelObjects(){
     }
 }
 void GameVisualManager::drawPlayer(float dt, float rotation){
+    if(CONST::debugMode){
+        window.draw(gameplayManager.playerManager.hitbox);
+        return;
+    }
+
     sf::Sprite playerSprite;
     const auto& player = gameplayManager.playerManager;
     sf::Texture* playerTexture = nullptr;

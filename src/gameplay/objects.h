@@ -8,14 +8,16 @@
 
 //typ objektu
 enum class ObjectType{
-    none,
-    block,
-    spike,
-    shortSpike,
-    spikeFloor,
-    platform,
-    portalCube,
-    portalShip
+    none,           // 0
+    block,          // 1
+    spike,          // 2
+    shortSpike,     // 3
+    spikeFloor,     // 4
+    platform,       // 5
+    portalCube,     // 6
+    portalShip,     // 7
+    jumpPadYellow,  // 8
+    orbYellow       // 9
 };
 
 
@@ -73,4 +75,14 @@ struct CubePortal : BaseObject{
 //portal zmieniający w kostkę
 struct ShipPortal : BaseObject{
     ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+//portal zmieniający w kostkę
+struct JumpPadYellow : BaseObject{
+    JumpPadYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+//portal zmieniający w kostkę
+struct OrbYellow : BaseObject{
+    OrbYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };

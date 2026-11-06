@@ -74,6 +74,8 @@ PlayerManager::PlayerManager() {
     hitbox.setPosition(pos - size / 2.f);
     makeIntoBox(sf::Vector2{size.x,5.f},feetBox);
     feetBox.setPosition(hitbox.getPosition() + sf::Vector2f(0.f, size.y-5.f));
+
+    hitbox.setFillColor(sf::Color::Cyan);
 }
 
 void PlayerManager::setPlayerMode(const PlayerType& newType){
@@ -113,20 +115,8 @@ void PlayerManager::reset() {
     coyoteTimer=0;
 }
 
-void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {
-    //check for interactions
-    for(auto& o : objects){
-        if(o->interactible==false) continue;
-
-        if(checkCollision(o->hitbox,hitbox)){
-            if(type!=PlayerType::cube && o->type==ObjectType::portalCube){
-                setPlayerMode(PlayerType::cube);
-            }
-            else if(type!=PlayerType::ship && o->type==ObjectType::portalShip){
-                setPlayerMode(PlayerType::ship);
-            }
-        }
-    }
+void PlayerManager::update(const float dt, const std::vector<std::unique_ptr<BaseObject>>& objects) {    
+    //REMEMBER TO ALSO RUN THE CHECK INTERCTIBLE OBJECTS FUNCTION BEFOREHAND
 
     // Kill the player on deadly objects or solid objects overlapping from the side.
     const float playerLeft = hitbox.getPosition().x;

@@ -106,6 +106,12 @@ void LevelManager::createObject(int nr,float ob,const sf::Vector2f& xy){
     else if(nr==int(ObjectType::portalShip)){
         objects.push_back(std::make_unique<ShipPortal>(xy, ob, tileSize));
     }
+    else if(nr==int(ObjectType::jumpPadYellow)){
+        objects.push_back(std::make_unique<JumpPadYellow>(xy, ob, tileSize));
+    }
+    else if(nr==int(ObjectType::orbYellow)){
+        objects.push_back(std::make_unique<OrbYellow>(xy, ob, tileSize));
+    }
 }
 
 //wkładać kolumne

@@ -27,6 +27,9 @@ class GameplayManager{
 
     void updateCameraY();
 
+    //check all interactible objects for their effects
+    void checkInteractibleObjects();
+
     void update(float dt);
 
     void startLevel(int index);
