@@ -35,9 +35,9 @@ class PlayerManager{
     const sf::Vector2f size{64.f,64.f};
 
     //cube stats
-    const float cubeGravity = 4200.f;
-    const float cubeJumpPower = 1100.f;
-    const std::pair<float,float> cubeMaxVerticalSpeed = {3000,3000};
+    const float cubeGravity = 5000.f;
+    const float cubeJumpPower = 1200.f;
+    const std::pair<float,float> cubeMaxVerticalSpeed = {8000,8000};
 
     //ship stats
     const float shipGravity = 1800.f;
