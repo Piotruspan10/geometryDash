@@ -31,7 +31,7 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
     sf::Event event;
 
     while (gameElements.window.pollEvent(event)) {
-        //constatnt controls
+        //constant controls
         if(event.type == sf::Event::Closed)
             gameElements.window.close();
         if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::F1){
