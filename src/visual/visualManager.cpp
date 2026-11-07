@@ -62,6 +62,12 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::spikeFloor].loadFromFile("assets/textures/podlogaKolcuw.png")==false){
         window.close();
     }
+    if(textures.objectTextures[ObjectType::jumpPadYellow].loadFromFile("assets/textures/skokpad.png")==false){
+        window.close();
+    }
+    if(textures.objectTextures[ObjectType::orbYellow].loadFromFile("assets/textures/orb.png")==false){
+        window.close();
+    }
 }
 
 
