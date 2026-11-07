@@ -63,7 +63,7 @@ void GameplayManager::checkInteractibleObjects(){
                 playerManager.setPlayerMode(PlayerType::ship);
             }
             else if(o->type==ObjectType::jumpPadYellow){
-                playerManager.speedY= -1100;
+                playerManager.speedY= -1500;
                 playerManager.jumpBufferTimer=0;
                 playerManager.coyoteTimer=0;
             }
