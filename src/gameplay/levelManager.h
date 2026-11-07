@@ -48,7 +48,7 @@ class LevelManager{
         std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
 
 
-        float levelSpeed=500;
+        float levelSpeed=600;
         //ile kolumn już jest pojawione
         int pojawionaKolumna=0;
 

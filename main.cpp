@@ -46,6 +46,10 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                 else if(event.key.code == sf::Keyboard::Escape){
                     gameData.menuManager.doMenuAction(MenuAction::exit);
                 }
+                else if(event.key.code == sf::Keyboard::R){
+                    gameData.gameplayManager.playerManager.reset();
+                    gameData.gameplayManager.levelManager.resetLevel();
+                }
             }
         }
         // non-gameplay controls
@@ -72,10 +76,6 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                     } else {
                         gameData.menuManager.doMenuAction(MenuAction::exit);
                     }
-                }
-                else if(event.key.code == sf::Keyboard::R){
-                    gameData.gameplayManager.playerManager.reset();
-                    gameData.gameplayManager.levelManager.resetLevel();
                 }
             }
         }
