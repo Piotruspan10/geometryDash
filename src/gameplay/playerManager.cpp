@@ -245,7 +245,10 @@ void PlayerManager::internalJump() {
 
 void PlayerManager::onHoldJump(const float dt){
     if(!isJumpHeldDown) return;
-    if(type!=PlayerType::ship) return;
-
-    speedY-=shipThrustPower*dt;
+    if(type==PlayerType::cube){
+        jump();
+    }
+    else if(type==PlayerType::ship){
+        speedY-=shipThrustPower*dt;
+    }
 }
