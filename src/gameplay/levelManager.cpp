@@ -7,6 +7,7 @@
 #include <filesystem>
 
 #include <iostream>
+#include "nlohmann/json.hpp"
 
 #include "levelManager.h"
 #include "objects.h"
@@ -18,7 +19,7 @@ LevelManager::LevelManager(sf::RenderWindow& windowT) :
 
 void LevelManager::loadLevelFiles(){
     levelFiles.clear();
-    for(const auto& f : findFiles("assets/levels",".txt")){
+    for(const auto& f : findFiles("assets/levels",".json")){
         levelFiles.push_back(f.string());
     }
     std::sort(levelFiles.begin(),levelFiles.end());
@@ -72,11 +73,20 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
 //wkładać nazwe pliku
 void LevelManager::readLevel(const std::string& fileName){
     std::string levelLine;
-    std::vector<std::string> levelPatern;
+    nlohmann::json data;
     std::ifstream LevelTxt;
+
+
     LevelTxt.open(fileName);
-    while(std::getline(LevelTxt, levelLine)){
-        levelPatern.push_back(levelLine);
+    LevelTxt >> data;
+
+    std::vector<std::string> levelPatern;
+    for (const auto& row : data["poziom"]) {
+        std::string line;
+        for (const auto& tile : row) {
+            line += std::to_string(tile.get<int>()) + ",";
+        }
+        levelPatern.push_back(line);
     }
     stringToVector(levelPatern);
     LevelTxt.close();
@@ -217,7 +227,6 @@ void LevelManager::wczytajStatyLevela(int poziom){
     }
     // dodać edytowanie plików żeby zmieniać procenty
 
-    std::cout << statystykiPozomu[1] << "\n";
     statyLevela.close();
     statyLevela.clear();
 }
@@ -278,6 +287,5 @@ void LevelManager::updateLevel(float dt){
     przesunWszystkoWLewo(dt);
     levelProgress+=levelSpeed*dt;
     usunNiepotrzebnyLevel();
-    wczytajStatyLevela(1); // usunąć po zrobieniu całej funkcji
     
 }
