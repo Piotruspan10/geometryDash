@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <filesystem>
 
+#include <iostream>
+
 #include "levelManager.h"
 #include "objects.h"
 
@@ -183,7 +185,44 @@ void LevelManager::ruszanieKamerą(float dt){
 }
 #pragma endregion
 #pragma endregion
+#pragma region Stats Of Levels
 
+// wczytuje liczby i daje je do wektra(tu trzeba zapisać procent orzejścia, monety itp.)
+void LevelManager::wczytajStatyLevela(int poziom){
+    statystykiPozomu.resize(0);
+    std::fstream statyLevela;
+    statyLevela.open("assets/levels/staty/statystyki.txt");
+    if(!statyLevela.is_open()) std::cout << "huj!" ;
+
+    std::string linia;
+    std::vector<std::string>linieLiń;
+    while(std::getline(statyLevela, linia)){
+        linieLiń.push_back(linia);
+    }
+
+        std::string tymczasowy;
+        int lepszyTymczasowy;
+        for(int j=0; j<linieLiń[poziom-1].size(); j++){
+            if(linieLiń[poziom-1][j]==' '){
+                lepszyTymczasowy=std::stoi(tymczasowy);
+                statystykiPozomu.push_back(lepszyTymczasowy);
+                tymczasowy="";
+                lepszyTymczasowy=0;
+            }
+            else tymczasowy+=linieLiń[poziom-1][j];
+        }
+    // dodać edytowanie plików żeby zmieniać procenty
+
+    std::cout << statystykiPozomu[1] << "\n";
+    statyLevela.close();
+    statyLevela.clear();
+}
+
+// zrobić zapisywanie i nadpisywanie pliku z statystykami poziomów
+void LevelManager::zapiszStatyLevela(){
+
+}
+#pragma endregion
 
 
 
@@ -214,5 +253,6 @@ void LevelManager::updateLevel(float dt){
     przesunWszystkoWLewo(dt);
     levelProgress+=levelSpeed*dt;
     usunNiepotrzebnyLevel();
+    wczytajStatyLevela(1); // usunąć po zrobieniu całej funkcji
     
 }

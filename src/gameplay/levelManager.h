@@ -47,6 +47,8 @@ class LevelManager{
 
         std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
 
+        std::vector<int> statystykiPozomu;
+
 
         float levelSpeed=600;
         //ile kolumn już jest pojawione
@@ -95,6 +97,9 @@ class LevelManager{
         void usunNiepotrzebnyLevel();
 
         void ruszanieKamerą(float dt);
+
+        void wczytajStatyLevela(const int poziom);
+        void zapiszStatyLevela();
 
 
 
