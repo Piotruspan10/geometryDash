@@ -104,7 +104,7 @@ SpikeFloor::SpikeFloor(const sf::Vector2f& posT, float rotationT,const sf::Vecto
 
 Platform::Platform(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
     rotation=rotationT;
-    type=ObjectType::block;
+    type=ObjectType::platform;
 
     //create hitbox
     makeIntoBox({tileSize.x,tileSize.y/2.f},hitbox);
@@ -200,4 +200,23 @@ OrbYellow::OrbYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2
 
     //properties
     interactible=true;
+}
+
+PlatformBottom::PlatformBottom(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
+    rotation=rotationT;
+    type=ObjectType::platformBottom;
+
+    //create hitbox
+    makeIntoBox({tileSize.x,tileSize.y/2.f},hitbox);
+    hitbox.setRotation(rotation);
+
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,(tileSize.y*3.f)/4.f};
+    hitbox.setOrigin(center);
+    textureBox={0.f,0.f,tileSize.x,tileSize.y/2.f};
+
+    setPosition(posT);
+
+    //properties
+    solid=true;
 }

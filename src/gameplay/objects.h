@@ -17,7 +17,8 @@ enum class ObjectType{
     portalCube,     // 6
     portalShip,     // 7
     jumpPadYellow,  // 8
-    orbYellow       // 9
+    orbYellow,      // 9
+    platformBottom  // 10
 };
 
 
@@ -85,4 +86,8 @@ struct JumpPadYellow : BaseObject{
 //portal zmieniający w kostkę
 struct OrbYellow : BaseObject{
     OrbYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
+};
+
+struct PlatformBottom : BaseObject{
+    PlatformBottom(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };
