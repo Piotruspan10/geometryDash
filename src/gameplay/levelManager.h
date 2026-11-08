@@ -98,9 +98,10 @@ class LevelManager{
 
         void ruszanieKamerą(float dt);
 
+        void vectorStringów();
         void wczytajStatyLevela(const int poziom);
-        void zapiszStatyLevela();
-
+        void zapiszStatyLevela(const int poziom);
+        void wczytajStatystykiLeveli();
 
 
         //resetuje level

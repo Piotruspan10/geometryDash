@@ -28,7 +28,6 @@ void LevelManager::loadLevelFiles(){
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.clear();
     int maxColumns=0;
-    int licznikDoCzegoś=0;
     for(const auto& s : LevelPatern){
         int columns=static_cast<int>(std::count(s.begin(),s.end(),','));
         if(!s.empty() && s.back()!=','){
@@ -187,12 +186,17 @@ void LevelManager::ruszanieKamerą(float dt){
 #pragma endregion
 #pragma region Stats Of Levels
 
+void LevelManager::vectorStringów(){
+    
+}
+
 // wczytuje liczby i daje je do wektra(tu trzeba zapisać procent orzejścia, monety itp.)
 void LevelManager::wczytajStatyLevela(int poziom){
+    if(poziom<0) return;
     statystykiPozomu.resize(0);
     std::fstream statyLevela;
     statyLevela.open("assets/levels/staty/statystyki.txt");
-    if(!statyLevela.is_open()) std::cout << "huj!" ;
+    if(!statyLevela.is_open()) std::cout << "huj!";
 
     std::string linia;
     std::vector<std::string>linieLiń;
@@ -200,17 +204,17 @@ void LevelManager::wczytajStatyLevela(int poziom){
         linieLiń.push_back(linia);
     }
 
-        std::string tymczasowy;
-        int lepszyTymczasowy;
-        for(int j=0; j<linieLiń[poziom-1].size(); j++){
-            if(linieLiń[poziom-1][j]==' '){
-                lepszyTymczasowy=std::stoi(tymczasowy);
-                statystykiPozomu.push_back(lepszyTymczasowy);
-                tymczasowy="";
-                lepszyTymczasowy=0;
-            }
-            else tymczasowy+=linieLiń[poziom-1][j];
+    std::string tymczasowy;
+    int lepszyTymczasowy;
+    for(int j=0; j<linieLiń[poziom].size(); j++){
+        if(linieLiń[poziom][j]==' '){
+            lepszyTymczasowy=std::stoi(tymczasowy);
+            statystykiPozomu.push_back(lepszyTymczasowy);
+            tymczasowy="";
+            lepszyTymczasowy=0;
         }
+        else tymczasowy+=linieLiń[poziom][j];
+    }
     // dodać edytowanie plików żeby zmieniać procenty
 
     std::cout << statystykiPozomu[1] << "\n";
@@ -219,7 +223,28 @@ void LevelManager::wczytajStatyLevela(int poziom){
 }
 
 // zrobić zapisywanie i nadpisywanie pliku z statystykami poziomów
-void LevelManager::zapiszStatyLevela(){
+void LevelManager::zapiszStatyLevela(int poziom){
+    std::string linia;
+    std::vector<std::string>linieLiń;
+    std::fstream statyLevela;
+    statyLevela.open("assets/levels/staty/statystyki.txt", std::ios::out);
+    if(!statyLevela.is_open()) window.close();
+
+    while(std::getline(statyLevela, linia)){
+        linieLiń.push_back(linia);
+    }
+
+    for(int x=0; x<linieLiń.size(); x++){
+        if(poziom-1!=x){
+
+        }
+    }
+
+    statyLevela.close();
+    statyLevela.clear();
+}
+
+void LevelManager::wczytajStatystykiLeveli(){
 
 }
 #pragma endregion
