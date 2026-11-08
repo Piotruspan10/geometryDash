@@ -200,8 +200,8 @@ void LevelManager::vectorStringów(){
     
 }
 
-// wczytuje liczby i daje je do wektra(tu trzeba zapisać procent orzejścia, monety itp.)
-void LevelManager::wczytajStatyLevela(int poziom){
+
+void LevelManager::wczytajStatyLevela(int poziom){ // zmień aby działało na json
     if(poziom<0) return;
     statystykiPozomu.resize(0);
     std::fstream statyLevela;
