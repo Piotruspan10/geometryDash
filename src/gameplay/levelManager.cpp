@@ -81,11 +81,7 @@ void LevelManager::readLevel(const std::string& fileName){
     LevelTxt >> data;
 
     std::vector<std::string> levelPatern;
-    for (const auto& row : data["poziom"]) {
-        std::string line;
-        for (const auto& tile : row) {
-            line += std::to_string(tile.get<int>()) + ",";
-        }
+    for (const auto& line : data["poziom"]) {
         levelPatern.push_back(line);
     }
     stringToVector(levelPatern);
