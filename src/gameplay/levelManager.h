@@ -24,6 +24,12 @@ struct cosDoBlokuw{
    float obrut=0;
 };
 
+struct save{
+    std::string tag;
+    int procentPrzejścia;
+    std::vector<bool> monety = std::vector<bool>(3, false);
+};
+
 
 
 //ogarnia wszystko związane z poziomem
@@ -46,6 +52,8 @@ class LevelManager{
         //mapa poziomu w intach
 
         std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
+
+        std::vector<save> zapisyPoziomów;
 
         std::vector<int> statystykiPozomu;
 
@@ -98,9 +106,9 @@ class LevelManager{
 
         void ruszanieKamerą(float dt);
 
-        void vectorStringów();
-        void wczytajStatyLevela(const int poziom);
-        void zapiszStatyLevela(const int poziom);
+        void SprawdzCzyIstniejeZapis();
+        void wczytajStatyLevela();
+        void zapiszStatyLevela();
         void wczytajStatystykiLeveli();
 
 

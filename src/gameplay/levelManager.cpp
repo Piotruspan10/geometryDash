@@ -192,66 +192,84 @@ void LevelManager::ruszanieKamerą(float dt){
 #pragma endregion
 #pragma region Stats Of Levels
 
-void LevelManager::vectorStringów(){
-    
+void LevelManager::SprawdzCzyIstniejeZapis(){
+    loadLevelFiles();
+
+    for (int i = 0; i < levelFiles.size(); i++){
+        std::ifstream LevelTxt;
+        int cosDoNazwy = 1;
+        std::string levelName = "level" + (i + cosDoNazwy);
+        nlohmann::json dataLevel, dataZapis;
+        std::string tagLevel, tagZapis;
+
+        LevelTxt.open(levelFiles[i]);
+        LevelTxt >> dataLevel;
+        tagLevel = dataLevel["tag"];
+        LevelTxt.close();
+        LevelTxt.clear();
+
+        LevelTxt.open("assets/levels/staty/statystyki.json");
+        LevelTxt >> dataZapis;
+        bool pasującyTag=false;
+        for (const auto &x : dataZapis["saves"].items()){
+            if(tagLevel==x.value()["tag"]){
+                pasującyTag=true;
+                break;
+            }
+        }
+        LevelTxt.close();
+        LevelTxt.clear();
+        if (pasującyTag == false) {
+            nlohmann::json dataForSaves;
+            dataForSaves["saves"] = nlohmann::json::object();
+
+            int y = 1;
+            for (const auto& x : zapisyPoziomów) {
+                std::string key = "level" + std::to_string(y);
+
+                dataForSaves["saves"][key]["tag"]     = x.tag;
+                dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
+                dataForSaves["saves"][key]["monety"]  = x.monety;
+
+                y++;
+            }
+
+                std::string key = "level" + std::to_string(y);
+                dataForSaves["saves"][key]["tag"]     = dataLevel["tag"];
+                dataForSaves["saves"][key]["procent"] = 0;
+                dataForSaves["saves"][key]["monety"]  = {false,false,false};
+
+            std::ofstream LexelJson("assets/levels/staty/statystyki.json");
+            if (LexelJson.is_open()) {
+                LexelJson << dataForSaves.dump(4);
+            }
+                wczytajStatyLevela();
+        }
+    }
 }
 
+void LevelManager::wczytajStatyLevela(){
+    std::ifstream LevelTxt;
+    nlohmann::json zapisOgólny;
+    zapisyPoziomów.resize(0);
 
-void LevelManager::wczytajStatyLevela(int poziom){ // zmień aby działało na json
-    if(poziom<0) return;
-    statystykiPozomu.resize(0);
-    std::fstream statyLevela;
-    statyLevela.open("assets/levels/staty/statystyki.txt");
-    if(!statyLevela.is_open()) std::cout << "huj!";
-
-    std::string linia;
-    std::vector<std::string>linieLiń;
-    while(std::getline(statyLevela, linia)){
-        linieLiń.push_back(linia);
+    LevelTxt.open("assets/levels/staty/statystyki.json");
+    LevelTxt >> zapisOgólny;
+    for(const auto& x: zapisOgólny["saves"].items()){
+        save tymczasowyZapis;
+        if(tymczasowyZapis.monety.size()<x.value()["monety"].size()) tymczasowyZapis.monety.resize(x.value()["monety"].size());
+        for(int i=0; i<x.value()["monety"].size(); i++) tymczasowyZapis.monety[i]=x.value()["monety"][i];
+        tymczasowyZapis.procentPrzejścia=x.value()["procent"];
+        tymczasowyZapis.tag=x.value()["tag"];
+        zapisyPoziomów.push_back(tymczasowyZapis);
     }
-
-    std::string tymczasowy;
-    int lepszyTymczasowy;
-    for(int j=0; j<linieLiń[poziom].size(); j++){
-        if(linieLiń[poziom][j]==' '){
-            lepszyTymczasowy=std::stoi(tymczasowy);
-            statystykiPozomu.push_back(lepszyTymczasowy);
-            tymczasowy="";
-            lepszyTymczasowy=0;
-        }
-        else tymczasowy+=linieLiń[poziom][j];
-    }
-    // dodać edytowanie plików żeby zmieniać procenty
-
-    statyLevela.close();
-    statyLevela.clear();
+    SprawdzCzyIstniejeZapis();
 }
 
 // zrobić zapisywanie i nadpisywanie pliku z statystykami poziomów
-void LevelManager::zapiszStatyLevela(int poziom){
-    std::string linia;
-    std::vector<std::string>linieLiń;
-    std::fstream statyLevela;
-    statyLevela.open("assets/levels/staty/statystyki.txt", std::ios::out);
-    if(!statyLevela.is_open()) window.close();
-
-    while(std::getline(statyLevela, linia)){
-        linieLiń.push_back(linia);
-    }
-
-    for(int x=0; x<linieLiń.size(); x++){
-        if(poziom-1!=x){
-
-        }
-    }
-
-    statyLevela.close();
-    statyLevela.clear();
+void LevelManager::zapiszStatyLevela(){
 }
 
-void LevelManager::wczytajStatystykiLeveli(){
-
-}
 #pragma endregion
 
 
@@ -283,5 +301,6 @@ void LevelManager::updateLevel(float dt){
     przesunWszystkoWLewo(dt);
     levelProgress+=levelSpeed*dt;
     usunNiepotrzebnyLevel();
-    
+    wczytajStatyLevela();
+
 }
