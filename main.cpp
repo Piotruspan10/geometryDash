@@ -24,6 +24,8 @@ void setup(MainGameElements& gameElements, GameData& gameData){
 
 
     gameData.visualManager.gameVisualManager.LoadTekstury();
+
+    gameData.gameplayManager.levelManager.wczytajStatyLevela();
 }
 
 

@@ -1,0 +1,22 @@
+{
+    "saves": {
+        "level1": {
+            "monety": [
+                false,
+                false,
+                false
+            ],
+            "procent": 0,
+            "tag": "1"
+        },
+        "level2": {
+            "monety": [
+                false,
+                false,
+                false
+            ],
+            "procent": 0,
+            "tag": "2"
+        }
+    }
+}

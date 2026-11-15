@@ -209,12 +209,18 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
         LevelTxt.clear();
 
         LevelTxt.open("assets/levels/staty/statystyki.json");
-        LevelTxt >> dataZapis;
+        if (LevelTxt.peek() == std::ifstream::traits_type::eof()) {
+            dataZapis["saves"] = nlohmann::json::object();
+        } else {
+            LevelTxt >> dataZapis;
+        }
         bool pasującyTag=false;
-        for (const auto &x : dataZapis["saves"].items()){
-            if(tagLevel==x.value()["tag"]){
-                pasującyTag=true;
-                break;
+        if (dataZapis.contains("saves") && dataZapis["saves"].is_object()) {
+            for (const auto &x : dataZapis["saves"].items()){
+                if(tagLevel==x.value()["tag"]){
+                    pasującyTag=true;
+                    break;
+                }
             }
         }
         LevelTxt.close();
@@ -242,9 +248,13 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
             std::ofstream LevelJson("assets/levels/staty/statystyki.json");
             if (LevelJson.is_open()) {
                 LevelJson << dataForSaves.dump(4);
-            }
+                LevelJson.close();
 
-            wczytajStatyLevela();
+                Save newSave;
+                newSave.tag = tagLevel;
+                newSave.procentPrzejścia = 0;
+                zapisyPoziomów.push_back(newSave);
+            }
         }
     }
 }
@@ -318,8 +328,11 @@ void LevelManager::wczytajStatyLevela(){
     zapisyPoziomów.resize(0);
 
     std::ifstream LevelTxt("assets/levels/staty/statystyki.json");
-
-    LevelTxt >> zapisOgólny;
+    if (LevelTxt.peek() == std::ifstream::traits_type::eof()) {
+        zapisOgólny["saves"] = nlohmann::json::object();
+    } else {
+        LevelTxt >> zapisOgólny;
+    }
     for(const auto& x: zapisOgólny["saves"].items()){
         Save tymczasowyZapis;
 
@@ -373,6 +386,6 @@ void LevelManager::updateLevel(float dt){
     przesunWszystkoWLewo(dt);
     levelProgress+=levelSpeed*dt;
     usunNiepotrzebnyLevel();
-    wczytajStatyLevela();
+    
 
 }
