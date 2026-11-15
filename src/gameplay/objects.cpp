@@ -38,9 +38,9 @@ Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
 
     //create hitbox
     hitbox.setPointCount(3);
-    hitbox.setPoint(0,{tileSize.x/2.f,0});
-    hitbox.setPoint(1,{tileSize.x,tileSize.y});
-    hitbox.setPoint(2,{0,tileSize.y});
+    hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/4.f});
+    hitbox.setPoint(1,{(tileSize.x*3.f)/4.f,(tileSize.y*3.f)/4.f});
+    hitbox.setPoint(2,{tileSize.x/4.f,(tileSize.y*3.f)/4.f});
     hitbox.setRotation(rotation);
 
     //set up center
@@ -62,8 +62,8 @@ ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //create hitbox
     hitbox.setPointCount(3);
     hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/2.f});
-    hitbox.setPoint(1,{tileSize.x,tileSize.y});
-    hitbox.setPoint(2,{0,tileSize.y});
+    hitbox.setPoint(1,{(tileSize.x*3.f)/4.f,tileSize.y});
+    hitbox.setPoint(2,{tileSize.x/4.f,tileSize.y});
     hitbox.setRotation(rotation);
 
     //set up center
