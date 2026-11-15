@@ -338,9 +338,17 @@ void LevelManager::wczytajStatyLevela(){
 
         if(tymczasowyZapis.monety.size()<x.value()["monety"].size()) tymczasowyZapis.monety.resize(x.value()["monety"].size());
 
+
         for(int i=0; i<x.value()["monety"].size(); i++) tymczasowyZapis.monety[i]=x.value()["monety"][i];
-        tymczasowyZapis.procentPrzejścia=x.value()["procent"];
-        tymczasowyZapis.tag=x.value()["tag"];
+        if(x.value().contains("procent")){
+            tymczasowyZapis.procentPrzejścia=x.value()["procent"];
+        }
+        else tymczasowyZapis.procentPrzejścia=0;
+        if(x.value().contains("tag")){
+            tymczasowyZapis.tag=x.value()["tag"];
+        }
+        else tymczasowyZapis.tag="-1";
+        if(tymczasowyZapis.tag=="-1") break;
         zapisyPoziomów.push_back(tymczasowyZapis);
     }
     SprawdzCzyIstniejeZapis();
