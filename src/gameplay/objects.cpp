@@ -38,9 +38,9 @@ Spike::Spike(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileS
 
     //create hitbox
     hitbox.setPointCount(3);
-    hitbox.setPoint(0,{tileSize.x/2.f,0});
-    hitbox.setPoint(1,{tileSize.x,tileSize.y});
-    hitbox.setPoint(2,{0,tileSize.y});
+    hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/4.f});
+    hitbox.setPoint(1,{(tileSize.x*3.f)/4.f,(tileSize.y*3.f)/4.f});
+    hitbox.setPoint(2,{tileSize.x/4.f,(tileSize.y*3.f)/4.f});
     hitbox.setRotation(rotation);
 
     //set up center
@@ -62,8 +62,8 @@ ShortSpike::ShortSpike(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     //create hitbox
     hitbox.setPointCount(3);
     hitbox.setPoint(0,{tileSize.x/2.f,tileSize.y/2.f});
-    hitbox.setPoint(1,{tileSize.x,tileSize.y});
-    hitbox.setPoint(2,{0,tileSize.y});
+    hitbox.setPoint(1,{(tileSize.x*3.f)/4.f,tileSize.y});
+    hitbox.setPoint(2,{tileSize.x/4.f,tileSize.y});
     hitbox.setRotation(rotation);
 
     //set up center
@@ -104,7 +104,7 @@ SpikeFloor::SpikeFloor(const sf::Vector2f& posT, float rotationT,const sf::Vecto
 
 Platform::Platform(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize){
     rotation=rotationT;
-    type=ObjectType::block;
+    type=ObjectType::platform;
 
     //create hitbox
     makeIntoBox({tileSize.x,tileSize.y/2.f},hitbox);
@@ -126,13 +126,13 @@ CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     type=ObjectType::portalCube;
 
     //create hitbox
-    makeIntoBox({tileSize.x,tileSize.y*2.f},hitbox);
+    makeIntoBox({tileSize.x,tileSize.y*3.f},hitbox);
     hitbox.setRotation(rotation);
 
     //set up center
-    center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y*1.5f};
     hitbox.setOrigin(center);
-    textureBox={0.f,0.f,tileSize.x,tileSize.y*2.f};
+    textureBox={0.f,0.f,tileSize.x,tileSize.y*3.f};
 
     setPosition(posT);
 
@@ -145,13 +145,13 @@ ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     type=ObjectType::portalShip;
 
     //create hitbox
-    makeIntoBox({tileSize.x,tileSize.y*2.f},hitbox);
+    makeIntoBox({tileSize.x,tileSize.y*3.f},hitbox);
     hitbox.setRotation(rotation);
 
     //set up center
-    center=sf::Vector2f{tileSize.x/2.f,tileSize.y};
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y*1.5f};
     hitbox.setOrigin(center);
-    textureBox={0.f,0.f,tileSize.x,tileSize.y*2.f};
+    textureBox={0.f,0.f,tileSize.x,tileSize.y*3.f};
 
     setPosition(posT);
 
