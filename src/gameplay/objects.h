@@ -17,7 +17,8 @@ enum class ObjectType{
     portalCube,     // 6
     portalShip,     // 7
     jumpPadYellow,  // 8
-    orbYellow       // 9
+    orbYellow,      // 9
+    coin,           // 10
 };
 
 
