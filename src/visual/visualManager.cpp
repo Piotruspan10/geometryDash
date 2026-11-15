@@ -173,6 +173,7 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
             else if(texturesRotation>=135 && texturesRotation<225) texturesRotation=180;
             else if(texturesRotation>=225 && texturesRotation<305) texturesRotation=270;
         }
+        if(player.type==PlayerType::ship) texturesRotation=0;
     }
     playerSprite.setRotation(texturesRotation);
 
