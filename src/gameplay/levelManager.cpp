@@ -198,8 +198,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
 
     for (int i = 0; i < levelFiles.size(); i++){
         std::ifstream LevelTxt;
-        int cosDoNazwy = 1;
-        std::string levelName = "level" + (i + cosDoNazwy);
+        std::string levelName = "level" + std::to_string(i + 1);
         nlohmann::json dataLevel, dataZapis;
         std::string tagLevel, tagZapis;
 
@@ -235,83 +234,97 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
                 y++;
             }
 
-                std::string key = "level" + std::to_string(y);
-                dataForSaves["saves"][key]["tag"]     = dataLevel["tag"];
-                dataForSaves["saves"][key]["procent"] = 0;
-                dataForSaves["saves"][key]["monety"]  = {false,false,false};
+            std::string key = "level" + std::to_string(y);
+            dataForSaves["saves"][key]["tag"]     = dataLevel["tag"];
+            dataForSaves["saves"][key]["procent"] = 0;
+            dataForSaves["saves"][key]["monety"]  = {false,false,false};
 
-            std::ofstream LexelJson("assets/levels/staty/statystyki.json");
-            if (LexelJson.is_open()) {
-                LexelJson << dataForSaves.dump(4);
+            std::ofstream LevelJson("assets/levels/staty/statystyki.json");
+            if (LevelJson.is_open()) {
+                LevelJson << dataForSaves.dump(4);
             }
-                wczytajStatyLevela();
+
+            wczytajStatyLevela();
         }
     }
 }
-void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety, std::string tag){
+void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
 
-    
-        std::ifstream LevelTxt;
-        nlohmann::json  dataZapis;
-        std::string  tagZapis;
+    std::ifstream LevelTxt;
+    nlohmann::json  dataZapis;
+    std::string  tagZapis;
 
-        LevelTxt.open("assets/levels/staty/statystyki.json");
-        LevelTxt >> dataZapis;
-        bool pasującyTag=false;
+    LevelTxt.open("assets/levels/staty/statystyki.json");
+    LevelTxt >> dataZapis;
+
+    //czy istnieje zapis
+    bool pasującyTag=false;
+    for (const auto &x : dataZapis["saves"].items()){
+        if(tagAktualnegoLevela==x.value()["tag"]){
+            pasującyTag=true;
+            break;
+        }
+    }
+
+    LevelTxt.close();
+    LevelTxt.clear();
+
+    //jeśli nie istnijei to napraw i sprawdż czy się udało
+    if (pasującyTag == false) {
+        SprawdzCzyIstniejeZapis();
         for (const auto &x : dataZapis["saves"].items()){
-            if(tag==x.value()["tag"]){
+            if(tagAktualnegoLevela==x.value()["tag"]){
                 pasującyTag=true;
                 break;
             }
         }
-        LevelTxt.close();
-        LevelTxt.clear();
-        if (pasującyTag == false) {
-            SprawdzCzyIstniejeZapis();
-        }
-        if(pasującyTag==true){
-            nlohmann::json dataForSaves;
-            dataForSaves["saves"] = nlohmann::json::object();
+    }
 
-            int y = 1;
-            for (const auto& x : zapisyPoziomów) {
-                if(x.tag==tag){
-                    if(procent<x.procentPrzejścia) procent=x.procentPrzejścia;
-                    std::string key = "level" + std::to_string(y);
+    if(pasującyTag == true){
+        nlohmann::json dataForSaves;
+        dataForSaves["saves"] = nlohmann::json::object();
 
-                    dataForSaves["saves"][key]["tag"]     = x.tag;
-                    dataForSaves["saves"][key]["procent"] = procent;
-                    dataForSaves["saves"][key]["monety"]  = monety;
+        int y = 1;
+        for (const auto& x : zapisyPoziomów) {
+            if(x.tag==tagAktualnegoLevela){
+                if(procent<x.procentPrzejścia) procent=x.procentPrzejścia;
+                std::string key = "level" + std::to_string(y);
 
-                    y++;
-                }
-                else{
-                        std::string key = "level" + std::to_string(y);
+                dataForSaves["saves"][key]["tag"]     = x.tag;
+                dataForSaves["saves"][key]["procent"] = procent;
+                dataForSaves["saves"][key]["monety"]  = monety;
 
-                    dataForSaves["saves"][key]["tag"]     = x.tag;
-                    dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
-                    dataForSaves["saves"][key]["monety"]  = x.monety;
-
-                    y++;
-                }
+                y++;
             }
-            std::ofstream LexelJson("assets/levels/staty/statystyki.json");
-            if (LexelJson.is_open()) {
-                LexelJson << dataForSaves.dump(4);
+            else{
+                std::string key = "level" + std::to_string(y);
+
+                dataForSaves["saves"][key]["tag"]     = x.tag;
+                dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
+                dataForSaves["saves"][key]["monety"]  = x.monety;
+
+                y++;
             }
         }
+        std::ofstream LevelJson("assets/levels/staty/statystyki.json");
+        if (LevelJson.is_open()) {
+            LevelJson << dataForSaves.dump(4);
+        }
+    }
 }
 
 void LevelManager::wczytajStatyLevela(){
-    std::ifstream LevelTxt;
     nlohmann::json zapisOgólny;
     zapisyPoziomów.resize(0);
 
-    LevelTxt.open("assets/levels/staty/statystyki.json");
+    std::ifstream LevelTxt("assets/levels/staty/statystyki.json");
+
     LevelTxt >> zapisOgólny;
     for(const auto& x: zapisOgólny["saves"].items()){
-        save tymczasowyZapis;
+        Save tymczasowyZapis;
+
         if(tymczasowyZapis.monety.size()<x.value()["monety"].size()) tymczasowyZapis.monety.resize(x.value()["monety"].size());
+
         for(int i=0; i<x.value()["monety"].size(); i++) tymczasowyZapis.monety[i]=x.value()["monety"][i];
         tymczasowyZapis.procentPrzejścia=x.value()["procent"];
         tymczasowyZapis.tag=x.value()["tag"];
@@ -326,7 +339,7 @@ void LevelManager::zapiszStatyLevela( /*dodaj wektor zebranych monet*/){
     std::vector<bool> monety=std::vector<bool>(3, false);//do usunięcia jak będę wkładać monety do funkcji
     procent=(levelProgress/endLevelDistance)*100;
 
-    zapisPoŚmierci(procent, monety, tagAktualnegoLevela);
+    zapisPoŚmierci(procent, monety);
 }
 
 #pragma endregion
