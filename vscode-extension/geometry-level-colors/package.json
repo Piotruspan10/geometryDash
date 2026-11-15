@@ -1,9 +1,13 @@
 {
   "name": "geometry-level-colors",
   "displayName": "Geometry Level Colors",
-  "description": "Color numbers and letters in Geometry Dash level files.",
-  "version": "0.1.0",
+  "description": "Color cells in comma-separated level data in any text file.",
+  "version": "0.2.0",
   "publisher": "local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Piotruspan10/geometryDash.git"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -11,20 +15,8 @@
     "Programming Languages"
   ],
   "activationEvents": [
-    "onLanguage:geometry-level"
+    "onStartupFinished"
   ],
   "main": "./extension.js",
-  "contributes": {
-    "languages": [
-      {
-        "id": "geometry-level",
-        "aliases": [
-          "Geometry Level"
-        ],
-        "filenamePatterns": [
-          "**/assets/levels/*.txt"
-        ]
-      }
-    ]
-  }
+  "contributes": {}
 }
