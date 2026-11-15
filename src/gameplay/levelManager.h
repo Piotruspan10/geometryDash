@@ -77,6 +77,9 @@ class LevelManager{
         float objectDespawnDistance = -64;
 
 
+        std::string tagAktualnegoLevela;
+
+
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;
 
         //załaduj wszystkie pliki poziomów do wektora levelFiles
@@ -107,6 +110,7 @@ class LevelManager{
         void ruszanieKamerą(float dt);
 
         void SprawdzCzyIstniejeZapis();
+        void zapisPoŚmierci(int procent, std::vector<bool>monety, std::string tag);
         void wczytajStatyLevela();
         void zapiszStatyLevela();
         void wczytajStatystykiLeveli();

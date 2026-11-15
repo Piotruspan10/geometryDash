@@ -78,6 +78,7 @@ void GameplayManager::update(float dt){
     if(gamestate != GameState::gameplay) return;
 
     if(!playerManager.alive){
+        levelManager.zapiszStatyLevela();
         playerManager.reset();
         levelManager.resetLevel();
     }
@@ -89,6 +90,7 @@ void GameplayManager::update(float dt){
         updateCameraY();
     }
     else{
+        levelManager.zapiszStatyLevela();
         gamestate = GameState::mainMenu;
         levelManager.window.setView(levelManager.window.getDefaultView());
     }

@@ -79,6 +79,7 @@ void LevelManager::readLevel(const std::string& fileName){
 
     LevelTxt.open(fileName);
     LevelTxt >> data;
+    tagAktualnegoLevela=data["tag"];
 
     std::vector<std::string> levelPatern;
     for (const auto& line : data["poziom"]) {
@@ -247,6 +248,59 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
         }
     }
 }
+void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety, std::string tag){
+
+    
+        std::ifstream LevelTxt;
+        nlohmann::json  dataZapis;
+        std::string  tagZapis;
+
+        LevelTxt.open("assets/levels/staty/statystyki.json");
+        LevelTxt >> dataZapis;
+        bool pasującyTag=false;
+        for (const auto &x : dataZapis["saves"].items()){
+            if(tag==x.value()["tag"]){
+                pasującyTag=true;
+                break;
+            }
+        }
+        LevelTxt.close();
+        LevelTxt.clear();
+        if (pasującyTag == false) {
+            SprawdzCzyIstniejeZapis();
+        }
+        if(pasującyTag==true){
+            nlohmann::json dataForSaves;
+            dataForSaves["saves"] = nlohmann::json::object();
+
+            int y = 1;
+            for (const auto& x : zapisyPoziomów) {
+                if(x.tag==tag){
+                    if(procent<x.procentPrzejścia) procent=x.procentPrzejścia;
+                    std::string key = "level" + std::to_string(y);
+
+                    dataForSaves["saves"][key]["tag"]     = x.tag;
+                    dataForSaves["saves"][key]["procent"] = procent;
+                    dataForSaves["saves"][key]["monety"]  = monety;
+
+                    y++;
+                }
+                else{
+                        std::string key = "level" + std::to_string(y);
+
+                    dataForSaves["saves"][key]["tag"]     = x.tag;
+                    dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
+                    dataForSaves["saves"][key]["monety"]  = x.monety;
+
+                    y++;
+                }
+            }
+            std::ofstream LexelJson("assets/levels/staty/statystyki.json");
+            if (LexelJson.is_open()) {
+                LexelJson << dataForSaves.dump(4);
+            }
+        }
+}
 
 void LevelManager::wczytajStatyLevela(){
     std::ifstream LevelTxt;
@@ -267,7 +321,12 @@ void LevelManager::wczytajStatyLevela(){
 }
 
 // zrobić zapisywanie i nadpisywanie pliku z statystykami poziomów
-void LevelManager::zapiszStatyLevela(){
+void LevelManager::zapiszStatyLevela( /*dodaj wektor zebranych monet*/){
+    int procent;
+    std::vector<bool> monety=std::vector<bool>(3, false);//do usunięcia jak będę wkładać monety do funkcji
+    procent=(levelProgress/endLevelDistance)*100;
+
+    zapisPoŚmierci(procent, monety, tagAktualnegoLevela);
 }
 
 #pragma endregion
