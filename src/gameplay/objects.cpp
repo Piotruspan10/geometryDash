@@ -201,3 +201,23 @@ OrbYellow::OrbYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2
     //properties
     interactible=true;
 }
+
+Coin::Coin(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize, int numerMonety){
+    rotation=rotationT;
+    type=ObjectType::coin;
+    któraMoneta=numerMonety;
+    //create hitbox
+    makeIntoBox(tileSize,hitbox);
+    hitbox.setRotation(rotation);
+    hitbox.setFillColor(sf::Color::Yellow);
+    //set up center
+    center=sf::Vector2f{tileSize.x/2.f,tileSize.y/2.f};
+    hitbox.setOrigin(center);
+
+    textureBox={0.f,0.f,tileSize.x,tileSize.y};
+    
+    setPosition(posT);
+
+    //properties
+    interactible=true;
+}

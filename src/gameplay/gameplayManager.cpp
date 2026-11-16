@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <iostream>
 
 #include "gameplayManager.h"
 #include "playerManager.h"
@@ -69,6 +70,14 @@ void GameplayManager::checkInteractibleObjects(){
             }
             else if(o->type==ObjectType::orbYellow){
                 playerManager.canJumpFromOrb=true;
+            }
+            else if(o->type==ObjectType::coin){
+                auto& coin = static_cast<Coin&>(*o);
+
+                if (coin.znaleziona==false) {
+                    coin.znaleziona = true;
+                    levelManager.vMonety[coin.któraMoneta]=true;
+                }
             }
         }
     }

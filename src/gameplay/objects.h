@@ -87,3 +87,10 @@ struct JumpPadYellow : BaseObject{
 struct OrbYellow : BaseObject{
     OrbYellow(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize);
 };
+
+//moneta
+struct Coin : BaseObject{
+    Coin(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize, int numerMonety);
+    int któraMoneta;
+    bool znaleziona = false;
+};

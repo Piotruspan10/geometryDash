@@ -57,6 +57,8 @@ class LevelManager{
 
         std::vector<int> statystykiPozomu;
 
+        std::vector<bool> vMonety=std::vector<bool>(3, false);
+
 
         float levelSpeed=600;
         //ile kolumn już jest pojawione
@@ -78,6 +80,8 @@ class LevelManager{
 
 
         std::string tagAktualnegoLevela;
+
+        int monety=0, któraMoneta=0;
 
 
         const float earlyObjectSpawnDistance = CONST::windowSizeX + tileSize.x;

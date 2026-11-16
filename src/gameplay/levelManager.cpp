@@ -28,6 +28,7 @@ void LevelManager::loadLevelFiles(){
 #pragma region Mapa
 void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
     LevelTemplate.clear();
+    monety=0;
     int maxColumns=0;
     for(const auto& s : LevelPatern){
         int columns=static_cast<int>(std::count(s.begin(),s.end(),','));
@@ -46,6 +47,7 @@ void LevelManager::stringToVector(const std::vector<std::string>& LevelPatern){
             if(LevelPatern[x][j]==','){
                 lepszyTymczasowy.rodzaj=std::stoi(tymczasowy);
                 LevelTemplate[LiczpaLiczb].push_back(lepszyTymczasowy);
+                if(lepszyTymczasowy.rodzaj==10) monety++;
                 tymczasowy="";
                 LiczpaLiczb++;
                 lepszyTymczasowy.obrut=0;
@@ -86,6 +88,7 @@ void LevelManager::readLevel(const std::string& fileName){
         levelPatern.push_back(line);
     }
     stringToVector(levelPatern);
+    vMonety.resize(monety);
     LevelTxt.close();
 }
 
@@ -119,6 +122,10 @@ void LevelManager::createObject(int nr,float ob,const sf::Vector2f& xy){
     }
     else if(nr==int(ObjectType::orbYellow)){
         objects.push_back(std::make_unique<OrbYellow>(xy, ob, tileSize));
+    }
+    else if(nr==int(ObjectType::coin)){
+        objects.push_back(std::make_unique<Coin>(xy, ob, tileSize, któraMoneta));
+        któraMoneta++;
     }
 }
 
@@ -260,6 +267,8 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
 }
 void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
 
+    wczytajStatyLevela();
+
     std::ifstream LevelTxt;
     nlohmann::json  dataZapis;
     std::string  tagZapis;
@@ -298,6 +307,9 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
         for (const auto& x : zapisyPoziomów) {
             if(x.tag==tagAktualnegoLevela){
                 if(procent<x.procentPrzejścia) procent=x.procentPrzejścia;
+                for(int i=0; i<x.monety.size(); i++){
+                    if(x.monety[i]==true) monety[i]=true;
+                }
                 std::string key = "level" + std::to_string(y);
 
                 dataForSaves["saves"][key]["tag"]     = x.tag;
@@ -336,31 +348,31 @@ void LevelManager::wczytajStatyLevela(){
     for(const auto& x: zapisOgólny["saves"].items()){
         Save tymczasowyZapis;
 
-        if(tymczasowyZapis.monety.size()<x.value()["monety"].size()) tymczasowyZapis.monety.resize(x.value()["monety"].size());
-
-
+        if(tymczasowyZapis.monety.size()!=x.value()["monety"].size()) tymczasowyZapis.monety.resize(x.value()["monety"].size());
         for(int i=0; i<x.value()["monety"].size(); i++) tymczasowyZapis.monety[i]=x.value()["monety"][i];
+        
         if(x.value().contains("procent")){
             tymczasowyZapis.procentPrzejścia=x.value()["procent"];
         }
         else tymczasowyZapis.procentPrzejścia=0;
+        
         if(x.value().contains("tag")){
             tymczasowyZapis.tag=x.value()["tag"];
         }
         else tymczasowyZapis.tag="-1";
         if(tymczasowyZapis.tag=="-1") break;
+        
         zapisyPoziomów.push_back(tymczasowyZapis);
     }
     SprawdzCzyIstniejeZapis();
 }
 
 // zrobić zapisywanie i nadpisywanie pliku z statystykami poziomów
-void LevelManager::zapiszStatyLevela( /*dodaj wektor zebranych monet*/){
+void LevelManager::zapiszStatyLevela(){
     int procent;
-    std::vector<bool> monety=std::vector<bool>(3, false);//do usunięcia jak będę wkładać monety do funkcji
     procent=(levelProgress/endLevelDistance)*100;
 
-    zapisPoŚmierci(procent, monety);
+    zapisPoŚmierci(procent, vMonety);
 }
 
 #pragma endregion
@@ -372,6 +384,7 @@ void LevelManager::zapiszStatyLevela( /*dodaj wektor zebranych monet*/){
 
 void LevelManager::resetLevel(){
     objects.clear();
+    któraMoneta=0;
     levelProgress = 0.f;
     pojawionaKolumna=0;
     levelEnded=false;
