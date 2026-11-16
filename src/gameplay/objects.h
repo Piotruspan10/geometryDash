@@ -91,6 +91,6 @@ struct OrbYellow : BaseObject{
 //moneta
 struct Coin : BaseObject{
     Coin(const sf::Vector2f& posT, float rotationT,const sf::Vector2f& tileSize, int numerMonety);
-    int któraMoneta;
+    int któraMoneta = 0;
     bool znaleziona = false;
 };

@@ -56,26 +56,28 @@ void GameplayManager::checkInteractibleObjects(){
     for(auto& o : levelManager.objects){
         if(o->interactible==false) continue;
 
-        if(checkCollision(o->hitbox,playerManager.hitbox)){
-            if(playerManager.type!=PlayerType::cube && o->type==ObjectType::portalCube){
-                playerManager.setPlayerMode(PlayerType::cube);
-            }
-            else if(playerManager.type!=PlayerType::ship && o->type==ObjectType::portalShip){
-                playerManager.setPlayerMode(PlayerType::ship);
-            }
-            else if(o->type==ObjectType::jumpPadYellow){
-                playerManager.speedY= -1500;
-                playerManager.jumpBufferTimer=0;
-                playerManager.coyoteTimer=0;
-            }
-            else if(o->type==ObjectType::orbYellow){
-                playerManager.canJumpFromOrb=true;
-            }
-            else if(o->type==ObjectType::coin){
-                auto& coin = static_cast<Coin&>(*o);
+        if(!checkCollision(o->hitbox,playerManager.hitbox)) continue;
+        
+        if(playerManager.type!=PlayerType::cube && o->type==ObjectType::portalCube){
+            playerManager.setPlayerMode(PlayerType::cube);
+        }
+        else if(playerManager.type!=PlayerType::ship && o->type==ObjectType::portalShip){
+            playerManager.setPlayerMode(PlayerType::ship);
+        }
+        else if(o->type==ObjectType::jumpPadYellow){
+            playerManager.speedY= -1500;
+            playerManager.jumpBufferTimer=0;
+            playerManager.coyoteTimer=0;
+        }
+        else if(o->type==ObjectType::orbYellow){
+            playerManager.canJumpFromOrb=true;
+        }
+        else if(o->type==ObjectType::coin){
+            auto& coin = static_cast<Coin&>(*o);
 
-                if (coin.znaleziona==false) {
-                    coin.znaleziona = true;
+            if (coin.znaleziona==false) {
+                coin.znaleziona = true;
+                if(levelManager.vMonety.size()>coin.któraMoneta){
                     levelManager.vMonety[coin.któraMoneta]=true;
                 }
             }
