@@ -208,10 +208,12 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
         std::string levelName = "level" + std::to_string(i + 1);
         nlohmann::json dataLevel, dataZapis;
         std::string tagLevel, tagZapis;
+        std::string nazwaLevel;
 
         LevelTxt.open(levelFiles[i]);
         LevelTxt >> dataLevel;
         tagLevel = dataLevel["tag"];
+        nazwaLevel=dataLevel["nazwa"];
         LevelTxt.close();
         LevelTxt.clear();
 
@@ -243,6 +245,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
                 dataForSaves["saves"][key]["tag"]     = x.tag;
                 dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
                 dataForSaves["saves"][key]["monety"]  = x.monety;
+                dataForSaves["saves"][key]["nazwa"] = x.nazwa;
 
                 y++;
             }
@@ -251,6 +254,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
             dataForSaves["saves"][key]["tag"]     = dataLevel["tag"];
             dataForSaves["saves"][key]["procent"] = 0;
             dataForSaves["saves"][key]["monety"]  = {false,false,false};
+            dataForSaves["saves"][key]["nazwa"] = nazwaLevel;
 
             std::ofstream LevelJson("assets/levels/staty/statystyki.json");
             if (LevelJson.is_open()) {
@@ -260,7 +264,16 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
                 Save newSave;
                 newSave.tag = tagLevel;
                 newSave.procentPrzejścia = 0;
+                newSave.nazwa = nazwaLevel;
                 zapisyPoziomów.push_back(newSave);
+            }
+        }
+        else{
+            for(auto& save : zapisyPoziomów){
+                if(save.tag==tagLevel){
+                    save.nazwa=nazwaLevel;
+                    break;
+                }
             }
         }
     }
@@ -315,6 +328,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
                 dataForSaves["saves"][key]["tag"]     = x.tag;
                 dataForSaves["saves"][key]["procent"] = procent;
                 dataForSaves["saves"][key]["monety"]  = monety;
+                dataForSaves["saves"][key]["nazwa"]  = x.nazwa;
 
                 y++;
             }
@@ -324,6 +338,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
                 dataForSaves["saves"][key]["tag"]     = x.tag;
                 dataForSaves["saves"][key]["procent"] = x.procentPrzejścia;
                 dataForSaves["saves"][key]["monety"]  = x.monety;
+                dataForSaves["saves"][key]["nazwa"]  = x.nazwa;
 
                 y++;
             }
@@ -355,14 +370,32 @@ void LevelManager::wczytajStatyLevela(){
             tymczasowyZapis.procentPrzejścia=x.value()["procent"];
         }
         else tymczasowyZapis.procentPrzejścia=0;
-        
+        if(x.value().contains("nazwa")){
+        tymczasowyZapis.nazwa=x.value()["nazwa"];
+        }
         if(x.value().contains("tag")){
             tymczasowyZapis.tag=x.value()["tag"];
         }
         else tymczasowyZapis.tag="-1";
         if(tymczasowyZapis.tag=="-1") break;
         
-        zapisyPoziomów.push_back(tymczasowyZapis);
+        auto existingSave = std::find_if(zapisyPoziomów.begin(), zapisyPoziomów.end(),
+            [&tymczasowyZapis](const Save& save){ return save.tag==tymczasowyZapis.tag; });
+        if(existingSave==zapisyPoziomów.end()){
+            zapisyPoziomów.push_back(tymczasowyZapis);
+        }
+        else{
+            existingSave->procentPrzejścia=std::max(existingSave->procentPrzejścia, tymczasowyZapis.procentPrzejścia);
+            if(existingSave->monety.size()<tymczasowyZapis.monety.size()){
+                existingSave->monety.resize(tymczasowyZapis.monety.size(), false);
+            }
+            for(size_t i=0; i<tymczasowyZapis.monety.size(); i++){
+                existingSave->monety[i]=existingSave->monety[i] || tymczasowyZapis.monety[i];
+            }
+            if(existingSave->nazwa.empty()){
+                existingSave->nazwa=tymczasowyZapis.nazwa;
+            }
+        }
     }
     SprawdzCzyIstniejeZapis();
 }
