@@ -28,6 +28,7 @@ struct Save{
     std::string tag;
     int procentPrzejścia;
     std::vector<bool> monety = std::vector<bool>(3, false);
+    std::string nazwa="";
 };
 
 
@@ -54,8 +55,6 @@ class LevelManager{
         std::vector<std::vector<cosDoBlokuw>> LevelTemplate;
 
         std::vector<Save> zapisyPoziomów;
-
-        std::vector<int> statystykiPozomu;
 
         std::vector<bool> vMonety=std::vector<bool>(3, false);
 
