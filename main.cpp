@@ -4,7 +4,7 @@
 #include "src/helper/collision.h"
 #include "src/gameplay/objects.h"
 
-// bugi do naprawy/rzeczy do zrobienia: w resecie ustawiać kiedy znikają bloki
+// bugi do naprawy/rzeczy do zrobienia: uwzględnij poziomy bez nazwy!!!!!
 
 void setup(MainGameElements& gameElements, GameData& gameData){
     if (!gameData.visualManager.menuVisualManager.font.loadFromFile("assets/textures/arial.TTF")) {
