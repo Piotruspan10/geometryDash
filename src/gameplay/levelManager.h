@@ -38,8 +38,8 @@ class LevelManager{
         //okienko
         sf::RenderWindow& window;
 
-        //załadowane pliki poziomów
-        std::vector<std::string> levelFiles;
+        //załadowane pliki poziomów (pierwszy to string drugi to tag)
+        std::vector<std::pair<std::string,std::string>> levelFiles;
         
         //na jakim dystansie spawnować nową kolumnę
         int spawnNewColumnDistance=0;

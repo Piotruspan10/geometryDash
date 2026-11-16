@@ -20,7 +20,21 @@ LevelManager::LevelManager(sf::RenderWindow& windowT) :
 void LevelManager::loadLevelFiles(){
     levelFiles.clear();
     for(const auto& f : findFiles("assets/levels",".json")){
-        levelFiles.push_back(f.string());
+        std::pair<std::string,std::string>tempPathSave;
+        tempPathSave.first=f.string();
+
+        std::ifstream level(f.string());
+        if(!level.good()){
+            tempPathSave.second="-1";
+            std::cout<<"ERROR - COULDNT OPEN LEVEL\n";
+            continue;
+        }
+
+        nlohmann::json data;
+        level>>data;
+        tempPathSave.second=data["tag"];
+
+        levelFiles.push_back(tempPathSave);
     }
     std::sort(levelFiles.begin(),levelFiles.end());
 }
@@ -209,7 +223,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
         nlohmann::json dataLevel, dataZapis;
         std::string tagLevel, tagZapis;
 
-        LevelTxt.open(levelFiles[i]);
+        LevelTxt.open(levelFiles[i].first);
         LevelTxt >> dataLevel;
         tagLevel = dataLevel["tag"];
         LevelTxt.close();

@@ -28,7 +28,7 @@ class PlayerManager{
     bool alive=true;
     PlayerType type = PlayerType::cube;
 
-    sf::Vector2f startPos{128,542};
+    sf::Vector2f startPos{256,542};
     sf::Vector2f pos = startPos;
     sf::ConvexShape hitbox;
     sf::ConvexShape feetBox;
@@ -47,7 +47,7 @@ class PlayerManager{
     //general jump stats
     float speedY = 0;
     float currGravity = cubeGravity;
-    bool grounded=true;
+    bool grounded=false;
     bool canJumpFromOrb = false;
     bool isJumpHeldDown = false;
 

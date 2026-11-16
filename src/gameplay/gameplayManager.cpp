@@ -57,7 +57,7 @@ void GameplayManager::checkInteractibleObjects(){
         if(o->interactible==false) continue;
 
         if(!checkCollision(o->hitbox,playerManager.hitbox)) continue;
-        
+
         if(playerManager.type!=PlayerType::cube && o->type==ObjectType::portalCube){
             playerManager.setPlayerMode(PlayerType::cube);
         }
@@ -108,7 +108,7 @@ void GameplayManager::update(float dt){
 }
 
 void GameplayManager::startLevel(int index){
-    levelManager.readLevel(levelManager.levelFiles[index]);
+    levelManager.readLevel(levelManager.levelFiles[index].first);
     levelManager.resetLevel();
     gamestate=GameState::gameplay;
 }
