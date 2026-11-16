@@ -2,6 +2,7 @@
 #include <string>
 #include <vector>
 #include <cmath>
+#include <iostream>
 
 #include "visualManager.h"
 #include "../gameplay/gameplayManager.h"
@@ -187,10 +188,20 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     window.draw(playerSprite);
 }
 
-MenuVisualManager::MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT)
+MenuVisualManager::MenuVisualManager(GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT)
         : menuManager(menuManagerT),
           window(windowT),
-          gameState(gameStateT) {
+          gameState(gameStateT),
+          gameplayManager(gameplayManagerT) {
+}
+
+void MenuVisualManager::LoadTekstury(){
+    if(textures.coin.loadFromFile("assets/textures/portalShip.png")==false){
+        window.close();
+    }
+    if(textures.noCoin.loadFromFile("assets/textures/portalCube.png")==false){
+        window.close();
+    }
 }
 
 void MenuVisualManager::drawMenus(){
@@ -200,7 +211,50 @@ void MenuVisualManager::drawMenus(){
     }
     BaseMenu& menu = menuIt->second;
 
+    switch (gameState)
+    {
+    case GameState::levelSelect:
+        drawLevelMenu(menu);
+        break;
+    
+    default:
+        for(int i=0;i<menu.buttons.size();i++){
+            if(menu.menuPos==i){
+                menu.buttons[i].shape.setFillColor(sf::Color::Green);
+            }
+            else{
+                menu.buttons[i].shape.setFillColor(sf::Color::White);
+            }
+            window.draw(menu.buttons[i].shape);
+        }
+        break;
+    }
+}
+
+void MenuVisualManager::drawMainMenu(BaseMenu& menu){
+}
+
+void MenuVisualManager::drawSkinMenu(BaseMenu& menu){
+}
+
+void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
     for(int i=0;i<menu.buttons.size();i++){
+        if(i>=gameplayManager.levelManager.levelFiles.size()) break;
+        int id=-1;
+
+        for(int j=0;j<gameplayManager.levelManager.zapisyPoziomów.size();j++){
+            if(gameplayManager.levelManager.zapisyPoziomów[j].tag==gameplayManager.levelManager.levelFiles[i].second){
+                id=j;
+                break;
+            }
+        }
+
+        if(id==-1){
+            std::cout<<"ERROR COUDNT DISPLAY LEVEL\n";
+            return;
+        }
+
+        //draw base button TEMP
         if(menu.menuPos==i){
             menu.buttons[i].shape.setFillColor(sf::Color::Green);
         }
@@ -208,7 +262,37 @@ void MenuVisualManager::drawMenus(){
             menu.buttons[i].shape.setFillColor(sf::Color::White);
         }
         window.draw(menu.buttons[i].shape);
+
+        sf::Text buttonText;
+        buttonText.setFont(font);
+        buttonText.setFillColor(sf::Color::Black);
+
+        buttonText.setPosition(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(50,10));
+        buttonText.setCharacterSize(40);
+        buttonText.setString("Nazwa");
+        window.draw(buttonText);
+
+        buttonText.setPosition(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(50,50));
+        buttonText.setCharacterSize(25);
+        buttonText.setString("Level completion: " + std::to_string(gameplayManager.levelManager.zapisyPoziomów[id].procentPrzejścia) + "%");
+        window.draw(buttonText);
+
+        sf::Sprite coins;
+        coins.setScale(1,1);
+        for(int j=0;j<gameplayManager.levelManager.zapisyPoziomów[id].monety.size();j++){
+            if(gameplayManager.levelManager.zapisyPoziomów[id].monety[j]){
+                coins.setTexture(textures.coin);
+            }
+            else{
+                coins.setTexture(textures.noCoin);
+            }
+            coins.setPosition(sf::Vector2f(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(300-(gameplayManager.levelManager.zapisyPoziomów[id].monety.size()-j-1)*20.f,50)));
+            window.draw(coins);
+        }
     }
+}
+
+void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
 }
 
 VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT)
@@ -217,5 +301,5 @@ VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameSt
             menuManager(menuManagerT),
             window(windowT),
             gameVisualManager(gameplayManager, gameState, menuManager, window),
-            menuVisualManager(menuManager, window, gameState) {
+            menuVisualManager(gameplayManager, menuManager, window, gameState) {
 }

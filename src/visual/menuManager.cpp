@@ -254,7 +254,7 @@ void MenuManager::createLevelMenu() {
     BaseMenu& menu = menus.at(GameState::levelSelect);
     menu.buttons.clear();
     for(int i=0;i<gameplayManager.levelManager.levelFiles.size();i++){
-        menu.addButton({640,float(100+250*i)},{680,100}, [this, i]() {
+        menu.addButton({640,float(100+150*i)},{680,100}, [this, i]() {
             gameplayManager.startLevel(i);
         });
     }

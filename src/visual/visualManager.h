@@ -44,24 +44,32 @@ public:
     float liczenieObrotów(float dt, float grawitacjaKości, float mocSkoku);
 };
 
+struct MenuTextures {
+    sf::Texture coin;
+    sf::Texture noCoin;
+};
+
 //ogarnia menu
 class MenuVisualManager {
 public:
+    GameplayManager& gameplayManager;
     MenuManager& menuManager;
     GameState& gameState;
     sf::RenderWindow& window;
 
-    MenuVisualManager(MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
+    MenuTextures textures;
+    sf::Font font;
+
+    MenuVisualManager(GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
+
+    void LoadTekstury();
 
     void drawMenus();
 
-    /*
-    void drawMainMenu();
-    void drawSkinMenu();
-    void drawLevelMenu();
-    void drawPauseMenu();
-    void drawMainMenu();
-    */
+    void drawMainMenu(BaseMenu& menu);
+    void drawSkinMenu(BaseMenu& menu);
+    void drawLevelMenu(BaseMenu& menu);
+    void drawPauseMenu(BaseMenu& menu);
 };
 
 //skleja oba visual managery w kupę

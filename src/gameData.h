@@ -33,7 +33,5 @@ struct MainGameElements{
     static constexpr int framerate = 60;
 
     sf::RenderWindow window;
-    sf::Font font;
-
     MainGameElements();
 };

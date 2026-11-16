@@ -1,9 +1,5 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Audio.hpp>
-#include <vector>
-#include <cmath>
-#include <fstream>
-#include <sstream>
 #include "src/gameData.h"
 #include "src/helper/collision.h"
 #include "src/gameplay/objects.h"
@@ -11,7 +7,7 @@
 // bugi do naprawy/rzeczy do zrobienia: w resecie ustawiać kiedy znikają bloki
 
 void setup(MainGameElements& gameElements, GameData& gameData){
-    if (!gameElements.font.loadFromFile("assets/textures/arial.TTF")) {
+    if (!gameData.visualManager.menuVisualManager.font.loadFromFile("assets/textures/arial.TTF")) {
         gameElements.window.close();
     }
 
@@ -24,6 +20,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
 
 
     gameData.visualManager.gameVisualManager.LoadTekstury();
+    gameData.visualManager.menuVisualManager.LoadTekstury();
 
     gameData.gameplayManager.levelManager.wczytajStatyLevela();
 }
