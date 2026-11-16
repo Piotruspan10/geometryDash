@@ -3,19 +3,15 @@
         "level1": {
             "monety": [
                 false,
-                false,
+                true,
                 false
             ],
-            "procent": 61,
+            "procent": 89,
             "tag": "1"
         },
         "level2": {
-            "monety": [
-                false,
-                false,
-                false
-            ],
-            "procent": 0,
+            "monety": [],
+            "procent": 100,
             "tag": "2"
         }
     }
