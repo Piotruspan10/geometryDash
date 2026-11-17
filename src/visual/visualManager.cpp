@@ -45,28 +45,28 @@ void GameVisualManager::LoadTekstury(){
     menuManager.playerTexturesAmount[PlayerType::ship]=amount;
 
 
-    if(textures.objectTextures[ObjectType::portalShip].loadFromFile("assets/textures/portalShip.png")==false){
+    if(textures.objectTextures[ObjectType::portalShip].loadFromFile("assets/textures/objects/portalShip.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::portalCube].loadFromFile("assets/textures/portalCube.png")==false){
+    if(textures.objectTextures[ObjectType::portalCube].loadFromFile("assets/textures/objects/portalCube.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::block].loadFromFile("assets/textures/block.png")==false){
+    if(textures.objectTextures[ObjectType::block].loadFromFile("assets/textures/objects/block.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::spike].loadFromFile("assets/textures/spike.png")==false){
+    if(textures.objectTextures[ObjectType::spike].loadFromFile("assets/textures/objects/spike.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::shortSpike].loadFromFile("assets/textures/shortSpike.png")==false){
+    if(textures.objectTextures[ObjectType::shortSpike].loadFromFile("assets/textures/objects/shortSpike.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::spikeFloor].loadFromFile("assets/textures/podlogaKolcuw.png")==false){
+    if(textures.objectTextures[ObjectType::spikeFloor].loadFromFile("assets/textures/objects/podlogaKolcuw.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::jumpPadYellow].loadFromFile("assets/textures/skokpad.png")==false){
+    if(textures.objectTextures[ObjectType::jumpPadYellow].loadFromFile("assets/textures/objects/skokpad.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::orbYellow].loadFromFile("assets/textures/orb.png")==false){
+    if(textures.objectTextures[ObjectType::orbYellow].loadFromFile("assets/textures/objects/orb.png")==false){
         window.close();
     }
 }
@@ -197,10 +197,10 @@ MenuVisualManager::MenuVisualManager(GameTextures& gameTexturesT,GameplayManager
 }
 
 void MenuVisualManager::LoadTekstury(){
-    if(textures.coin.loadFromFile("assets/textures/portalShip.png")==false){
+    if(textures.coin.loadFromFile("assets/textures/objects/portalShip.png")==false){
         window.close();
     }
-    if(textures.noCoin.loadFromFile("assets/textures/portalCube.png")==false){
+    if(textures.noCoin.loadFromFile("assets/textures/objects/portalCube.png")==false){
         window.close();
     }
 }
