@@ -6,11 +6,13 @@
                 true,
                 false
             ],
+            "nazwa": "MindGoblin",
             "procent": 89,
             "tag": "1"
         },
         "level2": {
             "monety": [],
+            "nazwa": "DoTestów",
             "procent": 100,
             "tag": "2"
         }
