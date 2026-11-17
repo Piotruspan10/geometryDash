@@ -331,12 +331,15 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
         dataForSaves["saves"] = nlohmann::json::object();
 
         int y = 1;
-        for (const auto& x : zapisyPoziomów) {
+        for (auto& x : zapisyPoziomów) {
             if(x.tag==tagAktualnegoLevela){
                 if(procent<x.procentPrzejścia) procent=x.procentPrzejścia;
+                if(monety.size()<x.monety.size()) monety.resize(x.monety.size(), false);
                 for(int i=0; i<x.monety.size(); i++){
                     if(x.monety[i]==true) monety[i]=true;
                 }
+                x.procentPrzejścia=procent;
+                x.monety=monety;
                 std::string key = "level" + std::to_string(y);
 
                 dataForSaves["saves"][key]["tag"]     = x.tag;
