@@ -188,11 +188,12 @@ void GameVisualManager::drawPlayer(float dt, float rotation){
     window.draw(playerSprite);
 }
 
-MenuVisualManager::MenuVisualManager(GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT)
+MenuVisualManager::MenuVisualManager(GameTextures& gameTexturesT,GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT)
         : menuManager(menuManagerT),
           window(windowT),
           gameState(gameStateT),
-          gameplayManager(gameplayManagerT) {
+          gameplayManager(gameplayManagerT),
+          gameTextures(gameTexturesT) {
 }
 
 void MenuVisualManager::LoadTekstury(){
@@ -216,7 +217,9 @@ void MenuVisualManager::drawMenus(){
     case GameState::levelSelect:
         drawLevelMenu(menu);
         break;
-    
+    case GameState::skinMenu:
+        drawSkinMenu(menu);
+        break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
             if(menu.menuPos==i){
@@ -235,6 +238,81 @@ void MenuVisualManager::drawMainMenu(BaseMenu& menu){
 }
 
 void MenuVisualManager::drawSkinMenu(BaseMenu& menu){
+    sf::Text SkinSelectText;
+    SkinSelectText.setFont(font);
+    SkinSelectText.setFillColor(sf::Color::White);
+
+    SkinSelectText.setOutlineColor(sf::Color::Black);
+    SkinSelectText.setOutlineThickness(2);
+
+    SkinSelectText.setPosition(sf::Vector2f(360,50));
+    SkinSelectText.setCharacterSize(60);
+    SkinSelectText.setString("Select your skins:");
+    window.draw(SkinSelectText);
+
+
+    PlayerType type=PlayerType(0);
+    int counter=0;
+
+    sf::RectangleShape shape;
+    shape.setOutlineThickness(5);
+    shape.setFillColor(sf::Color::Transparent);
+    for(int i=0;i<menu.buttons.size();i++){
+        if(type>=PlayerType::size) break;
+
+        if(counter>=gameTextures.playerTextures[type].size()){
+            type=PlayerType(int(type)+1);
+            counter=0;
+        }
+
+        shape.setSize(menu.buttons[i].shape.getSize());
+        shape.setPosition(menu.buttons[i].shape.getPosition());
+        shape.setOrigin(menu.buttons[i].shape.getOrigin());
+
+        if(counter==menuManager.playerTexturesIndex[type]){
+            if(menu.menuPos==i){
+                shape.setOutlineColor(sf::Color(100,255,100));
+            }
+            else{
+                shape.setOutlineColor(sf::Color(130,190,130));
+            }
+        }
+        else{
+            if(menu.menuPos==i){
+                shape.setOutlineColor(sf::Color::White);
+            }
+            else{
+                shape.setOutlineColor(sf::Color(150,150,150));
+            }
+        }
+        window.draw(shape);
+
+        counter++;
+    }
+
+    type=PlayerType(0);
+    counter=0;
+    
+    for(int i=0;i<menu.buttons.size();i++){
+        if(type>=PlayerType::size) break;
+
+        if(counter>=gameTextures.playerTextures[type].size()){
+            type=PlayerType(int(type)+1);
+            counter=0;
+        }
+
+        sf::Sprite skin;
+        skin.setTexture(gameTextures.playerTextures[type][counter]);
+        skin.setScale(
+            128 / static_cast<float>(skin.getTexture()->getSize().x),
+            128 / static_cast<float>(skin.getTexture()->getSize().y)
+        );
+        skin.setOrigin(sf::Vector2f(skin.getTextureRect().width,skin.getTextureRect().height)/2.f);
+        skin.setPosition(menu.buttons[i].pos);
+        window.draw(skin);
+
+        counter++;
+    }
 }
 
 void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
@@ -269,7 +347,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
 
         buttonText.setPosition(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(50,10));
         buttonText.setCharacterSize(40);
-        buttonText.setString("Nazwa");
+        buttonText.setString(gameplayManager.levelManager.zapisyPoziomów[id].nazwa);
         window.draw(buttonText);
 
         buttonText.setPosition(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(50,50));
@@ -286,7 +364,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
             else{
                 coins.setTexture(textures.noCoin);
             }
-            coins.setPosition(sf::Vector2f(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(300-(gameplayManager.levelManager.zapisyPoziomów[id].monety.size()-j-1)*20.f,50)));
+            coins.setPosition(sf::Vector2f(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(600-(gameplayManager.levelManager.zapisyPoziomów[id].monety.size()-j-1)*32.f,50)));
             window.draw(coins);
         }
     }
@@ -301,5 +379,5 @@ VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameSt
             menuManager(menuManagerT),
             window(windowT),
             gameVisualManager(gameplayManager, gameState, menuManager, window),
-            menuVisualManager(gameplayManager, menuManager, window, gameState) {
+            menuVisualManager(gameVisualManager.textures,gameplayManager, menuManager, window, gameState) {
 }

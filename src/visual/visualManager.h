@@ -57,10 +57,11 @@ public:
     GameState& gameState;
     sf::RenderWindow& window;
 
+    GameTextures& gameTextures;
     MenuTextures textures;
     sf::Font font;
 
-    MenuVisualManager(GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
+    MenuVisualManager(GameTextures& gameTexturesT,GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
 
     void LoadTekstury();
 
