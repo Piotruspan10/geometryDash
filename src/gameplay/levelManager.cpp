@@ -422,8 +422,10 @@ void LevelManager::wczytajStatyLevela(){
 void LevelManager::zapiszStatyLevela(){
     int procent;
     procent=(levelProgress/endLevelDistance)*100;
-    if(levelEnded){
-        std::fill(vMonety.begin(), vMonety.end(), false);
+    if(!levelEnded){
+        for(auto&& x: vMonety){
+            x=false;
+        }
     }
     zapisPoŚmierci(procent, vMonety);
 }
