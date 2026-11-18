@@ -271,11 +271,13 @@ void MenuManager::createPausesMenu() {
         setGameState(GameState::gameplay);
     });
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f - 300,CONST::windowSizeY/2.f + 150.f),sf::Vector2f(128,128),[this]() {
+        gameplayManager.levelManager.zapiszStatyLevela();
         gameplayManager.levelManager.resetLevel();
         gameplayManager.playerManager.reset();
         setGameState(GameState::gameplay);
     });
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 300,CONST::windowSizeY/2.f + 150.f),sf::Vector2f(128,128),[this]() {
+        gameplayManager.levelManager.zapiszStatyLevela();
         gameplayManager.levelManager.resetLevel();
         gameplayManager.playerManager.reset();
         setGameState(GameState::levelSelect);
