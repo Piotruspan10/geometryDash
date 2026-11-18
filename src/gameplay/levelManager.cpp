@@ -344,7 +344,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
 
                 dataForSaves["saves"][key]["tag"]     = x.tag;
                 dataForSaves["saves"][key]["procent"] = procent;
-                if(!levelEnded )dataForSaves["saves"][key]["monety"]  = monety;
+                if(levelEnded)dataForSaves["saves"][key]["monety"]  = monety;
                 else dataForSaves["saves"][key]["monety"]  =x.monety;
                 dataForSaves["saves"][key]["nazwa"]  = x.nazwa;
 
