@@ -11,7 +11,9 @@
             "tag": "1"
         },
         "level2": {
-            "monety": [],
+            "monety": [
+                true
+            ],
             "nazwa": "DoTestów",
             "procent": 100,
             "tag": "2"
