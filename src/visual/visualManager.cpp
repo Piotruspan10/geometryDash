@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <iostream>
+#include <algorithm>
 
 #include "visualManager.h"
 #include "../gameplay/gameplayManager.h"
@@ -220,6 +221,9 @@ void MenuVisualManager::drawMenus(){
     case GameState::skinMenu:
         drawSkinMenu(menu);
         break;
+    case GameState::paused:
+        drawPauseMenu(menu);
+        break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
             if(menu.menuPos==i){
@@ -371,6 +375,89 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
 }
 
 void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
+    //żeby zawsze było w tym samym miejscu
+    sf::View gameplayView = window.getView();
+    window.setView(window.getDefaultView());
+
+    sf::RectangleShape backgroundShadow(sf::Vector2f(CONST::windowSizeX,CONST::windowSizeY));
+    backgroundShadow.setPosition(sf::Vector2f(0,0));
+    backgroundShadow.setFillColor(sf::Color(100,100,100,100));
+    window.draw(backgroundShadow);
+
+    sf::RectangleShape pauseBackground(sf::Vector2f(800,300));
+    pauseBackground.setOrigin(pauseBackground.getSize()/2.f);
+    pauseBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,200));
+    window.draw(pauseBackground);
+
+    int id=-1;
+    for(int j=0;j<gameplayManager.levelManager.zapisyPoziomów.size();j++){
+        if(gameplayManager.levelManager.zapisyPoziomów[j].tag==gameplayManager.levelManager.tagAktualnegoLevela){
+            id=j;
+            break;
+        }
+    }
+
+
+    if(id==-1){
+        std::cout<<"ERROR COUDNT DISPLAY PAUSE MENU\n";
+        return;
+    }
+    else{
+
+        sf::Text pauseText;
+        pauseText.setFont(font);
+        pauseText.setFillColor(sf::Color::Black);
+
+        pauseText.setPosition(sf::Vector2f(290,80));
+        pauseText.setCharacterSize(60);
+        pauseText.setString(gameplayManager.levelManager.zapisyPoziomów[id].nazwa);
+        window.draw(pauseText);
+
+        pauseText.setPosition(sf::Vector2f(290,145));
+        pauseText.setCharacterSize(40);
+        pauseText.setString("Best: " + std::to_string(gameplayManager.levelManager.zapisyPoziomów[id].procentPrzejścia) +"%");
+        window.draw(pauseText);
+    }
+
+    sf::RectangleShape progressBarBackground(sf::Vector2f(700,40));
+    progressBarBackground.setOrigin(progressBarBackground.getSize()/2.f);
+    progressBarBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,220));
+    progressBarBackground.setFillColor(sf::Color::Black);
+    window.draw(progressBarBackground);
+
+    if (gameplayManager.levelManager.endLevelDistance > 0.f) {
+        const float progress = std::clamp(
+            gameplayManager.levelManager.levelProgress / gameplayManager.levelManager.endLevelDistance, 0.f, 1.f);
+
+        sf::RectangleShape progressBar({690.f * progress, 30.f});
+        progressBar.setOrigin(0.f, progressBar.getSize().y / 2.f);
+        progressBar.setPosition(CONST::windowSizeX / 2.f - 345.f, 220.f);
+        progressBar.setFillColor(sf::Color::Blue);
+        window.draw(progressBar);
+    }
+
+    for(int i=0;i<menu.buttons.size();i++){
+        if(menu.menuPos==i){
+            menu.buttons[i].shape.setFillColor(sf::Color::Green);
+        }
+        else{
+            menu.buttons[i].shape.setFillColor(sf::Color::White);
+        }
+        window.draw(menu.buttons[i].shape);
+    }
+
+    sf::Text percentText;
+    percentText.setFont(font);
+    percentText.setFillColor(sf::Color::White);
+    percentText.setOutlineThickness(2);
+    percentText.setOutlineColor(sf::Color::Black);
+
+    percentText.setPosition(sf::Vector2f(CONST::windowSizeX / 2.f-20.f,205));
+    percentText.setCharacterSize(30);
+    percentText.setString(std::to_string(static_cast<int>((gameplayManager.levelManager.levelProgress / gameplayManager.levelManager.endLevelDistance)*100)) +"%");
+    window.draw(percentText);
+
+    window.setView(gameplayView);
 }
 
 VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT)

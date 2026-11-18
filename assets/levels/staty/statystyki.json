@@ -2,7 +2,7 @@
     "saves": {
         "level1": {
             "monety": [
-                false,
+                true,
                 true,
                 false
             ],
