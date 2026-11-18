@@ -339,13 +339,12 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
                     if(x.monety[i]==true) monety[i]=true;
                 }
                 x.procentPrzejścia=procent;
-                x.monety=monety;
+                if(levelEnded)x.monety=monety;
                 std::string key = "level" + std::to_string(y);
 
                 dataForSaves["saves"][key]["tag"]     = x.tag;
                 dataForSaves["saves"][key]["procent"] = procent;
-                if(levelEnded)dataForSaves["saves"][key]["monety"]  = monety;
-                else dataForSaves["saves"][key]["monety"]  =x.monety;
+                dataForSaves["saves"][key]["monety"]  = monety;
                 dataForSaves["saves"][key]["nazwa"]  = x.nazwa;
 
                 y++;
