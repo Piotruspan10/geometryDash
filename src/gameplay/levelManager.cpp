@@ -440,7 +440,7 @@ void LevelManager::resetLevel(){
     levelEnded=false;
     createPierwszyEkran();
     objectDespawnDistance=-tileSize.x;
-    window.setView(window.getDefaultView());
+    window.setView(makeLogicalView(window.getSize()));
     
 }
 

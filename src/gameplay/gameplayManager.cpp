@@ -104,7 +104,7 @@ void GameplayManager::update(float dt){
         levelManager.zapiszStatyLevela();
         gamestate = GameState::mainMenu;
         playerManager.reset();
-        levelManager.window.setView(levelManager.window.getDefaultView());
+        levelManager.window.setView(makeLogicalView(levelManager.window.getSize()));
     }
 }
 

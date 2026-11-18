@@ -12,7 +12,8 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     }
 
     gameElements.window.setFramerateLimit(gameElements.framerate);
-    
+    gameElements.window.setView(makeLogicalView(gameElements.window.getSize()));
+
     gameData.menuManager.createMainMenu();
     gameData.menuManager.createSkinMenu();
     gameData.menuManager.createSettingsMenu();
@@ -35,7 +36,15 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
             gameElements.window.close();
         if(event.type == sf::Event::KeyPressed && event.key.code == sf::Keyboard::F1){
             CONST::debugMode=!CONST::debugMode;
-        }        
+        }
+        if (event.type == sf::Event::Resized &&
+            event.size.width > 0 && event.size.height > 0) {
+            auto view = gameElements.window.getView();
+            view.setSize(CONST::windowSizeX, CONST::windowSizeY);
+            view.setViewport(letterboxViewport(event.size.width, event.size.height));
+            gameElements.window.setView(view);
+        }
+
         //gameplay controls
         if(gameData.gameState==GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
@@ -110,7 +119,17 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
 }
 
 void render(MainGameElements& gameElements, GameData& gameData, float dt){
-    gameElements.window.clear(sf::Color(50,50,150));
+    gameElements.window.clear(sf::Color::Black);
+
+    sf::View gameplayView = gameElements.window.getView();
+    gameElements.window.setView(makeLogicalView(gameElements.window.getSize()));
+
+    sf::RectangleShape background(sf::Vector2f(CONST::windowSizeX,CONST::windowSizeY));
+    background.setPosition(sf::Vector2f(0,0));
+    background.setFillColor(sf::Color(50,50,150));
+    gameElements.window.draw(background);
+
+    gameElements.window.setView(gameplayView);
 
     if(gameData.gameState == GameState::gameplay){
         gameData.visualManager.gameVisualManager.drawLevelObjects();

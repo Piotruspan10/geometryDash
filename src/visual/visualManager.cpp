@@ -377,16 +377,16 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
 void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     //żeby zawsze było w tym samym miejscu
     sf::View gameplayView = window.getView();
-    window.setView(window.getDefaultView());
+    window.setView(makeLogicalView(window.getSize()));
 
     sf::RectangleShape backgroundShadow(sf::Vector2f(CONST::windowSizeX,CONST::windowSizeY));
     backgroundShadow.setPosition(sf::Vector2f(0,0));
     backgroundShadow.setFillColor(sf::Color(100,100,100,100));
     window.draw(backgroundShadow);
 
-    sf::RectangleShape pauseBackground(sf::Vector2f(800,300));
+    sf::RectangleShape pauseBackground(sf::Vector2f(800,200));
     pauseBackground.setOrigin(pauseBackground.getSize()/2.f);
-    pauseBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,200));
+    pauseBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,270));
     window.draw(pauseBackground);
 
     int id=-1;
@@ -400,7 +400,6 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
 
     if(id==-1){
         std::cout<<"ERROR COUDNT DISPLAY PAUSE MENU\n";
-        return;
     }
     else{
 
@@ -408,12 +407,12 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
         pauseText.setFont(font);
         pauseText.setFillColor(sf::Color::Black);
 
-        pauseText.setPosition(sf::Vector2f(290,80));
+        pauseText.setPosition(sf::Vector2f(290,180));
         pauseText.setCharacterSize(60);
         pauseText.setString(gameplayManager.levelManager.zapisyPoziomów[id].nazwa);
         window.draw(pauseText);
 
-        pauseText.setPosition(sf::Vector2f(290,145));
+        pauseText.setPosition(sf::Vector2f(290,245));
         pauseText.setCharacterSize(40);
         pauseText.setString("Best: " + std::to_string(gameplayManager.levelManager.zapisyPoziomów[id].procentPrzejścia) +"%");
         window.draw(pauseText);
@@ -421,7 +420,7 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
 
     sf::RectangleShape progressBarBackground(sf::Vector2f(700,40));
     progressBarBackground.setOrigin(progressBarBackground.getSize()/2.f);
-    progressBarBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,220));
+    progressBarBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,320));
     progressBarBackground.setFillColor(sf::Color::Black);
     window.draw(progressBarBackground);
 
@@ -431,7 +430,7 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
 
         sf::RectangleShape progressBar({690.f * progress, 30.f});
         progressBar.setOrigin(0.f, progressBar.getSize().y / 2.f);
-        progressBar.setPosition(CONST::windowSizeX / 2.f - 345.f, 220.f);
+        progressBar.setPosition(CONST::windowSizeX / 2.f - 345.f, 320.f);
         progressBar.setFillColor(sf::Color::Blue);
         window.draw(progressBar);
     }
@@ -452,7 +451,7 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     percentText.setOutlineThickness(2);
     percentText.setOutlineColor(sf::Color::Black);
 
-    percentText.setPosition(sf::Vector2f(CONST::windowSizeX / 2.f-20.f,205));
+    percentText.setPosition(sf::Vector2f(CONST::windowSizeX / 2.f-20.f,300));
     percentText.setCharacterSize(30);
     percentText.setString(std::to_string(static_cast<int>((gameplayManager.levelManager.levelProgress / gameplayManager.levelManager.endLevelDistance)*100)) +"%");
     window.draw(percentText);
