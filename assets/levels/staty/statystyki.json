@@ -12,6 +12,7 @@
         },
         "level2": {
             "monety": [
+                false,
                 true
             ],
             "nazwa": "DoTestów",

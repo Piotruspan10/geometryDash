@@ -339,7 +339,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
                     if(x.monety[i]==true) monety[i]=true;
                 }
                 x.procentPrzejścia=procent;
-                if(levelEnded)x.monety=monety;
+                x.monety=monety;
                 std::string key = "level" + std::to_string(y);
 
                 dataForSaves["saves"][key]["tag"]     = x.tag;
@@ -359,6 +359,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
 
                 y++;
             }
+
         }
         std::ofstream LevelJson("assets/levels/staty/statystyki.json");
         if (LevelJson.is_open()) {
@@ -421,7 +422,9 @@ void LevelManager::wczytajStatyLevela(){
 void LevelManager::zapiszStatyLevela(){
     int procent;
     procent=(levelProgress/endLevelDistance)*100;
-
+    if(levelEnded){
+        std::fill(vMonety.begin(), vMonety.end(), false);
+    }
     zapisPoŚmierci(procent, vMonety);
 }
 
