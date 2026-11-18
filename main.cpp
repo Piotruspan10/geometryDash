@@ -59,23 +59,28 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
                     gameData.gameplayManager.levelManager.resetLevel();
                 }
             }
+            if(event.type == sf::Event::MouseButtonPressed){
+                if(event.mouseButton.button == sf::Mouse::Left){
+                    gameData.gameplayManager.playerManager.jump();
+                }
+            }
         }
         // non-gameplay controls
         else if(gameData.gameState!=GameState::gameplay){
             if(event.type == sf::Event::KeyPressed){
-                if(event.key.code == sf::Keyboard::W){
+                if(event.key.code == sf::Keyboard::W || event.key.code == sf::Keyboard::Up){
                     gameData.menuManager.doMenuAction(MenuAction::up);
                 }
-                else if(event.key.code == sf::Keyboard::A){
+                else if(event.key.code == sf::Keyboard::A || event.key.code == sf::Keyboard::Left){
                     gameData.menuManager.doMenuAction(MenuAction::left);
                 }
-                else if(event.key.code == sf::Keyboard::S){
+                else if(event.key.code == sf::Keyboard::S || event.key.code == sf::Keyboard::Down){
                     gameData.menuManager.doMenuAction(MenuAction::down);
                 }
-                else if(event.key.code == sf::Keyboard::D){
+                else if(event.key.code == sf::Keyboard::D || event.key.code == sf::Keyboard::Right){
                     gameData.menuManager.doMenuAction(MenuAction::right);
                 }
-                else if(event.key.code == sf::Keyboard::Space){
+                else if(event.key.code == sf::Keyboard::Space || event.key.code == sf::Keyboard::Enter){
                     gameData.menuManager.doMenuAction(MenuAction::click);
                 }
                 else if(event.key.code == sf::Keyboard::Escape){
@@ -89,7 +94,7 @@ void processInput(MainGameElements& gameElements, GameData& gameData, float dt){
         }
     }
 
-    gameData.gameplayManager.playerManager.isJumpHeldDown=sf::Keyboard::isKeyPressed(sf::Keyboard::Space);
+    gameData.gameplayManager.playerManager.isJumpHeldDown=sf::Keyboard::isKeyPressed(sf::Keyboard::Space) || sf::Mouse::isButtonPressed(sf::Mouse::Left);
     gameData.gameplayManager.playerManager.onHoldJump(dt);
 }
 
