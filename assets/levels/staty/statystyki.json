@@ -2,18 +2,19 @@
     "saves": {
         "level1": {
             "monety": [
-                true,
-                true,
+                false,
+                false,
                 false
             ],
             "nazwa": "MindGoblin",
-            "procent": 89,
+            "procent": 57,
             "tag": "1"
         },
         "level2": {
             "monety": [
+                false,
                 true,
-                true
+                false
             ],
             "nazwa": "DoTestów",
             "procent": 100,

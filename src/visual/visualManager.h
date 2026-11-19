@@ -67,6 +67,7 @@ public:
 
     void drawMenus();
 
+    void drawSettingsMenu(BaseMenu& menu);
     void drawMainMenu(BaseMenu& menu);
     void drawSkinMenu(BaseMenu& menu);
     void drawLevelMenu(BaseMenu& menu);

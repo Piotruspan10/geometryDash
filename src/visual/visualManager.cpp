@@ -224,6 +224,9 @@ void MenuVisualManager::drawMenus(){
     case GameState::paused:
         drawPauseMenu(menu);
         break;
+    case GameState::settings:
+        drawSettingsMenu(menu);
+        break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
             if(menu.menuPos==i){
@@ -235,6 +238,44 @@ void MenuVisualManager::drawMenus(){
             window.draw(menu.buttons[i].shape);
         }
         break;
+    }
+}
+
+void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
+    sf::RectangleShape shape;
+
+    sf::Text text;
+    text.setFont(font);
+    text.setFillColor(sf::Color::White);
+    text.setCharacterSize(16);
+    text.setOutlineColor(sf::Color::Black);
+    text.setOutlineThickness(2);
+    for(int i=0;i<11;i++){
+        shape.setSize(menu.buttons[i].shape.getSize());
+        shape.setPosition(menu.buttons[i].shape.getPosition());
+        shape.setOrigin(menu.buttons[i].shape.getOrigin());
+
+        if(menuManager.musicVolume/10>=i){
+            if(menu.menuPos==i){
+                shape.setFillColor(sf::Color(100,255,255));
+            }
+            else{
+                shape.setFillColor(sf::Color::Blue);
+            }
+        }
+        else{
+            if(menu.menuPos==i){
+                shape.setFillColor(sf::Color(100,255,255));
+            }
+            else{
+                shape.setFillColor(sf::Color::White);
+            }
+        }
+        window.draw(shape);
+
+        text.setPosition(menu.buttons[i].shape.getPosition()+sf::Vector2f(-14,-16));
+        text.setString(std::to_string(i*10) + "%");
+        window.draw(text);
     }
 }
 
