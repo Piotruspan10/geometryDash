@@ -273,10 +273,55 @@ void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
         }
         window.draw(shape);
 
-        text.setPosition(menu.buttons[i].shape.getPosition()+sf::Vector2f(-14,-16));
+        text.setPosition(menu.buttons[i].shape.getPosition()+sf::Vector2f(-16,-12));
         text.setString(std::to_string(i*10) + "%");
         window.draw(text);
     }
+
+    if(menu.menuPos==11){
+        menu.buttons[11].shape.setFillColor(sf::Color::Green);
+    }
+    else{
+        menu.buttons[11].shape.setFillColor(sf::Color::White);
+    }
+    window.draw(menu.buttons[11].shape);
+
+    text.setCharacterSize(20);
+    text.setPosition(menu.buttons[11].shape.getPosition()+sf::Vector2f(-16,-12));
+    if(CONST::debugMode) text.setString("ON");
+    else text.setString("OFF");
+    window.draw(text);
+
+    if(menuManager.areYouSure){
+        menu.buttons[12].shape.setFillColor(sf::Color::Red);
+    }
+    else if(menu.menuPos==12){
+        menu.buttons[12].shape.setFillColor(sf::Color::Green);
+    }
+    else{
+        menu.buttons[12].shape.setFillColor(sf::Color::White);
+    }
+    window.draw(menu.buttons[12].shape);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[0].shape.getPosition().y-14.f));
+    text.setString("Sound volume:");
+    window.draw(text);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[11].shape.getPosition().y-14.f));
+    text.setString("Developer debug mode:");
+    window.draw(text);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[12].shape.getPosition().y-14.f));
+    if(!menuManager.areYouSure){
+        text.setString("PERMAMENTLY delete all progress:");
+    } 
+    else{
+        text.setString("ARE YOU REALLY SURE?");
+    } 
+    window.draw(text);
 }
 
 void MenuVisualManager::drawMainMenu(BaseMenu& menu){

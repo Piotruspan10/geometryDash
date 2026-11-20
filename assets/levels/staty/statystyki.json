@@ -7,17 +7,17 @@
                 false
             ],
             "nazwa": "MindGoblin",
-            "procent": 57,
+            "procent": 0,
             "tag": "1"
         },
         "level2": {
             "monety": [
                 false,
-                true,
+                false,
                 false
             ],
             "nazwa": "DoTestów",
-            "procent": 100,
+            "procent": 0,
             "tag": "2"
         }
     }

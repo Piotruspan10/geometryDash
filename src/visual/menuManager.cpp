@@ -267,14 +267,14 @@ void MenuManager::createSettingsMenu() {
     menu.buttons.clear();
 
     for(int i=0;i<11;i++){
-        menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 36*i + 64,CONST::windowSizeY/2.f - 180.f),sf::Vector2f(32,64),[this, i]() {
+        menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 50*i - 136,CONST::windowSizeY/2.f - 180.f),sf::Vector2f(48,48),[this, i]() {
             musicVolume = 10 * i;
         });
     }
-    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 200,CONST::windowSizeY/2.f),sf::Vector2f(128,64),[this]() {
+    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f+20.f,CONST::windowSizeY/2.f),sf::Vector2f(128,64),[this]() {
         CONST::debugMode=!CONST::debugMode;
     });
-    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 200,CONST::windowSizeY/2.f + 180.f),sf::Vector2f(128,64),[this]() {
+    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f+200.f,CONST::windowSizeY/2.f + 180.f),sf::Vector2f(128,64),[this]() {
         if(!areYouSure){
             areYouSure=true;
         }
