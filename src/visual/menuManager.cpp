@@ -50,7 +50,7 @@ void MenuManager::setGameState(GameState stateT){
         break;
     case GameState::levelSelect:
         gameState=GameState::levelSelect;
-        gameplayManager.levelManager.loadLevelFiles();
+        gameplayManager.levelManager.wczytajStatyLevela();
         createLevelMenu();
         break;
     case GameState::settings:
