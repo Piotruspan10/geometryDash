@@ -224,6 +224,9 @@ void MenuVisualManager::drawMenus(){
     case GameState::paused:
         drawPauseMenu(menu);
         break;
+    case GameState::settings:
+        drawSettingsMenu(menu);
+        break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
             if(menu.menuPos==i){
@@ -236,6 +239,89 @@ void MenuVisualManager::drawMenus(){
         }
         break;
     }
+}
+
+void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
+    sf::RectangleShape shape;
+
+    sf::Text text;
+    text.setFont(font);
+    text.setFillColor(sf::Color::White);
+    text.setCharacterSize(16);
+    text.setOutlineColor(sf::Color::Black);
+    text.setOutlineThickness(2);
+    for(int i=0;i<11;i++){
+        shape.setSize(menu.buttons[i].shape.getSize());
+        shape.setPosition(menu.buttons[i].shape.getPosition());
+        shape.setOrigin(menu.buttons[i].shape.getOrigin());
+
+        if(menuManager.musicVolume/10>=i){
+            if(menu.menuPos==i){
+                shape.setFillColor(sf::Color(100,255,255));
+            }
+            else{
+                shape.setFillColor(sf::Color::Blue);
+            }
+        }
+        else{
+            if(menu.menuPos==i){
+                shape.setFillColor(sf::Color(100,255,255));
+            }
+            else{
+                shape.setFillColor(sf::Color::White);
+            }
+        }
+        window.draw(shape);
+
+        text.setPosition(menu.buttons[i].shape.getPosition()+sf::Vector2f(-16,-12));
+        text.setString(std::to_string(i*10) + "%");
+        window.draw(text);
+    }
+
+    if(menu.menuPos==11){
+        menu.buttons[11].shape.setFillColor(sf::Color::Green);
+    }
+    else{
+        menu.buttons[11].shape.setFillColor(sf::Color::White);
+    }
+    window.draw(menu.buttons[11].shape);
+
+    text.setCharacterSize(20);
+    text.setPosition(menu.buttons[11].shape.getPosition()+sf::Vector2f(-16,-12));
+    if(CONST::debugMode) text.setString("ON");
+    else text.setString("OFF");
+    window.draw(text);
+
+    if(menuManager.areYouSure){
+        menu.buttons[12].shape.setFillColor(sf::Color::Red);
+    }
+    else if(menu.menuPos==12){
+        menu.buttons[12].shape.setFillColor(sf::Color::Green);
+    }
+    else{
+        menu.buttons[12].shape.setFillColor(sf::Color::White);
+    }
+    window.draw(menu.buttons[12].shape);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[0].shape.getPosition().y-14.f));
+    text.setString("Sound volume:");
+    window.draw(text);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[11].shape.getPosition().y-14.f));
+    text.setString("Developer debug mode:");
+    window.draw(text);
+
+    text.setCharacterSize(30);
+    text.setPosition(sf::Vector2f(250,menu.buttons[12].shape.getPosition().y-14.f));
+    if(!menuManager.areYouSure){
+        text.setString("PERMAMENTLY delete all progress:");
+    } 
+    else{
+        text.setString("ARE YOU REALLY SURE?");
+    } 
+    window.draw(text);
 }
 
 void MenuVisualManager::drawMainMenu(BaseMenu& menu){

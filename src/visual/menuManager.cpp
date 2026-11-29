@@ -55,6 +55,7 @@ void MenuManager::setGameState(GameState stateT){
         break;
     case GameState::settings:
         gameState=GameState::settings;
+        areYouSure=false;
         break;
     case GameState::gameplay:
         gameState=GameState::gameplay;
@@ -134,6 +135,7 @@ void MenuManager::menuEscapeAction(){
     {
     case GameState::settings:
         setGameState(GameState::mainMenu);
+        areYouSure=false;
         break;
     case GameState::skinMenu:
         setGameState(GameState::mainMenu);
@@ -304,6 +306,28 @@ void MenuManager::createLevelMenu() {
 }
 
 void MenuManager::createSettingsMenu() {
+    BaseMenu& menu = menus.at(GameState::settings);
+    menu.buttons.clear();
+
+    for(int i=0;i<11;i++){
+        menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 50*i - 136,CONST::windowSizeY/2.f - 180.f),sf::Vector2f(48,48),[this, i]() {
+            musicVolume = 10 * i;
+        });
+    }
+    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f+20.f,CONST::windowSizeY/2.f),sf::Vector2f(128,64),[this]() {
+        CONST::debugMode=!CONST::debugMode;
+    });
+    menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f+200.f,CONST::windowSizeY/2.f + 180.f),sf::Vector2f(128,64),[this]() {
+        if(!areYouSure){
+            areYouSure=true;
+        }
+        else{
+            areYouSure=false;
+            std::ofstream file("assets/levels/staty/statystyki.json", std::ios::trunc);
+            file.close();
+            gameplayManager.levelManager.wczytajStatyLevela();
+        }
+    });
 }
 
 void MenuManager::createPausesMenu() {

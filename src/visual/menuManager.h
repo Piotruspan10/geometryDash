@@ -49,6 +49,9 @@ class MenuManager{
     GameplayManager& gameplayManager;
     GameState& gameState;
 
+    int musicVolume = 50;
+    bool areYouSure=false;
+
     //all the actual menus
     std::unordered_map<GameState, BaseMenu> menus;
 
@@ -57,7 +60,7 @@ class MenuManager{
 
     MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT);
 
-    //sefely set teh gamestate
+    //safely set the gamestate
     void setGameState(GameState stateT);
 
     //actions like up,down,left,right
