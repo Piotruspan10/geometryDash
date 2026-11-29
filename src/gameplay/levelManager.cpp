@@ -231,7 +231,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
         LevelTxt.close();
         LevelTxt.clear();
 
-        LevelTxt.open("assets/levels/staty/statystyki.json");
+        LevelTxt.open("assets/levels/zapisy/statystyki.json");
         if (LevelTxt.peek() == std::ifstream::traits_type::eof()) {
             dataZapis["saves"] = nlohmann::json::object();
         } else {
@@ -270,7 +270,7 @@ void LevelManager::SprawdzCzyIstniejeZapis(){
             dataForSaves["saves"][key]["monety"]  = {false,false,false};
             dataForSaves["saves"][key]["nazwa"] = nazwaLevel;
 
-            std::ofstream LevelJson("assets/levels/staty/statystyki.json");
+            std::ofstream LevelJson("assets/levels/zapisy/statystyki.json");
             if (LevelJson.is_open()) {
                 LevelJson << dataForSaves.dump(4);
                 LevelJson.close();
@@ -300,7 +300,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
     nlohmann::json  dataZapis;
     std::string  tagZapis;
 
-    LevelTxt.open("assets/levels/staty/statystyki.json");
+    LevelTxt.open("assets/levels/zapisy/statystyki.json");
     LevelTxt >> dataZapis;
 
     //czy istnieje zapis
@@ -361,7 +361,7 @@ void LevelManager::zapisPoŚmierci(int procent, std::vector<bool>monety){
             }
 
         }
-        std::ofstream LevelJson("assets/levels/staty/statystyki.json");
+        std::ofstream LevelJson("assets/levels/zapisy/statystyki.json");
         if (LevelJson.is_open()) {
             LevelJson << dataForSaves.dump(4);
         }
@@ -372,7 +372,7 @@ void LevelManager::wczytajStatyLevela(){
     nlohmann::json zapisOgólny;
     zapisyPoziomów.resize(0);
 
-    std::ifstream LevelTxt("assets/levels/staty/statystyki.json");
+    std::ifstream LevelTxt("assets/levels/zapisy/statystyki.json");
     if (LevelTxt.peek() == std::ifstream::traits_type::eof()) {
         zapisOgólny["saves"] = nlohmann::json::object();
     } else {

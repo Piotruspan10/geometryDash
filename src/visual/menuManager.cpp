@@ -3,6 +3,7 @@
 #include <vector>
 #include <cmath>
 #include <functional>
+#include "../gameplay/nlohmann/json.hpp"
 
 #include "../gameplay/gameplayManager.h"
 #include "../helper/commonValues.h"
@@ -215,6 +216,25 @@ void MenuManager::updateSkinMenu(){
     for(int i=0;i<rowCount;i++){
         menu.buttons[i+startIdx].setPosition(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(i-selectedSkin)),(CONST::windowSizeY/2)+verticalSpacing*selectedRow});
     }
+
+    #pragma region zapis skinów
+    nlohmann::json zapisSkinów;
+
+    zapisSkinów["Save"] = nlohmann::json::object();
+    for(int i=0;i<int(PlayerType::size);i++){
+        PlayerType type = PlayerType(i);
+        const std::string typeName = (type == PlayerType::cube) ? "cube" : "ship";
+        zapisSkinów["Save"][typeName] = playerTexturesIndex[type];
+    }
+    std::ofstream LevelJson("assets/levels/zapisy/zapisSkinów.json");
+    if (LevelJson.is_open()) {
+                LevelJson << zapisSkinów.dump(4);
+                LevelJson.close();
+    }
+
+    
+    #pragma endregion
+
 }
 
 #pragma region menuCreation
@@ -234,6 +254,28 @@ void MenuManager::createMainMenu() {
 }
 
 void MenuManager::createSkinMenu() {
+
+    nlohmann::json zapisSkinów;
+    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinów.json");
+
+    if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
+        ZapisTxt >> zapisSkinów;
+
+        for (int i = 0; i < int(PlayerType::size); ++i) {
+            PlayerType typ = PlayerType(i);
+            std::string typeName = (typ == PlayerType::cube) ? "cube" : "ship";
+
+            if (zapisSkinów.contains("Save") &&
+                zapisSkinów["Save"].contains(typeName) &&
+                zapisSkinów["Save"][typeName].is_number_integer()) {
+                int index = zapisSkinów["Save"][typeName].get<int>();
+                if (index >= 0 && index < playerTexturesAmount[typ]) {
+                    playerTexturesIndex[typ] = index;
+                }
+            }
+        }
+    }
+
     BaseMenu& menu = menus.at(GameState::skinMenu);
     menu.buttons.clear();
     const float horizontalSpacing = 150.f;
@@ -244,7 +286,8 @@ void MenuManager::createSkinMenu() {
         tempType=PlayerType(i);
         for(int j=0;j<playerTexturesAmount[tempType];j++){
             menu.addButton(sf::Vector2f{(CONST::windowSizeX/2)+(horizontalSpacing*(j-playerTexturesIndex[tempType])),(CONST::windowSizeY/2)+verticalSpacing*i},{128,128},[this, tempType, j]() {
-                playerTexturesIndex[tempType]=j;
+                playerTexturesIndex[tempType] = j;
+                updateSkinMenu();
             });
         }
     }
