@@ -13,6 +13,7 @@
 #include <memory>
 #include <algorithm>
 
+#include "nlohmann/json.hpp"
 #include "objects.h"
 #include "../helper/commonValues.h"
 
@@ -87,6 +88,8 @@ class LevelManager{
 
         //załaduj wszystkie pliki poziomów do wektora levelFiles
         void loadLevelFiles();
+
+        void zróbNowyTag(nlohmann::json data);
 
         //podzespół readLevel
         void stringToVector(const std::vector<std::string>& LevelLine);

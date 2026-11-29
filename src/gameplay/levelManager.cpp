@@ -17,6 +17,13 @@ LevelManager::LevelManager(sf::RenderWindow& windowT) :
 
 }
 
+        void LevelManager::zróbNowyTag(nlohmann::json data){
+            for(auto const& x:zapisyPoziomów){
+                if(x.tag==data["tag"]) data["tag"] = std::to_string(std::rand()), zróbNowyTag(data);
+            }
+            
+        }
+
 void LevelManager::loadLevelFiles(){
     levelFiles.clear();
     for(const auto& f : findFiles("assets/levels",".json")){
@@ -24,15 +31,36 @@ void LevelManager::loadLevelFiles(){
         tempPathSave.first=f.string();
 
         std::ifstream level(f.string());
-        if(!level.good()){
+                if(!level.good()){
             tempPathSave.second="-1";
             std::cout<<"ERROR - COULDNT OPEN LEVEL\n";
             continue;
         }
-
         nlohmann::json data;
-        level>>data;
+        bool zmiany=false;
+
+        if(level.peek()==std::ifstream::traits_type::eof()){
+            data=nlohmann::json::object();
+            data["tag"]=std::to_string(std::rand());
+            zróbNowyTag(data);
+            zmiany=true;
+        } else {
+            level>>data;
+        }
+
+        if(!data.contains("tag")){
+            data["tag"] = std::to_string(std::rand());
+            zróbNowyTag(data);
+            zmiany=true;
+        }
         tempPathSave.second=data["tag"];
+        if(!data.contains("poziom")) data["poziom"]="0,", zmiany=true;
+        if(!data.contains("nazwa")) data["nazwa"] = tempPathSave.second, zmiany=true;
+        if(zmiany){
+            level.close();
+            std::ofstream updatedLevel(f);
+            updatedLevel<<data.dump(4);
+        }
 
         levelFiles.push_back(tempPathSave);
     }
