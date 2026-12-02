@@ -406,7 +406,7 @@ void MenuManager::createSettingsMenu() {
         }
         else{
             areYouSure=false;
-            std::ofstream file("assets/levels/staty/statystyki.json", std::ios::trunc);
+            std::ofstream file("assets/levels/zapisy/statystyki.json", std::ios::trunc);
             file.close();
             gameplayManager.levelManager.wczytajStatyLevela();
         }
