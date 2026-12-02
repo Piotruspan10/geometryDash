@@ -5,6 +5,7 @@
 #include <fstream>
 #include <algorithm>
 #include <filesystem>
+#include <ctime>
 
 #include <iostream>
 #include "nlohmann/json.hpp"
@@ -19,7 +20,7 @@ LevelManager::LevelManager(sf::RenderWindow& windowT) :
 
         void LevelManager::zróbNowyTag(nlohmann::json data){
             for(auto const& x:zapisyPoziomów){
-                if(x.tag==data["tag"]) data["tag"] = std::to_string(std::rand()), zróbNowyTag(data);
+                if(x.tag==data["tag"]) data["tag"] = std::to_string(std::rand(​timespec_get())), zróbNowyTag(data);
             }
             
         }
