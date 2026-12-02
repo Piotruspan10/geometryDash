@@ -370,26 +370,23 @@ void MenuManager::createSettingsMenu() {
     if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
         ZapisTxt >> zapisUstawień;
 
-        for (int i = 0; i < int(PlayerType::size); ++i) {
-            PlayerType typ = PlayerType(i);
-
-            if (zapisUstawień.contains("Save") &&
-                zapisUstawień["Save"].contains("Ustawienia") &&
-                zapisUstawień["Save"]["Ustawienia"].contains("dzwięk") &&
-                zapisUstawień["Save"]["Ustawienia"]["dzwięk"].is_number_integer()) {
-                int głośność = zapisUstawień["Save"]["Ustawienia"]["dzwięk"].get<int>();
-                if (głośność >= 0 && głośność <= 100) {
-                    musicVolume = głośność;
-                }
-            }
-            if (zapisUstawień.contains("Save") &&
-                zapisUstawień["Save"].contains("Ustawienia") &&
-                zapisUstawień["Save"]["Ustawienia"].contains("debugMode") &&
-                zapisUstawień["Save"]["Ustawienia"]["debugMode"].is_boolean()) {
-                bool debug = zapisUstawień["Save"]["Ustawienia"]["debugMode"].get<bool>();
-                CONST::debugMode = debug;
+        if (zapisUstawień.contains("Save") &&
+            zapisUstawień["Save"].contains("Ustawienia") &&
+            zapisUstawień["Save"]["Ustawienia"].contains("dzwięk") &&
+            zapisUstawień["Save"]["Ustawienia"]["dzwięk"].is_number_integer()) {
+            int głośność = zapisUstawień["Save"]["Ustawienia"]["dzwięk"].get<int>();
+            if (głośność >= 0 && głośność <= 100) {
+                musicVolume = głośność;
             }
         }
+        if (zapisUstawień.contains("Save") &&
+            zapisUstawień["Save"].contains("Ustawienia") &&
+            zapisUstawień["Save"]["Ustawienia"].contains("debugMode") &&
+            zapisUstawień["Save"]["Ustawienia"]["debugMode"].is_boolean()) {
+            bool debug = zapisUstawień["Save"]["Ustawienia"]["debugMode"].get<bool>();
+            CONST::debugMode = debug;
+        }
+    
     }
 
     BaseMenu& menu = menus.at(GameState::settings);
