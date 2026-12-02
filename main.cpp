@@ -24,6 +24,8 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameData.visualManager.menuVisualManager.LoadTekstury();
 
     gameData.gameplayManager.levelManager.wczytajStatyLevela();
+
+    gameData.musicManager.loadSounds();
 }
 
 

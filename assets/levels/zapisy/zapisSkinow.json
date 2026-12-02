@@ -1,0 +1,12 @@
+{
+    "Save": {
+        "Skiny": {
+            "cube": 1,
+            "ship": 0
+        },
+        "Ustawienia": {
+            "debugMode": false,
+            "dzwięk": 100
+        }
+    }
+}

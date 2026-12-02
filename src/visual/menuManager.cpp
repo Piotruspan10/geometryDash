@@ -216,6 +216,7 @@ void MenuManager::doMenuAction(MenuAction action){
             //upewnić się czy istniejie funkcja
             if (menu.buttons[menu.menuPos].onClick) {
                 menu.buttons[menu.menuPos].onClick();
+                gameplayManager.musicManager.playSound("click", musicVolume);
             }
             break;
         case MenuAction::up:

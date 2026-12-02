@@ -1,13 +1,20 @@
 #include "musicManager.h"
+#include <iostream>
 
 MusicManager::MusicManager() {
 }
 
 void MusicManager::loadSounds() {
+    if (!buffers["click"].loadFromFile("assets/sounds/buttonClick.wav")) {
+        std::cout << "Failed to load sound: assets/sounds/buttonClick.wav" << "\n";
+    }
 }
 
 void MusicManager::playSound(std::string name, int volume) {
-    if(buffers.find(name)==buffers.end()) return;
+    if(buffers.find(name)==buffers.end()){
+        std::cout<<"failed to play this: "<<name<<"\n";
+        return;
+    }
 
     sounds.emplace_back();
     sounds.back().setBuffer(buffers.at(name));
