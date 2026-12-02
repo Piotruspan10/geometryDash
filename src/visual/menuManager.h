@@ -11,6 +11,12 @@
 #pragma once
 
 
+struct Skiny{
+    int numerSkina;
+    std::string nazwaTrybu;
+};
+
+
 struct MenuButton{
     sf::Vector2f pos;
     sf::RectangleShape shape;
@@ -62,6 +68,8 @@ class MenuManager{
 
     //safely set the gamestate
     void setGameState(GameState stateT);
+
+    void updateSettings();
 
     //actions like up,down,left,right
     void menuMoveAction(MenuAction action);

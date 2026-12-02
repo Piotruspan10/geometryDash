@@ -3,7 +3,9 @@
 #include <vector>
 #include <cmath>
 #include <functional>
+#include <fstream>
 #include "../gameplay/nlohmann/json.hpp"
+#include <iostream>
 
 #include "../gameplay/gameplayManager.h"
 #include "../helper/commonValues.h"
@@ -129,12 +131,49 @@ void MenuManager::menuMoveAction(MenuAction action){
     }
 }
 
+void MenuManager::updateSettings(){
+
+    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinow.json");
+    nlohmann::json zapisgrafiki;
+    std::vector<Skiny> skin;
+    skin.resize(int(PlayerType::size));
+    if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
+        ZapisTxt >> zapisgrafiki;
+        if(zapisgrafiki.contains("Save")&&
+        zapisgrafiki["Save"].contains("Skiny")){
+            for(int i=0;i<int(PlayerType::size);i++){
+                PlayerType typ = PlayerType(i);
+                const std::string typeName = (typ == PlayerType::cube) ? "cube" : "ship";
+                if(zapisgrafiki["Save"]["Skiny"].contains(typeName)) skin[i].numerSkina = zapisgrafiki["Save"]["Skiny"][typeName], skin[i].nazwaTrybu = typeName;
+            }
+        }
+    }
+
+    nlohmann::json zapisUstawień;
+
+    zapisUstawień["Save"]["Ustawienia"] = nlohmann::json::object();
+    zapisUstawień["Save"]["Ustawienia"]["dzwięk"] = musicVolume;
+    zapisUstawień["Save"]["Ustawienia"]["debugMode"] = CONST::debugMode;
+    for(int i=0; i<int(PlayerType::size); i++) zapisUstawień["Save"]["Skiny"][skin[i].nazwaTrybu] = skin[i].numerSkina;
+
+    
+
+
+    std::ofstream LevelJson("assets/levels/zapisy/zapisSkinow.json");
+    if (LevelJson.is_open()) {
+                LevelJson << zapisUstawień.dump(4);
+                LevelJson.close();
+    }
+}
+
+
 void MenuManager::menuEscapeAction(){
     //w przypdaku mainMEnu wychodzi z gry w main.cpp
     switch (gameState)
     {
     case GameState::settings:
         setGameState(GameState::mainMenu);
+        updateSettings();
         areYouSure=false;
         break;
     case GameState::skinMenu:
@@ -220,15 +259,32 @@ void MenuManager::updateSkinMenu(){
     }
 
     #pragma region zapis skinów
+
+    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinow.json");
+    nlohmann::json zapisUstawień;
+    int głośność;
+    bool debug;
+    if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
+        ZapisTxt >> zapisUstawień;
+        if(zapisUstawień.contains("Save")&&
+        zapisUstawień["Save"].contains("Ustawienia")){
+            if(zapisUstawień["Save"]["Ustawienia"].contains("dzwięk")) głośność = zapisUstawień["Save"]["Ustawienia"]["dzwięk"];
+            if(zapisUstawień["Save"]["Ustawienia"].contains("debugMode")) debug = zapisUstawień["Save"]["Ustawienia"]["debugMode"];
+        }
+        
+    }
+
     nlohmann::json zapisSkinów;
 
-    zapisSkinów["Save"] = nlohmann::json::object();
+    zapisSkinów["Save"]["Skiny"] = nlohmann::json::object();
     for(int i=0;i<int(PlayerType::size);i++){
         PlayerType type = PlayerType(i);
         const std::string typeName = (type == PlayerType::cube) ? "cube" : "ship";
-        zapisSkinów["Save"][typeName] = playerTexturesIndex[type];
+        zapisSkinów["Save"]["Skiny"][typeName] = playerTexturesIndex[type];
     }
-    std::ofstream LevelJson("assets/levels/zapisy/zapisSkinów.json");
+    zapisSkinów["Save"]["Ustawienia"]["dzwięk"] = głośność; 
+    zapisSkinów["Save"]["Ustawienia"]["debugMode"] = debug; 
+    std::ofstream LevelJson("assets/levels/zapisy/zapisSkinow.json");
     if (LevelJson.is_open()) {
                 LevelJson << zapisSkinów.dump(4);
                 LevelJson.close();
@@ -258,7 +314,7 @@ void MenuManager::createMainMenu() {
 void MenuManager::createSkinMenu() {
 
     nlohmann::json zapisSkinów;
-    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinów.json");
+    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinow.json");
 
     if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
         ZapisTxt >> zapisSkinów;
@@ -268,9 +324,10 @@ void MenuManager::createSkinMenu() {
             std::string typeName = (typ == PlayerType::cube) ? "cube" : "ship";
 
             if (zapisSkinów.contains("Save") &&
-                zapisSkinów["Save"].contains(typeName) &&
-                zapisSkinów["Save"][typeName].is_number_integer()) {
-                int index = zapisSkinów["Save"][typeName].get<int>();
+                zapisSkinów["Save"].contains("Skiny") &&
+                zapisSkinów["Save"]["Skiny"].contains(typeName) &&
+                zapisSkinów["Save"]["Skiny"][typeName].is_number_integer()) {
+                int index = zapisSkinów["Save"]["Skiny"][typeName].get<int>();
                 if (index >= 0 && index < playerTexturesAmount[typ]) {
                     playerTexturesIndex[typ] = index;
                 }
@@ -306,6 +363,35 @@ void MenuManager::createLevelMenu() {
 }
 
 void MenuManager::createSettingsMenu() {
+
+    nlohmann::json zapisUstawień;
+    std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinow.json");
+
+    if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
+        ZapisTxt >> zapisUstawień;
+
+        for (int i = 0; i < int(PlayerType::size); ++i) {
+            PlayerType typ = PlayerType(i);
+
+            if (zapisUstawień.contains("Save") &&
+                zapisUstawień["Save"].contains("Ustawienia") &&
+                zapisUstawień["Save"]["Ustawienia"].contains("dzwięk") &&
+                zapisUstawień["Save"]["Ustawienia"]["dzwięk"].is_number_integer()) {
+                int głośność = zapisUstawień["Save"]["Ustawienia"]["dzwięk"].get<int>();
+                if (głośność >= 0 && głośność <= 100) {
+                    musicVolume = głośność;
+                }
+            }
+            if (zapisUstawień.contains("Save") &&
+                zapisUstawień["Save"].contains("Ustawienia") &&
+                zapisUstawień["Save"]["Ustawienia"].contains("debugMode") &&
+                zapisUstawień["Save"]["Ustawienia"]["debugMode"].is_boolean()) {
+                bool debug = zapisUstawień["Save"]["Ustawienia"]["debugMode"].get<bool>();
+                CONST::debugMode = debug;
+            }
+        }
+    }
+
     BaseMenu& menu = menus.at(GameState::settings);
     menu.buttons.clear();
 
@@ -328,6 +414,8 @@ void MenuManager::createSettingsMenu() {
             gameplayManager.levelManager.wczytajStatyLevela();
         }
     });
+
+    
 }
 
 void MenuManager::createPausesMenu() {
