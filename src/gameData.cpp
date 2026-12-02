@@ -7,10 +7,11 @@
 #include "gameplay/gameplayManager.h"
 #include "visual/visualManager.h"
 #include "helper/commonValues.h"
+#include "sound/musicManager.h"
 
 GameData::GameData(sf::RenderWindow& window)
-    : visualManager{gameplayManager,gameState,menuManager,window},
-    gameplayManager{gameState,window}{
+    : gameplayManager{gameState,window,musicManager},
+    visualManager{gameplayManager,gameState,menuManager,window}{
     
 }
 

@@ -11,6 +11,7 @@
 #include <cmath>
 
 #include "gameplay/gameplayManager.h"
+#include "sound/musicManager.h"
 #include "visual/visualManager.h"
 #include "visual/menuManager.h"
 #include "helper/commonValues.h"
@@ -19,7 +20,8 @@
 
 struct GameData{
     GameState gameState = GameState::mainMenu;
-    
+
+    MusicManager musicManager;
     GameplayManager gameplayManager;
     MenuManager menuManager{gameplayManager,gameState};
     VisualManager visualManager;

@@ -12,6 +12,7 @@
 
 #include "playerManager.h"
 #include "levelManager.h"
+#include "../sound/musicManager.h"
 
 #pragma once
 
@@ -20,6 +21,7 @@ class GameplayManager{
     public:
     PlayerManager playerManager;
     LevelManager levelManager;
+    MusicManager& musicManager;
 
     GameState& gamestate;
 
@@ -34,5 +36,5 @@ class GameplayManager{
 
     void startLevel(int index);
 
-    GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT);
+    GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT,MusicManager& musicManagerT);
 };

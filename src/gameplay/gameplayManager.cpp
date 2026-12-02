@@ -8,11 +8,13 @@
 #include "gameplayManager.h"
 #include "playerManager.h"
 #include "levelManager.h"
+#include "../sound/musicManager.h"
 #include "../helper/collision.h"
 
-GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT) :
-    gamestate(gamestateT),
-    levelManager(windowT){
+GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT,MusicManager& musicManagerT) :
+    levelManager(windowT),
+    musicManager(musicManagerT),
+    gamestate(gamestateT){
 
 }
 
