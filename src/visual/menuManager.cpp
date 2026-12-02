@@ -274,19 +274,19 @@ void MenuManager::updateSkinMenu(){
         
     }
 
-    nlohmann::json zapisSkinów;
-
-    zapisSkinów["Save"]["Skiny"] = nlohmann::json::object();
+    nlohmann::json zapisSkinow;
+    
+    zapisSkinow["Save"]["Skiny"] = nlohmann::json::object();
     for(int i=0;i<int(PlayerType::size);i++){
         PlayerType type = PlayerType(i);
         const std::string typeName = (type == PlayerType::cube) ? "cube" : "ship";
-        zapisSkinów["Save"]["Skiny"][typeName] = playerTexturesIndex[type];
+        zapisSkinow["Save"]["Skiny"][typeName] = playerTexturesIndex[type];
     }
-    zapisSkinów["Save"]["Ustawienia"]["dzwięk"] = głośność; 
-    zapisSkinów["Save"]["Ustawienia"]["debugMode"] = debug; 
+    zapisSkinow["Save"]["Ustawienia"]["dzwięk"] = głośność; 
+    zapisSkinow["Save"]["Ustawienia"]["debugMode"] = debug; 
     std::ofstream LevelJson("assets/levels/zapisy/zapisSkinow.json");
     if (LevelJson.is_open()) {
-                LevelJson << zapisSkinów.dump(4);
+                LevelJson << zapisSkinow.dump(4);
                 LevelJson.close();
     }
 
@@ -313,21 +313,21 @@ void MenuManager::createMainMenu() {
 
 void MenuManager::createSkinMenu() {
 
-    nlohmann::json zapisSkinów;
+    nlohmann::json zapisSkinow;
     std::ifstream ZapisTxt("assets/levels/zapisy/zapisSkinow.json");
 
     if (ZapisTxt.peek() != std::ifstream::traits_type::eof()) {
-        ZapisTxt >> zapisSkinów;
+        ZapisTxt >> zapisSkinow;
 
         for (int i = 0; i < int(PlayerType::size); ++i) {
             PlayerType typ = PlayerType(i);
             std::string typeName = (typ == PlayerType::cube) ? "cube" : "ship";
 
-            if (zapisSkinów.contains("Save") &&
-                zapisSkinów["Save"].contains("Skiny") &&
-                zapisSkinów["Save"]["Skiny"].contains(typeName) &&
-                zapisSkinów["Save"]["Skiny"][typeName].is_number_integer()) {
-                int index = zapisSkinów["Save"]["Skiny"][typeName].get<int>();
+            if (zapisSkinow.contains("Save") &&
+                zapisSkinow["Save"].contains("Skiny") &&
+                zapisSkinow["Save"]["Skiny"].contains(typeName) &&
+                zapisSkinow["Save"]["Skiny"][typeName].is_number_integer()) {
+                int index = zapisSkinow["Save"]["Skiny"][typeName].get<int>();
                 if (index >= 0 && index < playerTexturesAmount[typ]) {
                     playerTexturesIndex[typ] = index;
                 }
