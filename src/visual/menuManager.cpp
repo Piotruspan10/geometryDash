@@ -34,6 +34,7 @@ void BaseMenu::addButton(const sf::Vector2f& posT, const sf::Vector2f& sizeT, co
 MenuManager::MenuManager(GameplayManager& gameplayManagerT,GameState& gameStateT)
         : gameplayManager(gameplayManagerT),
             gameState(gameStateT),
+            musicVolume(gameplayManagerT.musicManager.musicVolume),
             menus{
                 {GameState::mainMenu, {}},
                 {GameState::skinMenu, {}},
@@ -184,9 +185,11 @@ void MenuManager::menuEscapeAction(){
         break;
     case GameState::gameplay:
         setGameState(GameState::paused);
+        gameplayManager.musicManager.pauseBackgroundMusic();
         break;
     case GameState::paused:
         setGameState(GameState::gameplay);
+        gameplayManager.musicManager.backgroundMusic.play();
         break;
     }
 }
@@ -215,8 +218,13 @@ void MenuManager::doMenuAction(MenuAction action){
         case MenuAction::click:
             //upewnić się czy istniejie funkcja
             if (menu.buttons[menu.menuPos].onClick) {
+                if(gameState == GameState::levelSelect){
+                    gameplayManager.musicManager.playSound("enter", musicVolume);
+                }
+                else{
+                    gameplayManager.musicManager.playSound("click", musicVolume);
+                }
                 menu.buttons[menu.menuPos].onClick();
-                gameplayManager.musicManager.playSound("click", musicVolume);
             }
             break;
         case MenuAction::up:
@@ -359,6 +367,13 @@ void MenuManager::createLevelMenu() {
     for(int i=0;i<gameplayManager.levelManager.levelFiles.size();i++){
         menu.addButton({640,float(100+150*i)},{680,100}, [this, i]() {
             gameplayManager.startLevel(i);
+            gameplayManager.musicManager.backgroundMusic.stop();
+            if(gameplayManager.levelManager.levelFiles[i].second == "1"){
+                gameplayManager.musicManager.startBackgroundMusic("assets/sounds/StereoMadness.mp3",gameplayManager.musicManager.musicVolume);
+            }
+            else{
+                gameplayManager.musicManager.startBackgroundMusic("assets/sounds/practiceMusic.mp3",gameplayManager.musicManager.musicVolume);
+            }
         });
     }
 }
@@ -396,6 +411,7 @@ void MenuManager::createSettingsMenu() {
     for(int i=0;i<11;i++){
         menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 50*i - 136,CONST::windowSizeY/2.f - 180.f),sf::Vector2f(48,48),[this, i]() {
             musicVolume = 10 * i;
+            gameplayManager.musicManager.backgroundMusic.setVolume(musicVolume);
         });
     }
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f+20.f,CONST::windowSizeY/2.f),sf::Vector2f(128,64),[this]() {
@@ -422,18 +438,23 @@ void MenuManager::createPausesMenu() {
 
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f,CONST::windowSizeY/2.f + 150.f),sf::Vector2f(196,196),[this]() {
         setGameState(GameState::gameplay);
+        gameplayManager.musicManager.backgroundMusic.play();
     });
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f - 300,CONST::windowSizeY/2.f + 150.f),sf::Vector2f(128,128),[this]() {
         gameplayManager.levelManager.zapiszStatyLevela();
         gameplayManager.levelManager.resetLevel();
         gameplayManager.playerManager.reset();
         setGameState(GameState::gameplay);
+        gameplayManager.musicManager.backgroundMusic.stop();
+        gameplayManager.musicManager.backgroundMusic.play();
     });
     menu.addButton(sf::Vector2f(CONST::windowSizeX/2.f + 300,CONST::windowSizeY/2.f + 150.f),sf::Vector2f(128,128),[this]() {
         gameplayManager.levelManager.zapiszStatyLevela();
         gameplayManager.levelManager.resetLevel();
         gameplayManager.playerManager.reset();
         setGameState(GameState::levelSelect);
+        gameplayManager.musicManager.backgroundMusic.stop();
+        gameplayManager.musicManager.startBackgroundMusic("assets/sounds/menuScreen.mp3",musicVolume);
     });
 }
 

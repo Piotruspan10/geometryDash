@@ -26,6 +26,7 @@ void setup(MainGameElements& gameElements, GameData& gameData){
     gameData.gameplayManager.levelManager.wczytajStatyLevela();
 
     gameData.musicManager.loadSounds();
+    gameData.musicManager.startBackgroundMusic("assets/sounds/menuScreen.mp3",gameData.menuManager.musicVolume);
 }
 
 
@@ -123,6 +124,8 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
         }
         gameData.gameplayManager.update(dt);
     }
+
+    gameData.musicManager.cleanUpSounds();
 }
 
 void render(MainGameElements& gameElements, GameData& gameData, float dt){

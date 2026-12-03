@@ -94,6 +94,8 @@ void GameplayManager::update(float dt){
         levelManager.zapiszStatyLevela();
         playerManager.reset();
         levelManager.resetLevel();
+        musicManager.backgroundMusic.stop();
+        musicManager.backgroundMusic.play();
     }
 
     if(!levelManager.levelEnded){
@@ -108,6 +110,9 @@ void GameplayManager::update(float dt){
         playerManager.reset();
         levelManager.resetLevel();
         levelManager.window.setView(makeLogicalView(levelManager.window.getSize()));
+
+        musicManager.backgroundMusic.stop();
+        musicManager.startBackgroundMusic("assets/sounds/menuScreen.mp3",musicManager.musicVolume);
     }
 }
 

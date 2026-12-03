@@ -9,6 +9,7 @@ public:
     MusicManager();
 
     sf::Music backgroundMusic;
+    int musicVolume = 50;
     std::unordered_map<std::string, sf::SoundBuffer> buffers;
     std::vector<sf::Sound> sounds;
 

@@ -55,7 +55,7 @@ class MenuManager{
     GameplayManager& gameplayManager;
     GameState& gameState;
 
-    int musicVolume = 50;
+    int& musicVolume;
     bool areYouSure=false;
 
     //all the actual menus

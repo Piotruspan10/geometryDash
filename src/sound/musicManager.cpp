@@ -8,6 +8,9 @@ void MusicManager::loadSounds() {
     if (!buffers["click"].loadFromFile("assets/sounds/buttonClick.wav")) {
         std::cout << "Failed to load sound: assets/sounds/buttonClick.wav" << "\n";
     }
+    if (!buffers["enter"].loadFromFile("assets/sounds/enterLevel.mp3")) {
+        std::cout << "Failed to load sound: assets/sounds/buttonClick.wav" << "\n";
+    }
 }
 
 void MusicManager::playSound(std::string name, int volume) {
