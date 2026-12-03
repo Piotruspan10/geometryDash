@@ -2,23 +2,23 @@
     "saves": {
         "level1": {
             "monety": [
-                true,
-                true,
+                false,
+                false,
                 false
             ],
-            "nazwa": "MindGoblin",
-            "procent": 100,
-            "tag": "1"
+            "nazwa": "test Sandbox",
+            "procent": 0,
+            "tag": "2"
         },
         "level2": {
             "monety": [
-                true,
-                true,
+                false,
+                false,
                 false
             ],
-            "nazwa": "DoTestów",
-            "procent": 100,
-            "tag": "2"
+            "nazwa": "Stereo Anger",
+            "procent": 0,
+            "tag": "1"
         }
     }
 }
