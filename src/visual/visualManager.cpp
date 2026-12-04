@@ -123,6 +123,15 @@ void GameVisualManager::drawLevelObjects(){
         };
         sprite.setPosition(o->hitbox.getTransform().transformPoint(textureCenter));
         sprite.setRotation(o->hitbox.getRotation());
+
+        //specjalnie dla monet
+        if(o->type==ObjectType::coin){
+            auto& coin = static_cast<Coin&>(*o);
+            if (coin.znaleziona==true) {
+                sprite.setColor(sf::Color(150,150,150,150));
+            }
+        }
+
         window.draw(sprite);
     }
 }

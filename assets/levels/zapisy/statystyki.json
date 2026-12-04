@@ -12,9 +12,9 @@
         },
         "level2": {
             "monety": [
-                false,
                 true,
-                false
+                true,
+                true
             ],
             "nazwa": "Test Sandbox",
             "procent": 100,
