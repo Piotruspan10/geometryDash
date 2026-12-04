@@ -18,7 +18,7 @@ GameplayManager::GameplayManager(GameState& gamestateT,sf::RenderWindow& windowT
 
 }
 
-void GameplayManager::updateCameraY(){
+void GameplayManager::updateCameraY(float targetY, float levelTop, float levelBottom){
     sf::View view = levelManager.window.getView();
     const sf::Vector2f viewSize = view.getSize();
     const float halfViewHeight = viewSize.y / 2.f;
@@ -28,18 +28,18 @@ void GameplayManager::updateCameraY(){
     float cameraY = view.getCenter().y;
 
     //Keep the camera still until the player reaches the vertical dead-zone edge.
-    if(playerManager.pos.y < viewTop + boundary){
-        cameraY = playerManager.pos.y + halfViewHeight - boundary;
+    if(targetY < viewTop + boundary){
+        cameraY = targetY + halfViewHeight - boundary;
     }
-    else if(playerManager.pos.y > viewBottom - boundary){
-        cameraY = playerManager.pos.y - halfViewHeight + boundary;
+    else if(targetY > viewBottom - boundary){
+        cameraY = targetY - halfViewHeight + boundary;
     }
 
     //Clamp the view to the level, or center it if the level is shorter than the view.
-    const float minCameraY = levelManager.levelTop + halfViewHeight;
-    const float maxCameraY = levelManager.levelBottom - halfViewHeight;
-    if(levelManager.levelBottom - levelManager.levelTop <= viewSize.y){
-        cameraY = (levelManager.levelTop + levelManager.levelBottom) / 2.f;
+    const float minCameraY = levelTop + halfViewHeight;
+    const float maxCameraY = levelBottom - halfViewHeight;
+    if(levelBottom - levelTop <= viewSize.y){
+        cameraY = (levelTop + levelBottom) / 2.f;
     }
     else if(cameraY < minCameraY){
         cameraY = minCameraY;
@@ -102,7 +102,7 @@ void GameplayManager::update(float dt){
         levelManager.updateLevel(dt);
         checkInteractibleObjects();
         playerManager.update(dt, levelManager.objects);
-        updateCameraY();
+        updateCameraY(playerManager.pos.y, levelManager.levelTop, levelManager.levelBottom);
     }
     else{
         levelManager.zapiszStatyLevela();

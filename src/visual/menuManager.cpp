@@ -182,6 +182,7 @@ void MenuManager::menuEscapeAction(){
         break;
     case GameState::levelSelect:
         setGameState(GameState::mainMenu);
+        gameplayManager.levelManager.window.setView(gameplayManager.levelManager.window.getDefaultView());
         break;
     case GameState::gameplay:
         setGameState(GameState::paused);
@@ -374,6 +375,7 @@ void MenuManager::createLevelMenu() {
             else{
                 gameplayManager.musicManager.startBackgroundMusic("assets/sounds/practiceMusic.mp3",gameplayManager.musicManager.musicVolume);
             }
+            gameplayManager.levelManager.window.setView(gameplayManager.levelManager.window.getDefaultView());
         });
     }
 }

@@ -3,12 +3,18 @@
         "level1": {
             "monety": [
                 false,
-                false,
+                true,
                 false
             ],
+<<<<<<< HEAD
             "nazwa": "Stereo Anger",
             "procent": 0,
             "tag": "1"
+=======
+            "nazwa": "Temp",
+            "procent": 100,
+            "tag": "2"
+>>>>>>> 6bece4a3f37e6825dc9e30f0eb9f608565e3107f
         },
         "level2": {
             "monety": [

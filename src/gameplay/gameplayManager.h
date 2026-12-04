@@ -27,7 +27,7 @@ class GameplayManager{
 
     const float cameraBoundry = levelManager.tileSize.y * 3.f;
 
-    void updateCameraY();
+    void updateCameraY(float targetY, float levelTop, float levelBottom);
 
     //check all interactible objects for their effects
     void checkInteractibleObjects();
