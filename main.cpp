@@ -124,6 +124,9 @@ void update(MainGameElements& gameElements, GameData& gameData, float dt){
         }
         gameData.gameplayManager.update(dt);
     }
+    else if(gameData.gameState == GameState::levelSelect){
+        gameData.gameplayManager.updateCameraY(gameData.menuManager.menus[GameState::levelSelect].buttons[gameData.menuManager.menus[GameState::levelSelect].menuPos].pos.y,0,1000000);
+    }
 
     gameData.musicManager.cleanUpSounds();
 }

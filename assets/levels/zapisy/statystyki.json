@@ -3,11 +3,11 @@
         "level1": {
             "monety": [
                 false,
-                false,
+                true,
                 false
             ],
-            "nazwa": "test Sandbox",
-            "procent": 0,
+            "nazwa": "Temp",
+            "procent": 100,
             "tag": "2"
         },
         "level2": {
