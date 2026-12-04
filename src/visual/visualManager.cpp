@@ -469,6 +469,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
         }
         window.draw(menu.buttons[i].shape);
 
+        //text na guzikach
         sf::Text buttonText;
         buttonText.setFont(font);
         buttonText.setFillColor(sf::Color::Black);
@@ -483,6 +484,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
         buttonText.setString("Level completion: " + std::to_string(gameplayManager.levelManager.zapisyPoziomów[id].procentPrzejścia) + "%");
         window.draw(buttonText);
 
+        //monety
         sf::Sprite coins;
         coins.setScale(1,1);
         for(int j=0;j<gameplayManager.levelManager.zapisyPoziomów[id].monety.size();j++){
@@ -492,7 +494,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
             else{
                 coins.setTexture(textures.noCoin);
             }
-            coins.setPosition(sf::Vector2f(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(600-(gameplayManager.levelManager.zapisyPoziomów[id].monety.size()-j-1)*32.f,50)));
+            coins.setPosition(sf::Vector2f(menu.buttons[i].pos-menu.buttons[i].shape.getSize()/2.f + sf::Vector2f(600-(gameplayManager.levelManager.zapisyPoziomów[id].monety.size()-j-1)*64.f,20)));
             window.draw(coins);
         }
     }
