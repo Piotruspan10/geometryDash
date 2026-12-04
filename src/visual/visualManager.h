@@ -47,6 +47,8 @@ public:
 struct MenuTextures {
     sf::Texture coin;
     sf::Texture noCoin;
+
+    sf::Texture background;
 };
 
 //ogarnia menu
@@ -64,6 +66,10 @@ public:
     MenuVisualManager(GameTextures& gameTexturesT,GameplayManager& gameplayManagerT,MenuManager& menuManagerT, sf::RenderWindow& windowT, GameState& gameStateT);
 
     void LoadTekstury();
+
+    float backgroundOffset = 0.f;
+    void drawBackground(float dt, float speed);
+    void resetBackground();
 
     void drawMenus();
 

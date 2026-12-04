@@ -137,23 +137,28 @@ void render(MainGameElements& gameElements, GameData& gameData, float dt){
     sf::View gameplayView = gameElements.window.getView();
     gameElements.window.setView(makeLogicalView(gameElements.window.getSize()));
 
-    sf::RectangleShape background(sf::Vector2f(CONST::windowSizeX,CONST::windowSizeY));
-    background.setPosition(sf::Vector2f(0,0));
-    background.setFillColor(sf::Color(50,50,150));
-    gameElements.window.draw(background);
+    //jakieś ui
 
     gameElements.window.setView(gameplayView);
 
     if(gameData.gameState == GameState::gameplay){
+        if(gameData.gameplayManager.levelManager.pojawionaKolumna==gameData.gameplayManager.levelManager.LevelTemplate.size()){
+            gameData.visualManager.menuVisualManager.drawBackground(dt,0);
+        }
+        else{
+            gameData.visualManager.menuVisualManager.drawBackground(dt,gameData.gameplayManager.levelManager.levelSpeed*0.2f);
+        }
         gameData.visualManager.gameVisualManager.drawLevelObjects();
         gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
     }
     else if(gameData.gameState == GameState::paused){
+        gameData.visualManager.menuVisualManager.drawBackground(dt,0);
         gameData.visualManager.gameVisualManager.drawLevelObjects();
         gameData.visualManager.gameVisualManager.drawPlayer(dt, gameData.visualManager.gameVisualManager.texturesRotation);
         gameData.visualManager.menuVisualManager.drawMenus();
     }
     else{
+        gameData.visualManager.menuVisualManager.drawBackground(dt,50);
         gameData.visualManager.menuVisualManager.drawMenus();
     }
     //

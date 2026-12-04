@@ -204,6 +204,38 @@ void MenuVisualManager::LoadTekstury(){
     if(textures.noCoin.loadFromFile("assets/textures/objects/portalCube.png")==false){
         window.close();
     }
+    if(textures.background.loadFromFile("assets/textures/UI/background.png")==false){
+        window.close();
+    }
+    else {
+        textures.background.setRepeated(true);
+    }
+}
+
+void MenuVisualManager::drawBackground(float dt, float speed){
+    const sf::View view = window.getView();
+    const sf::Vector2f size = view.getSize();
+    const sf::Vector2f center = view.getCenter();
+
+    backgroundOffset = std::fmod(
+        backgroundOffset + speed * dt,
+        static_cast<float>(textures.background.getSize().x)
+    );
+
+    sf::RectangleShape background(size);
+    background.setTexture(&textures.background);
+    background.setTextureRect(sf::IntRect(
+        static_cast<int>(backgroundOffset),
+        static_cast<int>(center.y*0.1),
+        static_cast<int>(textures.background.getSize().x*2.f),
+        static_cast<int>(textures.background.getSize().y*2.f)
+    ));
+    background.setPosition(center.x - size.x / 2.f, center.y - size.y / 2.f);
+    window.draw(background);
+}
+
+void MenuVisualManager::resetBackground(){
+    backgroundOffset=0;
 }
 
 void MenuVisualManager::drawMenus(){
