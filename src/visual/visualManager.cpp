@@ -73,6 +73,9 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::platform].loadFromFile("assets/textures/objects/polKloc.png")==false){
         window.close();
     }
+    if(textures.objectTextures[ObjectType::coin].loadFromFile("assets/textures/objects/coin.png")==false){
+        window.close();
+    }
 }
 
 
@@ -201,10 +204,10 @@ MenuVisualManager::MenuVisualManager(GameTextures& gameTexturesT,GameplayManager
 }
 
 void MenuVisualManager::LoadTekstury(){
-    if(textures.coin.loadFromFile("assets/textures/objects/portalShip.png")==false){
+    if(textures.coin.loadFromFile("assets/textures/objects/coin.png")==false){
         window.close();
     }
-    if(textures.noCoin.loadFromFile("assets/textures/objects/portalCube.png")==false){
+    if(textures.noCoin.loadFromFile("assets/textures/objects/coin2.png")==false){
         window.close();
     }
     if(textures.background.loadFromFile("assets/textures/UI/background.png")==false){

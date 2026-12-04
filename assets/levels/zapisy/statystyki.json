@@ -1,15 +1,14 @@
-<<<<<<< HEAD
 {
     "saves": {
         "level1": {
             "monety": [
-                true,
-                true,
+                false,
+                false,
                 false
             ],
-            "nazwa": "Test Sandbox",
-            "procent": 100,
-            "tag": "2"
+            "nazwa": "Stereo Anger",
+            "procent": 0,
+            "tag": "1"
         },
         "level2": {
             "monety": [
@@ -17,11 +16,9 @@
                 false,
                 false
             ],
-            "nazwa": "Stereo Anger",
-            "procent": 13,
-            "tag": "1"
+            "nazwa": "Test Sandbox",
+            "procent": 0,
+            "tag": "2"
         }
     }
 }
-=======
->>>>>>> 839a595004f25fff7bcbd93c42ad085794d24b4c
