@@ -70,6 +70,9 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::orbYellow].loadFromFile("assets/textures/objects/orb.png")==false){
         window.close();
     }
+    if(textures.objectTextures[ObjectType::platform].loadFromFile("assets/textures/objects/polKloc.png")==false){
+        window.close();
+    }
 }
 
 
