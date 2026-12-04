@@ -6,9 +6,9 @@
                 false,
                 false
             ],
-            "nazwa": "test Sandbox",
+            "nazwa": "Stereo Anger",
             "procent": 0,
-            "tag": "2"
+            "tag": "1"
         },
         "level2": {
             "monety": [
@@ -16,9 +16,9 @@
                 false,
                 false
             ],
-            "nazwa": "Stereo Anger",
+            "nazwa": "Test Sandbox",
             "procent": 0,
-            "tag": "1"
+            "tag": "2"
         }
     }
 }
