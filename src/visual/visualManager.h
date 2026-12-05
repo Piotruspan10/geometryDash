@@ -49,6 +49,7 @@ struct MenuTextures {
     sf::Texture noCoin;
 
     sf::Texture background;
+    sf::Texture buttonBox;
 };
 
 //ogarnia menu
@@ -78,6 +79,8 @@ public:
     void drawSkinMenu(BaseMenu& menu);
     void drawLevelMenu(BaseMenu& menu);
     void drawPauseMenu(BaseMenu& menu);
+
+    void drawButtonBox(const sf::RectangleShape& button, bool highlight);
 };
 
 //skleja oba visual managery w kupę

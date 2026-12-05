@@ -225,6 +225,9 @@ void MenuVisualManager::LoadTekstury(){
     else {
         textures.background.setRepeated(true);
     }
+    if(textures.buttonBox.loadFromFile("assets/textures/UI/buttonBox.png")==false){
+        window.close();
+    }
 }
 
 void MenuVisualManager::drawBackground(float dt, float speed){
@@ -592,6 +595,88 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     window.draw(percentText);
 
     window.setView(gameplayView);
+}
+
+void MenuVisualManager::drawButtonBox(const sf::RectangleShape& button, bool highlight){
+    const sf::Vector2f topLeft = button.getPosition() - button.getOrigin();
+    const sf::Vector2f size = button.getSize();
+    sf::Texture& buttonTexture = textures.buttonBox;
+    const sf::Vector2u textureSize = buttonTexture.getSize();
+
+    const float cornerTextureSize = 16;
+    //check if texture is good
+    if (textureSize.x <= cornerTextureSize*2 || textureSize.y <= cornerTextureSize*2) {
+        window.draw(button);
+        return;
+    }
+
+    const float cornerSize=16;
+    sf::Sprite bSprite;
+    bSprite.setTexture(buttonTexture);
+
+    //check if button isnt too small
+    if(size.x<cornerSize*2 || size.y<cornerSize*2){
+        window.draw(button);
+        return;
+    }
+
+    //----CORNERS----
+    bSprite.setScale(cornerSize/cornerTextureSize,cornerSize/cornerTextureSize);
+
+    //top left
+    bSprite.setTextureRect(sf::IntRect(0,0,cornerSize,cornerSize));
+    bSprite.setPosition(topLeft);
+    window.draw(bSprite);
+
+    //top right
+    bSprite.setTextureRect(sf::IntRect(textureSize.x-cornerTextureSize,0,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+size.x-cornerSize,topLeft.y));
+    window.draw(bSprite);
+
+    //bottom left
+    bSprite.setTextureRect(sf::IntRect(0,textureSize.y-cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x,topLeft.y+size.y-cornerSize));
+    window.draw(bSprite);
+
+    //bottom right
+    bSprite.setTextureRect(sf::IntRect(textureSize.x-cornerTextureSize,textureSize.y-cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+size.x-cornerSize,topLeft.y+size.y-cornerSize));
+    window.draw(bSprite);
+
+    //----SIDES----
+
+    //-horizontal-
+    bSprite.setScale((size.x-cornerSize*2)/(textureSize.x-cornerTextureSize*2),cornerSize/(textureSize.y-cornerTextureSize*2));
+
+    //top 
+    bSprite.setTextureRect(sf::IntRect(cornerTextureSize,0,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+cornerSize,topLeft.y));
+    window.draw(bSprite);
+
+    //bottom
+    bSprite.setTextureRect(sf::IntRect(cornerTextureSize,textureSize.y-cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+cornerSize,topLeft.y+size.y-cornerSize));
+    window.draw(bSprite);
+
+
+    //-vertical-
+    bSprite.setScale(cornerSize/(textureSize.x-cornerTextureSize*2),(size.y-cornerSize*2)/(textureSize.x-cornerTextureSize*2));
+
+    //left
+    bSprite.setTextureRect(sf::IntRect(0,cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x,topLeft.y+cornerSize));
+    window.draw(bSprite);
+
+    //right
+    bSprite.setTextureRect(sf::IntRect(textureSize.x-cornerTextureSize,cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+size.x-cornerSize,cornerSize));
+    window.draw(bSprite);
+
+    //--MIDDLE--
+    bSprite.setScale((size.x-cornerSize*2)/(textureSize.x-cornerTextureSize*2),(size.x-cornerSize*2)/(textureSize.y-cornerTextureSize*2));
+    bSprite.setTextureRect(sf::IntRect(cornerTextureSize,cornerTextureSize,cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(cornerSize,cornerSize));
+    window.draw(bSprite);
 }
 
 VisualManager::VisualManager(GameplayManager& gameplayManagerT,GameState& gameStateT, MenuManager& menuManagerT, sf::RenderWindow& windowT)
