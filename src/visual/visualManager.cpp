@@ -228,6 +228,9 @@ void MenuVisualManager::LoadTekstury(){
     if(textures.buttonBox.loadFromFile("assets/textures/UI/buttonBox.png")==false){
         window.close();
     }
+    if(textures.buttonBoxHighlight.loadFromFile("assets/textures/UI/buttonBoxHighlight.png")==false){
+        window.close();
+    }
 }
 
 void MenuVisualManager::drawBackground(float dt, float speed){
@@ -279,13 +282,7 @@ void MenuVisualManager::drawMenus(){
         break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
-            if(menu.menuPos==i){
-                menu.buttons[i].shape.setFillColor(sf::Color::Green);
-            }
-            else{
-                menu.buttons[i].shape.setFillColor(sf::Color::White);
-            }
-            window.draw(menu.buttons[i].shape);
+            drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color::White);
         }
         break;
     }
@@ -306,35 +303,18 @@ void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
         shape.setOrigin(menu.buttons[i].shape.getOrigin());
 
         if(menuManager.musicVolume/10>=i){
-            if(menu.menuPos==i){
-                shape.setFillColor(sf::Color(100,255,255));
-            }
-            else{
-                shape.setFillColor(sf::Color::Blue);
-            }
+            drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color(100,255,255));
         }
         else{
-            if(menu.menuPos==i){
-                shape.setFillColor(sf::Color(100,255,255));
-            }
-            else{
-                shape.setFillColor(sf::Color::White);
-            }
+            drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color::White);
         }
-        window.draw(shape);
 
         text.setPosition(menu.buttons[i].shape.getPosition()+sf::Vector2f(-16,-12));
         text.setString(std::to_string(i*10) + "%");
         window.draw(text);
     }
 
-    if(menu.menuPos==11){
-        menu.buttons[11].shape.setFillColor(sf::Color::Green);
-    }
-    else{
-        menu.buttons[11].shape.setFillColor(sf::Color::White);
-    }
-    window.draw(menu.buttons[11].shape);
+    drawButtonBox(menu.buttons[11].shape,menu.menuPos == 11,sf::Color::White);
 
     text.setCharacterSize(20);
     text.setPosition(menu.buttons[11].shape.getPosition()+sf::Vector2f(-16,-12));
@@ -343,15 +323,12 @@ void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
     window.draw(text);
 
     if(menuManager.areYouSure){
-        menu.buttons[12].shape.setFillColor(sf::Color::Red);
-    }
-    else if(menu.menuPos==12){
-        menu.buttons[12].shape.setFillColor(sf::Color::Green);
+        drawButtonBox(menu.buttons[12].shape,menu.menuPos==12,sf::Color::Red);
     }
     else{
-        menu.buttons[12].shape.setFillColor(sf::Color::White);
+        drawButtonBox(menu.buttons[12].shape,menu.menuPos==12,sf::Color::White);
     }
-    window.draw(menu.buttons[12].shape);
+    
 
     text.setCharacterSize(30);
     text.setPosition(sf::Vector2f(250,menu.buttons[0].shape.getPosition().y-14.f));
@@ -473,13 +450,7 @@ void MenuVisualManager::drawLevelMenu(BaseMenu& menu){
         }
 
         //draw base button TEMP
-        if(menu.menuPos==i){
-            menu.buttons[i].shape.setFillColor(sf::Color::Green);
-        }
-        else{
-            menu.buttons[i].shape.setFillColor(sf::Color::White);
-        }
-        window.draw(menu.buttons[i].shape);
+        drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color::White);
 
         //text na guzikach
         sf::Text buttonText;
@@ -525,7 +496,7 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     sf::RectangleShape pauseBackground(sf::Vector2f(800,200));
     pauseBackground.setOrigin(pauseBackground.getSize()/2.f);
     pauseBackground.setPosition(sf::Vector2f(CONST::windowSizeX/2.f,270));
-    window.draw(pauseBackground);
+    drawButtonBox(pauseBackground,false,sf::Color::White);
 
     int id=-1;
     for(int j=0;j<gameplayManager.levelManager.zapisyPoziomów.size();j++){
@@ -574,13 +545,7 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     }
 
     for(int i=0;i<menu.buttons.size();i++){
-        if(menu.menuPos==i){
-            menu.buttons[i].shape.setFillColor(sf::Color::Green);
-        }
-        else{
-            menu.buttons[i].shape.setFillColor(sf::Color::White);
-        }
-        window.draw(menu.buttons[i].shape);
+        drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color::White);
     }
 
     sf::Text percentText;
@@ -597,15 +562,22 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     window.setView(gameplayView);
 }
 
-void MenuVisualManager::drawButtonBox(const sf::RectangleShape& button, bool highlight){
+void MenuVisualManager::drawButtonBox(sf::RectangleShape button, bool highlight, const sf::Color& color){
     const sf::Vector2f topLeft = button.getPosition() - button.getOrigin();
     const sf::Vector2f size = button.getSize();
-    sf::Texture& buttonTexture = textures.buttonBox;
+
+    sf::Texture& buttonTexture = highlight ? textures.buttonBoxHighlight : textures.buttonBox;
     const sf::Vector2u textureSize = buttonTexture.getSize();
 
     const float cornerTextureSize = 16;
     //check if texture is good
     if (textureSize.x <= cornerTextureSize*2 || textureSize.y <= cornerTextureSize*2) {
+        if(highlight){
+            button.setFillColor(sf::Color::Green);
+        }
+        else{
+            button.setFillColor(sf::Color::White);
+        }
         window.draw(button);
         return;
     }
@@ -613,9 +585,16 @@ void MenuVisualManager::drawButtonBox(const sf::RectangleShape& button, bool hig
     const float cornerSize=16;
     sf::Sprite bSprite;
     bSprite.setTexture(buttonTexture);
+    bSprite.setColor(color);
 
     //check if button isnt too small
     if(size.x<cornerSize*2 || size.y<cornerSize*2){
+        if(highlight){
+            button.setFillColor(sf::Color::Green);
+        }
+        else{
+            button.setFillColor(sf::Color::White);
+        }
         window.draw(button);
         return;
     }
@@ -669,13 +648,13 @@ void MenuVisualManager::drawButtonBox(const sf::RectangleShape& button, bool hig
 
     //right
     bSprite.setTextureRect(sf::IntRect(textureSize.x-cornerTextureSize,cornerTextureSize,cornerSize,cornerSize));
-    bSprite.setPosition(sf::Vector2f(topLeft.x+size.x-cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x+size.x-cornerSize,topLeft.y + cornerSize));
     window.draw(bSprite);
 
     //--MIDDLE--
-    bSprite.setScale((size.x-cornerSize*2)/(textureSize.x-cornerTextureSize*2),(size.x-cornerSize*2)/(textureSize.y-cornerTextureSize*2));
+    bSprite.setScale((size.x-cornerSize*2)/(textureSize.x-cornerTextureSize*2),(size.y-cornerSize*2)/(textureSize.y-cornerTextureSize*2));
     bSprite.setTextureRect(sf::IntRect(cornerTextureSize,cornerTextureSize,cornerSize,cornerSize));
-    bSprite.setPosition(sf::Vector2f(cornerSize,cornerSize));
+    bSprite.setPosition(sf::Vector2f(topLeft.x + cornerSize,topLeft.y + cornerSize));
     window.draw(bSprite);
 }
 

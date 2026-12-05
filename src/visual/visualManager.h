@@ -50,6 +50,7 @@ struct MenuTextures {
 
     sf::Texture background;
     sf::Texture buttonBox;
+    sf::Texture buttonBoxHighlight;
 };
 
 //ogarnia menu
@@ -80,7 +81,7 @@ public:
     void drawLevelMenu(BaseMenu& menu);
     void drawPauseMenu(BaseMenu& menu);
 
-    void drawButtonBox(const sf::RectangleShape& button, bool highlight);
+    void drawButtonBox(sf::RectangleShape button, bool highlight, const sf::Color& color);
 };
 
 //skleja oba visual managery w kupę
