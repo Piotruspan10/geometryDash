@@ -55,7 +55,7 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::block].loadFromFile("assets/textures/objects/block.png")==false){
         window.close();
     }
-    if(textures.objectTextures[ObjectType::spike].loadFromFile("assets/textures/objects/spike.png")==false){
+    if(textures.objectTextures[ObjectType::spike].loadFromFile("assets/textures/objects/spike4.png")==false){
         window.close();
     }
     if(textures.objectTextures[ObjectType::shortSpike].loadFromFile("assets/textures/objects/shortSpike.png")==false){
