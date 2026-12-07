@@ -126,13 +126,17 @@ CubePortal::CubePortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     type=ObjectType::portalCube;
 
     //create hitbox
-    makeIntoBox({tileSize.x,tileSize.y*3.f},hitbox);
+    hitbox.setPointCount(4);
+    hitbox.setPoint(0,{0,-tileSize.y});
+    hitbox.setPoint(1,{tileSize.x,-tileSize.y});
+    hitbox.setPoint(2,{tileSize.x,tileSize.y*2.f});
+    hitbox.setPoint(3,{0,tileSize.y*2.f});
     hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y*1.5f};
     hitbox.setOrigin(center);
-    textureBox={0.f,0.f,tileSize.x,tileSize.y*3.f};
+    textureBox={0.f,-tileSize.y,tileSize.x,tileSize.y*3.f};
 
     setPosition(posT);
 
@@ -145,13 +149,17 @@ ShipPortal::ShipPortal(const sf::Vector2f& posT, float rotationT,const sf::Vecto
     type=ObjectType::portalShip;
 
     //create hitbox
-    makeIntoBox({tileSize.x,tileSize.y*3.f},hitbox);
+    hitbox.setPointCount(4);
+    hitbox.setPoint(0,{0,-tileSize.y});
+    hitbox.setPoint(1,{tileSize.x,-tileSize.y});
+    hitbox.setPoint(2,{tileSize.x,tileSize.y*2.f});
+    hitbox.setPoint(3,{0,tileSize.y*2.f});
     hitbox.setRotation(rotation);
 
     //set up center
     center=sf::Vector2f{tileSize.x/2.f,tileSize.y*1.5f};
     hitbox.setOrigin(center);
-    textureBox={0.f,0.f,tileSize.x,tileSize.y*3.f};
+    textureBox={0.f,-tileSize.y,tileSize.x,tileSize.y*3.f};
 
     setPosition(posT);
 
@@ -169,7 +177,6 @@ JumpPadYellow::JumpPadYellow(const sf::Vector2f& posT, float rotationT,const sf:
     hitbox.setPoint(1,{tileSize.x,(tileSize.y*3)/4});
     hitbox.setPoint(2,{tileSize.x,tileSize.y});
     hitbox.setPoint(3,{0,tileSize.y});
-    hitbox.setRotation(rotation);
     hitbox.setRotation(rotation);
 
     //set up center

@@ -7,17 +7,17 @@
                 false
             ],
             "nazwa": "Stereo Anger",
-            "procent": 87,
+            "procent": 0,
             "tag": "1"
         },
         "level2": {
             "monety": [
-                true,
-                true,
-                true
+                false,
+                false,
+                false
             ],
             "nazwa": "Test Sandbox",
-            "procent": 100,
+            "procent": 0,
             "tag": "2"
         }
     }

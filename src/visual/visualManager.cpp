@@ -362,7 +362,7 @@ void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
     text.setCharacterSize(30);
     text.setPosition(sf::Vector2f(250,menu.buttons[12].shape.getPosition().y-14.f));
     if(!menuManager.areYouSure){
-        text.setString("PERMAMENTLY delete all progress:");
+        text.setString("PERMANENTLY delete all progress:");
     } 
     else{
         text.setString("ARE YOU REALLY SURE?");
