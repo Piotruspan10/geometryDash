@@ -51,6 +51,12 @@ struct MenuTextures {
     sf::Texture background;
     sf::Texture buttonBox;
     sf::Texture buttonBoxHighlight;
+
+    sf::Texture playButton;
+    sf::Texture skinButton;
+    sf::Texture levelButton;
+    sf::Texture replayButton;
+    sf::Texture settingButton;
 };
 
 //ogarnia menu

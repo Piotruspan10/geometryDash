@@ -313,10 +313,10 @@ void MenuManager::createMainMenu() {
     menu.addButton({640,360},{200,200}, [this]() {
         setGameState(GameState::levelSelect);
     });
-    menu.addButton({340,360},{100,100}, [this]() {
+    menu.addButton({340,360},{128,128}, [this]() {
         setGameState(GameState::skinMenu);
     });
-    menu.addButton({940,360},{100,100}, [this]() {
+    menu.addButton({940,360},{128,128}, [this]() {
         setGameState(GameState::settings);
     });
 }

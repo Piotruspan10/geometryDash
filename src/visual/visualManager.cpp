@@ -231,6 +231,22 @@ void MenuVisualManager::LoadTekstury(){
     if(textures.buttonBoxHighlight.loadFromFile("assets/textures/UI/buttonBoxHighlight.png")==false){
         window.close();
     }
+
+    if(textures.playButton.loadFromFile("assets/textures/UI/playButton.png")==false){
+        window.close();
+    }
+    if(textures.skinButton.loadFromFile("assets/textures/UI/skinButton.png")==false){
+        window.close();
+    }
+    if(textures.levelButton.loadFromFile("assets/textures/UI/levelButton.png")==false){
+        window.close();
+    }
+    if(textures.replayButton.loadFromFile("assets/textures/UI/replayButton.png")==false){
+        window.close();
+    }
+    if(textures.settingButton.loadFromFile("assets/textures/UI/settingButton.png")==false){
+        window.close();
+    }
 }
 
 void MenuVisualManager::drawBackground(float dt, float speed){
@@ -279,6 +295,9 @@ void MenuVisualManager::drawMenus(){
         break;
     case GameState::settings:
         drawSettingsMenu(menu);
+        break;
+    case GameState::mainMenu:
+        drawMainMenu(menu);
         break;
     default:
         for(int i=0;i<menu.buttons.size();i++){
@@ -352,6 +371,27 @@ void MenuVisualManager::drawSettingsMenu(BaseMenu& menu){
 }
 
 void MenuVisualManager::drawMainMenu(BaseMenu& menu){
+    for(int i=0;i<menu.buttons.size();i++){
+        drawButtonBox(menu.buttons[i].shape,menu.menuPos==i,sf::Color::White);
+    }
+    if(menu.buttons.size()<3) return;
+
+    sf::Sprite buttonSprite;
+
+    buttonSprite.setTexture(textures.playButton);
+    buttonSprite.setPosition(menu.buttons[0].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.playButton.getSize())/2.f);
+    window.draw(buttonSprite);
+
+    buttonSprite.setTexture(textures.skinButton);
+    buttonSprite.setPosition(menu.buttons[1].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.skinButton.getSize())/2.f);
+    window.draw(buttonSprite);
+
+    buttonSprite.setTexture(textures.settingButton);
+    buttonSprite.setPosition(menu.buttons[2].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.settingButton.getSize())/2.f);
+    window.draw(buttonSprite);
 }
 
 void MenuVisualManager::drawSkinMenu(BaseMenu& menu){
@@ -558,6 +598,26 @@ void MenuVisualManager::drawPauseMenu(BaseMenu& menu){
     percentText.setCharacterSize(30);
     percentText.setString(std::to_string(static_cast<int>((gameplayManager.levelManager.levelProgress / gameplayManager.levelManager.endLevelDistance)*100)) +"%");
     window.draw(percentText);
+
+    //button textures
+    if(menu.buttons.size()<3) return;
+
+    sf::Sprite buttonSprite;
+
+    buttonSprite.setTexture(textures.playButton);
+    buttonSprite.setPosition(menu.buttons[0].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.playButton.getSize())/2.f);
+    window.draw(buttonSprite);
+
+    buttonSprite.setTexture(textures.replayButton);
+    buttonSprite.setPosition(menu.buttons[1].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.replayButton.getSize())/2.f);
+    window.draw(buttonSprite);
+
+    buttonSprite.setTexture(textures.levelButton);
+    buttonSprite.setPosition(menu.buttons[2].pos);
+    buttonSprite.setOrigin(sf::Vector2f(textures.levelButton.getSize())/2.f);
+    window.draw(buttonSprite);
 
     window.setView(gameplayView);
 }
