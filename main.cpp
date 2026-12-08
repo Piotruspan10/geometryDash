@@ -27,6 +27,10 @@ void setup(MainGameElements& gameElements, GameData& gameData){
 
     gameData.musicManager.loadSounds();
     gameData.musicManager.startBackgroundMusic("assets/sounds/menuScreen.mp3",gameData.menuManager.musicVolume);
+
+    sf::Image icon;
+    icon.loadFromFile("assets/textures/ui/skinButton.png");
+    gameElements.window.setIcon(icon.getSize().x,icon.getSize().y,icon.getPixelsPtr());
 }
 
 
