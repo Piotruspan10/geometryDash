@@ -1,0 +1,1 @@
+g++ main.cpp src/gameData.cpp src/sound/musicManager.cpp src/gameplay/gameplayManager.cpp src/gameplay/levelManager.cpp src/gameplay/playerManager.cpp src/gameplay/objects.cpp src/visual/menuManager.cpp src/visual/visualManager.cpp src/helper/collision.cpp -o GeometryDash -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio -mwindows
