@@ -1,7 +1,11 @@
 {
     "Save": {
         "Skiny": {
+<<<<<<< HEAD
             "cube": 0,
+=======
+            "cube": 3,
+>>>>>>> b226048065bb41a437c512f0d12b2726e9f5b596
             "ship": 0
         },
         "Ustawienia": {

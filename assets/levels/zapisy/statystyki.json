@@ -7,7 +7,11 @@
                 false
             ],
             "nazwa": "Stereo Anger",
+<<<<<<< HEAD
             "procent": 64,
+=======
+            "procent": 79,
+>>>>>>> b226048065bb41a437c512f0d12b2726e9f5b596
             "tag": "1"
         },
         "level2": {
@@ -26,9 +30,15 @@
                 false,
                 false
             ],
+<<<<<<< HEAD
             "nazwa": "Jump Box",
             "procent": 15,
             "tag": "3"
+=======
+            "nazwa": "Test Sandbox",
+            "procent": 93,
+            "tag": "2"
+>>>>>>> b226048065bb41a437c512f0d12b2726e9f5b596
         }
     }
 }
