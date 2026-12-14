@@ -76,6 +76,9 @@ void GameVisualManager::LoadTekstury(){
     if(textures.objectTextures[ObjectType::coin].loadFromFile("assets/textures/objects/coin.png")==false){
         window.close();
     }
+    if(textures.objectTextures[ObjectType::orbYellow].loadFromFile("assets/textures/objects/jumpOrb.png")==false){
+        window.close();
+    }
 }
 
 
