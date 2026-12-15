@@ -6,23 +6,19 @@
                 false,
                 false
             ],
-            "nazwa": "Stereo Anger",
-<<<<<<< HEAD
-            "procent": 64,
-=======
-            "procent": 79,
->>>>>>> b226048065bb41a437c512f0d12b2726e9f5b596
-            "tag": "1"
+            "nazwa": "Jump Box",
+            "procent": 100,
+            "tag": "3"
         },
         "level2": {
             "monety": [
-                true,
-                true,
-                true
+                false,
+                false,
+                false
             ],
-            "nazwa": "Test Sandbox",
-            "procent": 100,
-            "tag": "2"
+            "nazwa": "Stereo Anger",
+            "procent": 4,
+            "tag": "1"
         },
         "level3": {
             "monety": [
@@ -30,15 +26,9 @@
                 false,
                 false
             ],
-<<<<<<< HEAD
-            "nazwa": "Jump Box",
-            "procent": 15,
-            "tag": "3"
-=======
             "nazwa": "Test Sandbox",
-            "procent": 93,
+            "procent": 0,
             "tag": "2"
->>>>>>> b226048065bb41a437c512f0d12b2726e9f5b596
         }
     }
 }
